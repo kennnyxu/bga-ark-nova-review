@@ -345,6 +345,22 @@ End of game
             self.assertNotIn("| None |", md)
             self.assertIn("9 / ?", md)
 
+    def test_project_tags_and_html_placeholder_cleanup(self) -> None:
+        small_proj = self.db.format_card("Small Animals", with_meta=True)
+        large_proj = self.db.format_card("Large Animals", with_meta=True)
+        hab_proj = self.db.format_card("Habitat Diversity", with_meta=True)
+        self.assertIn("小型动物 ≤2 格 (Small Animals Size ≤2)", small_proj)
+        self.assertIn("大型动物 ≥4 格 (Large Animals Size ≥4)", large_proj)
+        self.assertIn("全大洲 (All Continents)", hab_proj)
+
+        raw_token_re = re.compile(r"<br\s*/?>|\{[^}]+\}|\b(?:ConservationPoint|XToken)\b", re.I)
+        for card in self.db.cards:
+            eff = parser.format_card_effect(card)
+            self.assertIsNone(
+                raw_token_re.search(eff),
+                f"Unresolved HTML/token in card {card.get('id')} ({card.get('name_en')}): {eff}",
+            )
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

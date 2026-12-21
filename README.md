@@ -150,7 +150,7 @@ bga-ark-nova-review/
 │   └── cards_db.json            # 编译后的卡牌与地图数据库（292 卡 + 25 图）
 └── tests/
     ├── fixtures/                # 脱敏的 Solo 与 2P 多人测试日志样本
-    ├── test_parser.py           # Python 单元测试（14 项用例含零隐私泄露检查）
+    ├── test_parser.py           # Python 单元测试（15 项用例含零隐私泄露检查）
     └── test_bookmarklets.mjs    # Node.js 书签测试（8 项用例含真机 DOM 规则校验）
 ```
 
@@ -162,7 +162,7 @@ bga-ark-nova-review/
 # 重新编译 bookmarklets/install.html（自动用 Node.js 校验单行语法）
 python scripts/build_bookmarklets.py
 
-# 运行 Python 单元测试（14 项）
+# 运行 Python 单元测试（15 项）
 python -m unittest discover -s tests -v
 
 # 运行 Node.js 书签逻辑测试（8 项）

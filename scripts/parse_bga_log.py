@@ -65,6 +65,9 @@ TAG_REQ_BILINGUAL: dict[str, str] = {
     "Kiosk": "售货亭 (Kiosk)",
     "Appeal": "魅力 (Appeal)",
     "ALL_ANIMALS": "全动物类 (All Animals)",
+    "ALL_CONTINENTS": "全大洲 (All Continents)",
+    "ANIMAL_SIZE_2": "小型动物 ≤2 格 (Small Animals Size ≤2)",
+    "ANIMAL_SIZE_4": "大型动物 ≥4 格 (Large Animals Size ≥4)",
 }
 
 SPECIAL_ENCLOSURE_BILINGUAL: dict[str, str] = {
@@ -210,14 +213,23 @@ def normalize_name(name: str) -> str:
 
 
 def clean_effect_text(text: str) -> str:
-    """Normalize Next-Ark-Nova-Cards placeholder tokens into readable Chinese."""
-    s = text.replace("**", "").strip()
-    s = re.sub(r"\{Money-(\d+)\}", r"\1钱", s)
-    s = re.sub(r"\{ConservationPoint-(\d+)\}", r"\1保育", s)
-    s = re.sub(r"\{Appeal-(\d+)\}", r"\1魅力", s)
-    s = re.sub(r"\{Reputation-(\d+)\}", r"\1声望", s)
+    """Normalize Next-Ark-Nova-Cards HTML tags and placeholder tokens into readable bilingual text."""
+    s = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
+    s = s.replace("**", "").strip()
+    s = re.sub(r"\{Money-(\d+)\}", r"\1 钱 (Money)", s)
+    s = re.sub(r"\{Money\}", "钱 (Money)", s)
+    s = re.sub(r"\{ConservationPoint-(\d+)\}", r"\1 保育 (Conservation)", s)
+    s = re.sub(r"\{ConservationPoint\}", "保育 (Conservation)", s)
+    s = re.sub(r"\{Appeal-(\d+)\}", r"\1 魅力 (Appeal)", s)
+    s = re.sub(r"\{Appeal\}", "魅力 (Appeal)", s)
+    s = re.sub(r"\{Reputation-(\d+)\}", r"\1 声望 (Reputation)", s)
+    s = re.sub(r"\{Reputation\}", "声望 (Reputation)", s)
+    s = re.sub(r"\{XToken-(\d+)\}", r"\1 X 标记 (X-Token)", s)
+    s = re.sub(r"\{XToken\}", "X 标记 (X-Token)", s)
+    s = re.sub(r"\{Kiosk\}", "售货亭 (Kiosk)", s)
     s = re.sub(r"\{([^}]+)\}", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+([，。；：！？])", r"\1", s)
     return s
 
 

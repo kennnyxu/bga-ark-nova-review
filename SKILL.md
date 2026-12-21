@@ -48,8 +48,12 @@ Read [review-framework.md](./references/review-framework.md) before writing the 
 
 Combine the parser's quantitative output with qualitative strategic coaching in Chinese (or the user's language).
 
-**Mandatory Card & Map Detail Rules**:
-- **Every card mentioned in the review** (animals, sponsors, endgame scoring cards, opening keeps/discards) MUST explicitly list its **费用/强度、占格子数（含岩/水/特殊围栏）、前置条件、最终效果** (read directly from the parser output so the user can trace how each animal/sponsor was playable).
+**Mandatory Card & Map Detail Rules (Applies to Single-Game Reviews, Batch Summaries, Habit Audits & Card Comparisons)**:
+- **Every card mentioned in the review** (whether in a single-game breakdown, multi-game batch summary, recurring-habit audit, or good/bad card list) MUST explicitly list its **费用/强度、占格子数（含岩/水/特殊围栏）、前置条件、最终效果** using this format (read directly from parser output or `data/cards_db.json`):
+  - **Animal**: `中文名 (English Name)｜费用 X / 占格 Y（含岩石/水域/特殊围栏）｜前置：...｜效果：...`
+  - **Sponsor**: `中文名 (English Name)｜强度 X｜前置：...｜效果：...`
+  - **Endgame Scoring / Project**: `中文名 (English Name)｜效果/条件：...`
+- **Custom Aggregation Scripts**: If you write a quick script over `parse_bga_log.py --format json` for multi-game statistics or habit analysis, you MUST enrich every referenced card via `data/cards_db.json` (or `CardDB.format_card(..., with_meta=True)`) instead of printing bare card names.
 - **Explicitly flag requirement-ignoring maps & cards** (`⚡ 忽略前置条件能力`, e.g., `Map 6 / 6a 研究院 (Research Institute)` ignoring 1 non-terrain condition, `综合研究员 (Diversity Researcher)` ignoring rock/water, `世界动物园协会大型动物计划 (WAZA Large Animal Program)` ignoring 1 condition for size ≥ 4 animals) whenever analyzing opening hand keeps, enclosure/terrain planning, or why an animal could be played early/late.
 - **Bilingual Game Terminology (`中文 (English)`)**: Every game term in the review report — including card names, action cards (`动物 (Animals)`, `协会 (Association)`, `建造 (Build)`, `抽牌 (Cards)`, `赞助 (Sponsors)`), tags/requirements (`鸟类 (Bird)`, `食肉动物 (Predator)`, `岩石 (Rock)`, `水域 (Water)`), animal abilities (`拾荒 (Scavenging)`, `狩猎 (Hunter)`, `群居 (Flocking)`), enclosures (`大鸟舍 (Large Bird Aviary)`), maps, and core resources (`魅力 (Appeal)`, `保育 (Conservation)`, `声望 (Reputation)`, `X 标记 (X-Token)`) — MUST be displayed in bilingual `中文 (English)` format.
 
