@@ -1,0 +1,7786 @@
+{
+  "source_repo": "Ender-Wiggin2019/Next-Ark-Nova-Cards",
+  "counts": {
+    "total_cards": 292,
+    "animals": 161,
+    "sponsors": 82,
+    "projects": 32,
+    "endgames": 17,
+    "maps": 25
+  },
+  "cards": [
+    {
+      "id": "341",
+      "category": "animal",
+      "name_en": "CAPYBARA",
+      "name_raw": "CAPYBARA",
+      "name_zh": "水豚",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL",
+        "WATER_AFFINITY(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "PROMO"
+    },
+    {
+      "id": "401",
+      "category": "animal",
+      "name_en": "CHEETAH",
+      "name_raw": "CHEETAH",
+      "name_zh": "猎豹",
+      "price": 17,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Predator",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SPRINT(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "402",
+      "category": "animal",
+      "name_en": "LION",
+      "name_raw": "LION",
+      "name_zh": "狮子",
+      "price": 16,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Africa"
+      ],
+      "requirements": [
+        "Predator",
+        "Predator",
+        "Predator"
+      ],
+      "abilities": [
+        "PACK"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "403",
+      "category": "animal",
+      "name_en": "LEOPARD",
+      "name_raw": "LEOPARD",
+      "name_zh": "花豹",
+      "price": 20,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Africa"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "HUNTER(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "404",
+      "category": "animal",
+      "name_en": "CARACAL",
+      "name_raw": "CARACAL",
+      "name_zh": "狞猫",
+      "price": 9,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "HUNTER(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "405",
+      "category": "animal",
+      "name_en": "FENNEC FOX",
+      "name_raw": "FENNEC FOX",
+      "name_zh": "耳廓狐",
+      "price": 8,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "406",
+      "category": "animal",
+      "name_en": "SIBERIAN TIGER",
+      "name_raw": "SIBERIAN TIGER",
+      "name_zh": "西伯利亚虎",
+      "price": 30,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 10,
+      "conservation": 2,
+      "reputation": 1,
+      "tags": [
+        "Predator",
+        "Asia"
+      ],
+      "requirements": [
+        "Asia",
+        "Asia",
+        "Asia"
+      ],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "407",
+      "category": "animal",
+      "name_en": "SUMATRAN TIGER",
+      "name_raw": "SUMATRAN TIGER",
+      "name_zh": "苏门答腊虎",
+      "price": 26,
+      "size": 4,
+      "rock": 0,
+      "water": 2,
+      "appeal": 8,
+      "conservation": 2,
+      "reputation": 1,
+      "tags": [
+        "Predator",
+        "Asia"
+      ],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "408",
+      "category": "animal",
+      "name_en": "SLOTH BEAR",
+      "name_raw": "SLOTH BEAR",
+      "name_zh": "懒熊",
+      "price": 14,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_ASSOCIATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "409",
+      "category": "animal",
+      "name_en": "SUN BEAR",
+      "name_raw": "SUN BEAR",
+      "name_zh": "马来熊",
+      "price": 16,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Asia"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "ACTION_ASSOCIATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "410",
+      "category": "animal",
+      "name_en": "YELLOW-THROATED MARTEN",
+      "name_raw": "YELLOW-THROATED MARTEN",
+      "name_zh": "黄喉貂",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "HUNTER(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "411",
+      "category": "animal",
+      "name_en": "GRIZZLY BEAR",
+      "name_raw": "GRIZZLY BEAR",
+      "name_zh": "灰棕熊",
+      "price": 22,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Americas"
+      ],
+      "requirements": [
+        "Predator",
+        "Predator",
+        "AnimalsII"
+      ],
+      "abilities": [
+        "INVENTIVE_BEAR",
+        "FULL_THROATED"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "412",
+      "category": "animal",
+      "name_en": "JAGUAR",
+      "name_raw": "JAGUAR",
+      "name_zh": "美洲豹",
+      "price": 16,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Americas"
+      ],
+      "requirements": [
+        "Americas"
+      ],
+      "abilities": [
+        "HUNTER(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "413",
+      "category": "animal",
+      "name_en": "COUGAR",
+      "name_raw": "COUGAR",
+      "name_zh": "美洲狮",
+      "price": 10,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "JUMPING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "414",
+      "category": "animal",
+      "name_en": "SOUTH AMERICAN COATI",
+      "name_raw": "SOUTH AMERICAN COATI",
+      "name_zh": "南浣熊",
+      "price": 11,
+      "size": 2,
+      "rock": 1,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "INVENTIVE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "415",
+      "category": "animal",
+      "name_en": "RACCOON",
+      "name_raw": "RACCOON",
+      "name_zh": "北美浣熊",
+      "price": 11,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_ASSOCIATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "416",
+      "category": "animal",
+      "name_en": "EURASIAN BROWN BEAR",
+      "name_raw": "EURASIAN BROWN BEAR",
+      "name_zh": "普通棕熊",
+      "price": 20,
+      "size": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Bear",
+        "Europe"
+      ],
+      "requirements": [
+        "Bear",
+        "AnimalsII"
+      ],
+      "abilities": [
+        "MULTIPLIER_ASSOCIATION",
+        "FULL_THROATED"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "417",
+      "category": "animal",
+      "name_en": "WOLF",
+      "name_raw": "WOLF",
+      "name_zh": "狼",
+      "price": 12,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PACK"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "418",
+      "category": "animal",
+      "name_en": "EURASIAN LYNX",
+      "name_raw": "EURASIAN LYNX",
+      "name_zh": "猞猁",
+      "price": 11,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Europe"
+      ],
+      "requirements": [
+        "Europe",
+        "Europe"
+      ],
+      "abilities": [
+        "ICONIC_ANIMAL('Europe')"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "419",
+      "category": "animal",
+      "name_en": "EUROPEAN BADGER",
+      "name_raw": "EUROPEAN BADGER",
+      "name_zh": "欧洲獾",
+      "price": 5,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "420",
+      "category": "animal",
+      "name_en": "STOAT",
+      "name_raw": "STOAT",
+      "name_zh": "白鼬",
+      "price": 4,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Europe"
+      ],
+      "requirements": [
+        "Europe"
+      ],
+      "abilities": [
+        "HUNTER(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "421",
+      "category": "animal",
+      "name_en": "NEW ZEALAND FUR SEAL",
+      "name_raw": "NEW ZEALAND FUR SEAL",
+      "name_zh": "新澳海狗",
+      "price": 17,
+      "size": 5,
+      "rock": 1,
+      "water": 1,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "FULL_THROATED"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "422",
+      "category": "animal",
+      "name_en": "AUSTRALIAN SEA LION",
+      "name_raw": "AUSTRALIAN SEA LION",
+      "name_zh": "澳海狮",
+      "price": 18,
+      "size": 4,
+      "rock": 0,
+      "water": 1,
+      "appeal": 7,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "SUN_BATHING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "423",
+      "category": "animal",
+      "name_en": "NEW ZEALAND SEA LION",
+      "name_raw": "NEW ZEALAND SEA LION",
+      "name_zh": "新西兰海狮",
+      "price": 17,
+      "size": 3,
+      "rock": 0,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PACK"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "424",
+      "category": "animal",
+      "name_en": "AUSTRALIAN DINGO",
+      "name_raw": "AUSTRALIAN DINGO",
+      "name_zh": "澳洲野犬",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PACK"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "425",
+      "category": "animal",
+      "name_en": "TASMANIAN DEVIL",
+      "name_raw": "TASMANIAN DEVIL",
+      "name_zh": "袋獾",
+      "price": 11,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "POUCH(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "426",
+      "category": "animal",
+      "name_en": "AFRICAN BUSH ELEPHANT",
+      "name_raw": "AFRICAN BUSH ELEPHANT",
+      "name_zh": "非洲草原象",
+      "price": 36,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 10,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Herbivore",
+        "Africa",
+        "Africa"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "RESISTANCE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "427",
+      "category": "animal",
+      "name_en": "WHITE RHINOCEROS",
+      "name_raw": "WHITE RHINOCEROS",
+      "name_zh": "白犀牛",
+      "price": 24,
+      "size": 4,
+      "rock": 1,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Africa"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "ASSERTION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "428",
+      "category": "animal",
+      "name_en": "GIRAFFE",
+      "name_raw": "GIRAFFE",
+      "name_zh": "长颈鹿",
+      "price": 16,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_SPONSORS"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "429",
+      "category": "animal",
+      "name_en": "GREVY'S ZEBRA",
+      "name_raw": "GREVY'S ZEBRA",
+      "name_zh": "细纹斑马",
+      "price": 12,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Herbivore",
+        "Africa"
+      ],
+      "requirements": [
+        "Africa",
+        "Africa",
+        "Africa"
+      ],
+      "abilities": [
+        "BOOST_SPONSORS",
+        "FLOCK_ANIMAL(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "430",
+      "category": "animal",
+      "name_en": "PYGMY HIPPOPOTAMUS",
+      "name_raw": "PYGMY HIPPOPOTAMUS",
+      "name_zh": "倭河马",
+      "price": 15,
+      "size": 2,
+      "rock": 0,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Africa"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "ACTION_SPONSORS"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "431",
+      "category": "animal",
+      "name_en": "ASIAN ELEPHANT",
+      "name_raw": "ASIAN ELEPHANT",
+      "name_zh": "亚洲象",
+      "price": 33,
+      "size": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 8,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Asia",
+        "Asia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "RESISTANCE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "432",
+      "category": "animal",
+      "name_en": "INDIAN RHINOCEROS",
+      "name_raw": "INDIAN RHINOCEROS",
+      "name_zh": "印度犀",
+      "price": 25,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Asia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "ASSERTION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "433",
+      "category": "animal",
+      "name_en": "GIANT PANDA",
+      "name_raw": "GIANT PANDA",
+      "name_zh": "大熊猫",
+      "price": 27,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 10,
+      "conservation": 2,
+      "reputation": 1,
+      "tags": [
+        "Herbivore",
+        "Bear",
+        "Asia"
+      ],
+      "requirements": [
+        "Herbivore",
+        "Bear",
+        "Partner_Zoo"
+      ],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "434",
+      "category": "animal",
+      "name_en": "RED PANDA",
+      "name_raw": "RED PANDA",
+      "name_zh": "小熊猫",
+      "price": 16,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Bear",
+        "Asia"
+      ],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "abilities": [
+        "MULTIPLIER_SPONSORS"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "435",
+      "category": "animal",
+      "name_en": "MALAYAN TAPIR",
+      "name_raw": "MALAYAN TAPIR",
+      "name_zh": "亚洲貘",
+      "price": 17,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Herbivore",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "DIGGING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "436",
+      "category": "animal",
+      "name_en": "AMERICAN BISON",
+      "name_raw": "AMERICAN BISON",
+      "name_zh": "美洲野牛",
+      "price": 18,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Americas",
+        "Americas"
+      ],
+      "requirements": [
+        "Americas",
+        "Americas",
+        "Americas"
+      ],
+      "abilities": [
+        "ICONIC_ANIMAL('Americas')"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "437",
+      "category": "animal",
+      "name_en": "MUSKOX",
+      "name_raw": "MUSKOX",
+      "name_zh": "麝牛",
+      "price": 13,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Americas"
+      ],
+      "requirements": [
+        "Americas"
+      ],
+      "abilities": [
+        "SPONSOR_MAGNET"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "438",
+      "category": "animal",
+      "name_en": "REINDEER",
+      "name_raw": "REINDEER",
+      "name_zh": "驯鹿",
+      "price": 12,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "FLOCK_ANIMAL(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "439",
+      "category": "animal",
+      "name_en": "LAMA",
+      "name_raw": "LAMA",
+      "name_zh": "大羊驼",
+      "price": 10,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "FLOCK_ANIMAL(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "440",
+      "category": "animal",
+      "name_en": "MOUNTAIN TAPIR",
+      "name_raw": "MOUNTAIN TAPIR",
+      "name_zh": "山貘",
+      "price": 15,
+      "size": 2,
+      "rock": 1,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "DIGGING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "441",
+      "category": "animal",
+      "name_en": "EUROPEAN BISON",
+      "name_raw": "EUROPEAN BISON",
+      "name_zh": "欧洲野牛",
+      "price": 19,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Europe",
+        "Europe"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "SPONSOR_MAGNET"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "442",
+      "category": "animal",
+      "name_en": "MOOSE",
+      "name_raw": "MOOSE",
+      "name_zh": "驼鹿",
+      "price": 19,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Europe"
+      ],
+      "requirements": [
+        "Herbivore",
+        "Herbivore"
+      ],
+      "abilities": [
+        "MULTIPLIER_SPONSORS",
+        "FLOCK_ANIMAL(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "443",
+      "category": "animal",
+      "name_en": "RED DEER",
+      "name_raw": "RED DEER",
+      "name_zh": "马鹿",
+      "price": 12,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "FLOCK_ANIMAL(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "444",
+      "category": "animal",
+      "name_en": "ALPINE IBEX",
+      "name_raw": "ALPINE IBEX",
+      "name_zh": "羱羊",
+      "price": 10,
+      "size": 2,
+      "rock": 2,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "JUMPING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "445",
+      "category": "animal",
+      "name_en": "CRESTED PORCUPINE",
+      "name_raw": "CRESTED PORCUPINE",
+      "name_zh": "非洲冕豪猪",
+      "price": 8,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "DIGGING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "446",
+      "category": "animal",
+      "name_en": "DUGONG",
+      "name_raw": "DUGONG",
+      "name_zh": "儒艮",
+      "price": 25,
+      "size": 5,
+      "rock": 0,
+      "water": 2,
+      "appeal": 9,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Australia",
+        "Australia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "DIGGING(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "447",
+      "category": "animal",
+      "name_en": "RED KANGAROO",
+      "name_raw": "RED KANGAROO",
+      "name_zh": "红袋鼠",
+      "price": 23,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POUCH(2)",
+        "FLOCK_ANIMAL(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "448",
+      "category": "animal",
+      "name_en": "KOALA",
+      "name_raw": "KOALA",
+      "name_zh": "树袋熊",
+      "price": 21,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Herbivore",
+        "Bear",
+        "Australia"
+      ],
+      "requirements": [
+        "Australia"
+      ],
+      "abilities": [
+        "POUCH(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "449",
+      "category": "animal",
+      "name_en": "PLATYPUS",
+      "name_raw": "PLATYPUS",
+      "name_zh": "鸭嘴兽",
+      "price": 10,
+      "size": 2,
+      "rock": 0,
+      "water": 1,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "VENOM(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "450",
+      "category": "animal",
+      "name_en": "COMMON WOMBAT",
+      "name_raw": "COMMON WOMBAT",
+      "name_zh": "塔斯马尼亚袋熊",
+      "price": 9,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POUCH(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "451",
+      "category": "animal",
+      "name_en": "PROBOSCIS MONKEY",
+      "name_raw": "PROBOSCIS MONKEY",
+      "name_zh": "长鼻猴",
+      "price": 32,
+      "size": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 10,
+      "conservation": 2,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [
+        "Primate",
+        "Primate",
+        "AnimalsII"
+      ],
+      "abilities": [
+        "DOMINANCE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "452",
+      "category": "animal",
+      "name_en": "SENEGAL BUSHBABY",
+      "name_raw": "SENEGAL BUSHBABY",
+      "name_zh": "塞内加尔婴猴",
+      "price": 10,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 1,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [
+        "Africa",
+        "Africa"
+      ],
+      "abilities": [
+        "ICONIC_ANIMAL(ContinentTag.Africa)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "453",
+      "category": "animal",
+      "name_en": "COLLARED MANGABEY",
+      "name_raw": "COLLARED MANGABEY",
+      "name_zh": "白颈白眉猴",
+      "price": 20,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [
+        "Africa"
+      ],
+      "abilities": [
+        "ACTION_CARDS"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "454",
+      "category": "animal",
+      "name_en": "RING-TAILED LEMUR",
+      "name_raw": "RING-TAILED LEMUR",
+      "name_zh": "环尾狐猴",
+      "price": 12,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SUN_BATHING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "455",
+      "category": "animal",
+      "name_en": "MANTLED GUEREZA",
+      "name_raw": "MANTLED GUEREZA",
+      "name_zh": "东非黑白疣猴",
+      "price": 13,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "456",
+      "category": "animal",
+      "name_en": "BARBARY MACAQUE",
+      "name_raw": "BARBARY MACAQUE",
+      "name_zh": "地中海猕猴",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "PILFERING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "457",
+      "category": "animal",
+      "name_en": "MANDRILL",
+      "name_raw": "MANDRILL",
+      "name_zh": "山魈",
+      "price": 28,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 2,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [
+        "Primate",
+        "Primate",
+        "Primate"
+      ],
+      "abilities": [
+        "MULTIPLIER_CARD"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "458",
+      "category": "animal",
+      "name_en": "JAPANESE MACAQUE",
+      "name_raw": "JAPANESE MACAQUE",
+      "name_zh": "日本猕猴",
+      "price": 18,
+      "size": 3,
+      "rock": 0,
+      "water": 1,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [
+        "Asia"
+      ],
+      "abilities": [
+        "PILFERING_2"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "459",
+      "category": "animal",
+      "name_en": "RED-SHANKED DOUC",
+      "name_raw": "RED-SHANKED DOUC",
+      "name_zh": "红腿白臀叶猴",
+      "price": 17,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "INVENTIVE_PRIMARY"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "460",
+      "category": "animal",
+      "name_en": "DUSKY-LEAF MONKEY",
+      "name_raw": "DUSKY-LEAF MONKEY",
+      "name_zh": "郁乌叶猴",
+      "price": 12,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "461",
+      "category": "animal",
+      "name_en": "HORSFIELD'S TARSIER",
+      "name_raw": "HORSFIELD'S TARSIER",
+      "name_zh": " 邦加跗猴",
+      "price": 14,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 2,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "JUMPING(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "462",
+      "category": "animal",
+      "name_en": "NORTHERN PLAINS GRAY LANGUR",
+      "name_raw": "NORTHERN PLAINS GRAY LANGUR",
+      "name_zh": "印度灰叶猴",
+      "price": 13,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "JUMPING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "463",
+      "category": "animal",
+      "name_en": "PANAMANIAN WHITE-FACED CAPUCHIN",
+      "name_raw": "PANAMANIAN WHITE-FACED CAPUCHIN",
+      "name_zh": "巴拿马白面卷尾猴",
+      "price": 11,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "PILFERING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "464",
+      "category": "animal",
+      "name_en": "BROWN SPIDER MONKEY",
+      "name_raw": "BROWN SPIDER MONKEY",
+      "name_zh": "棕蜘蛛猴",
+      "price": 17,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [
+        "Primate"
+      ],
+      "abilities": [
+        "INVENTIVE_PRIMARY"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "465",
+      "category": "animal",
+      "name_en": "GOLDEN LION TAMARIN",
+      "name_raw": "GOLDEN LION TAMARIN",
+      "name_zh": "金狮面狨",
+      "price": 10,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "466",
+      "category": "animal",
+      "name_en": "BOLIVIAN RED HOWLER",
+      "name_raw": "BOLIVIAN RED HOWLER",
+      "name_zh": "玻利维亚红吼猴",
+      "price": 12,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_CARD"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "467",
+      "category": "animal",
+      "name_en": "ECUADORIAN SQUIRELL MONKEY",
+      "name_raw": "ECUADORIAN SQUIRELL MONKEY",
+      "name_zh": "厄瓜多尔松鼠猴",
+      "price": 12,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "468",
+      "category": "animal",
+      "name_en": "COTTON-TOP TAMARIN",
+      "name_raw": "COTTON-TOP TAMARIN",
+      "name_zh": "绒顶柽柳猴",
+      "price": 15,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 1,
+      "reputation": 1,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "469",
+      "category": "animal",
+      "name_en": "NILE CROCODILE",
+      "name_raw": "NILE CROCODILE",
+      "name_zh": "尼罗鳄",
+      "price": 13,
+      "size": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Africa"
+      ],
+      "requirements": [
+        "Reptile",
+        "Reptile",
+        "Reptile"
+      ],
+      "abilities": [
+        "SNAPPING_2"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(3)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "470",
+      "category": "animal",
+      "name_en": "WESTERN GREEN MAMBA",
+      "name_raw": "WESTERN GREEN MAMBA",
+      "name_zh": "西部绿曼巴蛇",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Africa"
+      ],
+      "requirements": [
+        "Africa",
+        "Reptile"
+      ],
+      "abilities": [
+        "VENOM(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "471",
+      "category": "animal",
+      "name_en": "AFRICAN SPURRED TORTOISE",
+      "name_raw": "AFRICAN SPURRED TORTOISE",
+      "name_zh": "苏卡达陆龟",
+      "price": 22,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SUN_BATHING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "472",
+      "category": "animal",
+      "name_en": "ROCK MONITOR",
+      "name_raw": "ROCK MONITOR",
+      "name_zh": "岩巨蜥",
+      "price": 12,
+      "size": 2,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SUN_BATHING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "473",
+      "category": "animal",
+      "name_en": "COMMON AGAMA",
+      "name_raw": "COMMON AGAMA",
+      "name_zh": "彩虹飞蜥",
+      "price": 9,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SUN_BATHING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "474",
+      "category": "animal",
+      "name_en": "INDIAN ROCK PYTHON",
+      "name_raw": "INDIAN ROCK PYTHON",
+      "name_zh": "印度蟒",
+      "price": 14,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Asia"
+      ],
+      "requirements": [
+        "Reptile",
+        "Reptile"
+      ],
+      "abilities": [
+        "CONSTRICTION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "475",
+      "category": "animal",
+      "name_en": "KING COBRA",
+      "name_raw": "KING COBRA",
+      "name_zh": "印度眼镜蛇",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Asia"
+      ],
+      "requirements": [
+        "Science",
+        "Science",
+        "AnimalsII"
+      ],
+      "abilities": [
+        "HYPNOSIS(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "476",
+      "category": "animal",
+      "name_en": "KOMODO DRAGON",
+      "name_raw": "KOMODO DRAGON",
+      "name_zh": "科莫多巨蜥",
+      "price": 14,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Asia"
+      ],
+      "requirements": [
+        "Asia",
+        "Asia"
+      ],
+      "abilities": [
+        "ICONIC_ANIMAL(ContinentTag.Asia)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "477",
+      "category": "animal",
+      "name_en": "VEILED CHAMELEON",
+      "name_raw": "VEILED CHAMELEON",
+      "name_zh": "高冠变色龙",
+      "price": 14,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SNAPPING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "478",
+      "category": "animal",
+      "name_en": "CHINESE WATER DRAGON",
+      "name_raw": "CHINESE WATER DRAGON",
+      "name_zh": "长鬣蜥",
+      "price": 8,
+      "size": 1,
+      "rock": 0,
+      "water": 1,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SUN_BATHING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "479",
+      "category": "animal",
+      "name_en": "AMERICAN ALLIGATOR",
+      "name_raw": "AMERICAN ALLIGATOR",
+      "name_zh": "美洲短吻鳄",
+      "price": 18,
+      "size": 4,
+      "rock": 0,
+      "water": 1,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SNAPPING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "480",
+      "category": "animal",
+      "name_en": "BROAD-SNOUTED CAIMAN",
+      "name_raw": "BROAD-SNOUTED CAIMAN",
+      "name_zh": "宽吻凯门鳄",
+      "price": 16,
+      "size": 4,
+      "rock": 0,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SNAPPING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "481",
+      "category": "animal",
+      "name_en": "GALAPAGOS GIANT TORTOISE",
+      "name_raw": "GALAPAGOS GIANT TORTOISE",
+      "name_zh": "圣克鲁斯岛加拉帕戈斯象龟",
+      "price": 30,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 2,
+      "reputation": 1,
+      "tags": [
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [
+        "Americas",
+        "Americas",
+        "AnimalsII"
+      ],
+      "abilities": [
+        "SUN_BATHING(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "482",
+      "category": "animal",
+      "name_en": "ANACONDA",
+      "name_raw": "ANACONDA",
+      "name_zh": "亚马逊森蚺",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "CONSTRICTION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "483",
+      "category": "animal",
+      "name_en": "BOA CONSTRICTOR",
+      "name_raw": "BOA CONSTRICTOR",
+      "name_zh": "红尾蚺",
+      "price": 16,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "abilities": [
+        "CONSTRICTION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "484",
+      "category": "animal",
+      "name_en": "EUROPEAN POND TURTLE",
+      "name_raw": "EUROPEAN POND TURTLE",
+      "name_zh": "欧洲泽龟",
+      "price": 9,
+      "size": 1,
+      "rock": 0,
+      "water": 1,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "485",
+      "category": "animal",
+      "name_en": "COMMON EUROPEAN ADDER",
+      "name_raw": "COMMON EUROPEAN ADDER",
+      "name_zh": "极北蝰",
+      "price": 10,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "HYPNOSIS(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "486",
+      "category": "animal",
+      "name_en": "COMMON WALL LIZARD",
+      "name_raw": "COMMON WALL LIZARD",
+      "name_zh": "普通壁蜥",
+      "price": 4,
+      "size": 1,
+      "rock": 1,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "487",
+      "category": "animal",
+      "name_en": "EUROPEAN GRASS SNAKE",
+      "name_raw": "EUROPEAN GRASS SNAKE",
+      "name_zh": "领纹蛇",
+      "price": 8,
+      "size": 1,
+      "rock": 0,
+      "water": 1,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CLEVER"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "488",
+      "category": "animal",
+      "name_en": "SLOW WORM",
+      "name_raw": "SLOW WORM",
+      "name_zh": "蛇蜥",
+      "price": 4,
+      "size": 1,
+      "rock": 0,
+      "water": 1,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "489",
+      "category": "animal",
+      "name_en": "SALTWATER CROCODILE",
+      "name_raw": "SALTWATER CROCODILE",
+      "name_zh": "湾鳄",
+      "price": 23,
+      "size": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Reptile",
+        "Australia"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "SNAPPING_2"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(3)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "490",
+      "category": "animal",
+      "name_en": "GOULD'S MONITOR",
+      "name_raw": "GOULD'S MONITOR",
+      "name_zh": "砂巨蜥",
+      "price": 15,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SCAVENGING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(2)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "491",
+      "category": "animal",
+      "name_en": "FRILLED LIZARD",
+      "name_raw": "FRILLED LIZARD",
+      "name_zh": "伞蜥",
+      "price": 12,
+      "size": 2,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SPRINT(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "492",
+      "category": "animal",
+      "name_en": "INLAND TAIPAN",
+      "name_raw": "INLAND TAIPAN",
+      "name_zh": "细鳞太攀蛇",
+      "price": 10,
+      "size": 2,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Australia"
+      ],
+      "requirements": [
+        "Australia",
+        "Science"
+      ],
+      "abilities": [
+        "VENOM(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "493",
+      "category": "animal",
+      "name_en": "THORNY DEVIL",
+      "name_raw": "THORNY DEVIL",
+      "name_zh": "棘蜥",
+      "price": 6,
+      "size": 1,
+      "rock": 1,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "ReptileHouse(0)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "494",
+      "category": "animal",
+      "name_en": "AFRICAN OSTRICH",
+      "name_raw": "AFRICAN OSTRICH",
+      "name_zh": "非洲鸵鸟",
+      "price": 20,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SPRINT(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(4)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "495",
+      "category": "animal",
+      "name_en": "SECRETARY BIRD",
+      "name_raw": "SECRETARY BIRD",
+      "name_zh": "蛇鹫",
+      "price": 14,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "496",
+      "category": "animal",
+      "name_en": "MARABOU",
+      "name_raw": "MARABOU",
+      "name_zh": "秃鹳",
+      "price": 10,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SCAVENGING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "497",
+      "category": "animal",
+      "name_en": "LESSER FLAMINGO",
+      "name_raw": "LESSER FLAMINGO",
+      "name_zh": "小红鹳",
+      "price": 15,
+      "size": 2,
+      "rock": 0,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POSTURING(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "498",
+      "category": "animal",
+      "name_en": "SHOEBILL",
+      "name_raw": "SHOEBILL",
+      "name_zh": "鲸头鹳",
+      "price": 9,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "abilities": [],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "499",
+      "category": "animal",
+      "name_en": "CINEREOUS VULTURE",
+      "name_raw": "CINEREOUS VULTURE",
+      "name_zh": "秃鹫",
+      "price": 16,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SCAVENGING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "500",
+      "category": "animal",
+      "name_en": "LONG-BILLED VULTURE",
+      "name_raw": "LONG-BILLED VULTURE",
+      "name_zh": "长喙兀鹫",
+      "price": 20,
+      "size": 4,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 1,
+      "reputation": 1,
+      "tags": [
+        "Bird",
+        "Asia"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "SCAVENGING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "501",
+      "category": "animal",
+      "name_en": "INDIAN PEAFOWL",
+      "name_raw": "INDIAN PEAFOWL",
+      "name_zh": "蓝孔雀",
+      "price": 18,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Asia"
+      ],
+      "requirements": [
+        "Asia"
+      ],
+      "abilities": [
+        "POSTURING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "502",
+      "category": "animal",
+      "name_en": "GREAT HORNBILL",
+      "name_raw": "GREAT HORNBILL",
+      "name_zh": "双角犀鸟",
+      "price": 13,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_BUILDING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "503",
+      "category": "animal",
+      "name_en": "SNOWY OWL",
+      "name_raw": "SNOWY OWL",
+      "name_zh": "雪鸮",
+      "price": 11,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Bird",
+        "Asia"
+      ],
+      "requirements": [
+        "Bird",
+        "Bird"
+      ],
+      "abilities": [
+        "PERCEPTION_4"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "504",
+      "category": "animal",
+      "name_en": "ANDEAN CONDOR",
+      "name_raw": "ANDEAN CONDOR",
+      "name_zh": "安第斯神鹫",
+      "price": 17,
+      "size": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Bird",
+        "Americas"
+      ],
+      "requirements": [
+        "Bird"
+      ],
+      "abilities": [
+        "SCAVENGING(4)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "505",
+      "category": "animal",
+      "name_en": "BALD EAGLE",
+      "name_raw": "BALD EAGLE",
+      "name_zh": "白头海雕",
+      "price": 23,
+      "size": 4,
+      "rock": 0,
+      "water": 1,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Americas"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "DETERMINATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "506",
+      "category": "animal",
+      "name_en": "KING VULTURE",
+      "name_raw": "KING VULTURE",
+      "name_zh": "王鹫",
+      "price": 12,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Americas"
+      ],
+      "requirements": [
+        "Bird",
+        "Bird",
+        "Bird"
+      ],
+      "abilities": [
+        "SCAVENGING(5)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "507",
+      "category": "animal",
+      "name_en": "GREATER RHEA",
+      "name_raw": "GREATER RHEA",
+      "name_zh": "大美洲鸵",
+      "price": 12,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SPRINT(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "508",
+      "category": "animal",
+      "name_en": "SCARLET MACAW",
+      "name_raw": "SCARLET MACAW",
+      "name_zh": "五彩金刚鹦鹉",
+      "price": 16,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Americas"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "POSTURING(3)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "509",
+      "category": "animal",
+      "name_en": "GOLDEN EAGLE",
+      "name_raw": "GOLDEN EAGLE",
+      "name_zh": "金雕",
+      "price": 20,
+      "size": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Europe"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "DETERMINATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "510",
+      "category": "animal",
+      "name_en": "WHITE STORK",
+      "name_raw": "WHITE STORK",
+      "name_zh": "白鹳",
+      "price": 9,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Europe"
+      ],
+      "requirements": [
+        "Europe"
+      ],
+      "abilities": [
+        "MULTIPLIER_BUILDING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "511",
+      "category": "animal",
+      "name_en": "GREATER FLAMINGO",
+      "name_raw": "GREATER FLAMINGO",
+      "name_zh": "大红鹳",
+      "price": 16,
+      "size": 3,
+      "rock": 0,
+      "water": 1,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POSTURING(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "512",
+      "category": "animal",
+      "name_en": "EURASIAN EAGLE-OWL",
+      "name_raw": "EURASIAN EAGLE-OWL",
+      "name_zh": "雕鸮",
+      "price": 10,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Europe"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "PERCEPTION_4"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "513",
+      "category": "animal",
+      "name_en": "BARN OWL",
+      "name_raw": "BARN OWL",
+      "name_zh": "仓鸮",
+      "price": 12,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PERCEPTION_4"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "514",
+      "category": "animal",
+      "name_en": "EMU",
+      "name_raw": "EMU",
+      "name_zh": "鸸鹋",
+      "price": 22,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [
+        "Australia",
+        "Australia"
+      ],
+      "abilities": [
+        "PEACOCKING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "515",
+      "category": "animal",
+      "name_en": "AUSTRALIAN PELICAN",
+      "name_raw": "AUSTRALIAN PELICAN",
+      "name_zh": "澳大利亚鹈鹕",
+      "price": 13,
+      "size": 4,
+      "rock": 0,
+      "water": 2,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "ACTION_BUILDING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "516",
+      "category": "animal",
+      "name_en": "NORTHERN CASSOWARY",
+      "name_raw": "NORTHERN CASSOWARY",
+      "name_zh": "单垂鹤鸵",
+      "price": 12,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [
+        "Partner_Zoo"
+      ],
+      "abilities": [
+        "MULTIPLIER_BUILDING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "517",
+      "category": "animal",
+      "name_en": "LAUGHING KOOKABURRA",
+      "name_raw": "LAUGHING KOOKABURRA",
+      "name_zh": "笑翠鸟",
+      "price": 9,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [
+        "Australia"
+      ],
+      "abilities": [
+        "ICONIC_ANIMAL(ContinentTag.Australia)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "518",
+      "category": "animal",
+      "name_en": "LESSER BIRD-OF-PARADISE",
+      "name_raw": "LESSER BIRD-OF-PARADISE",
+      "name_zh": "小极乐鸟",
+      "price": 15,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POSTURING(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "519",
+      "category": "animal",
+      "name_en": "(DOMESTIC) GOAT",
+      "name_raw": "(DOMESTIC) GOAT",
+      "name_zh": "家山羊",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "520",
+      "category": "animal",
+      "name_en": "SHEEP",
+      "name_raw": "SHEEP",
+      "name_zh": "绵羊",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "521",
+      "category": "animal",
+      "name_en": "HORSE",
+      "name_raw": "HORSE",
+      "name_zh": "马",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "522",
+      "category": "animal",
+      "name_en": "DONKEY",
+      "name_raw": "DONKEY",
+      "name_zh": "驴",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "INVENTIVE",
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "523",
+      "category": "animal",
+      "name_en": "DOMESTIC RABBIT",
+      "name_raw": "DOMESTIC RABBIT",
+      "name_zh": "家兔",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "524",
+      "category": "animal",
+      "name_en": "MANGALICA",
+      "name_raw": "MANGALICA",
+      "name_zh": "曼加利察猪",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "DIGGING(1)",
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "525",
+      "category": "animal",
+      "name_en": "GUINEA PIG",
+      "name_raw": "GUINEA PIG",
+      "name_zh": "豚鼠",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "526",
+      "category": "animal",
+      "name_en": "ALPACA",
+      "name_raw": "ALPACA",
+      "name_zh": "羊驼",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "527",
+      "category": "animal",
+      "name_en": "COCONUT LORIKEET",
+      "name_raw": "COCONUT LORIKEET",
+      "name_zh": "虹彩吸蜜鹦鹉",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "528",
+      "category": "animal",
+      "name_en": "BENNETT'S WALLABY",
+      "name_raw": "BENNETT'S WALLABY",
+      "name_zh": "红颈袋鼠",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POUCH(1)",
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "BASE"
+    },
+    {
+      "id": "529",
+      "category": "animal",
+      "name_en": "MAGNIFICENT SEA ANEMONE",
+      "name_raw": "MAGNIFICENT SEA ANEMONE",
+      "name_zh": "公主海葵",
+      "price": 6,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "MARK"
+      ],
+      "reef_effects": [
+        "MARK"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "530",
+      "category": "animal",
+      "name_en": "ORANGE CLOWNFISH",
+      "name_raw": "ORANGE CLOWNFISH",
+      "name_zh": "太平洋双锯鱼",
+      "price": 10,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [
+        "APPEAL(2)"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "531",
+      "category": "animal",
+      "name_en": "PALETTE SURGEONFISH",
+      "name_raw": "PALETTE SURGEONFISH",
+      "name_zh": "拟刺尾鲷",
+      "price": 9,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "TRADE"
+      ],
+      "reef_effects": [
+        "TRADE"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "532",
+      "category": "animal",
+      "name_en": "ZOOPLANKTON",
+      "name_raw": "ZOOPLANKTON",
+      "name_zh": "浮游动物",
+      "price": 4,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 1,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SEA_ANIMAL_MAGNET"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(0)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "533",
+      "category": "animal",
+      "name_en": "BLACKSIDE HAWKFISH",
+      "name_raw": "BLACKSIDE HAWKFISH",
+      "name_zh": "斑点鹰鱼",
+      "price": 11,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "POSTURING(1)"
+      ],
+      "reef_effects": [
+        "POSTURING(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "534",
+      "category": "animal",
+      "name_en": "SOUTHERN BLUE-RINGED OCTOPUS",
+      "name_raw": "SOUTHERN BLUE-RINGED OCTOPUS",
+      "name_zh": "南蓝环章鱼",
+      "price": 12,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "VENOM(1)"
+      ],
+      "reef_effects": [
+        "REEF_MONEY(3)"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "535",
+      "category": "animal",
+      "name_en": "SHARKNOSE GOBY",
+      "name_raw": "SHARKNOSE GOBY",
+      "name_zh": "金头霓虹虾虎鱼",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SYMBIOSIS",
+        "HELPFUL"
+      ],
+      "reef_effects": [
+        "HELPFUL"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "536",
+      "category": "animal",
+      "name_en": "LONGHORN COWFISH",
+      "name_raw": "LONGHORN COWFISH",
+      "name_zh": "长角鲀鱼",
+      "price": 9,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_SPONSORS"
+      ],
+      "reef_effects": [
+        "BOOST_SPONSORS"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "537",
+      "category": "animal",
+      "name_en": "BLACKBAR TRIGGERFISH",
+      "name_raw": "BLACKBAR TRIGGERFISH",
+      "name_zh": "叉斑锉鳞鲀",
+      "price": 14,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Africa"
+      ],
+      "requirements": [
+        "University"
+      ],
+      "abilities": [
+        "CONSTRICTION"
+      ],
+      "reef_effects": [
+        "TAKE_CARD_IN_RANGE"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "538",
+      "category": "animal",
+      "name_en": "DEVIL FIREFISH",
+      "name_raw": "DEVIL FIREFISH",
+      "name_zh": "斑鳍蓑鲉",
+      "price": 16,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Asia"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "VENOM(1)"
+      ],
+      "reef_effects": [
+        "INVENTIVE"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "539",
+      "category": "animal",
+      "name_en": "AMERICAN WHITESPOTTED FILEFISH",
+      "name_raw": "AMERICAN WHITESPOTTED FILEFISH",
+      "name_zh": "白点刺鼻单棘鲀",
+      "price": 12,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [],
+      "reef_effects": [
+        "CLEVER(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "540",
+      "category": "animal",
+      "name_en": "GUINEAFOWL PUFFER",
+      "name_raw": "GUINEAFOWL PUFFER",
+      "name_zh": "白点叉鼻鲀",
+      "price": 15,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "VENOM(1)"
+      ],
+      "reef_effects": [
+        "REPUTATION(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "541",
+      "category": "animal",
+      "name_en": "BLUESPOTTED RIBBONTAIL RAY",
+      "name_raw": "BLUESPOTTED RIBBONTAIL RAY",
+      "name_zh": "蓝斑条尾魟",
+      "price": 16,
+      "size": 2,
+      "rock": 0,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Asia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "DIGGING(1)"
+      ],
+      "reef_effects": [
+        "DIGGING(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "542",
+      "category": "animal",
+      "name_en": "HUMPHEAD WRASSE",
+      "name_raw": "HUMPHEAD WRASSE",
+      "name_zh": "波纹唇鱼",
+      "price": 22,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Africa"
+      ],
+      "requirements": [
+        "University"
+      ],
+      "abilities": [
+        "EXTRA_SHIFT"
+      ],
+      "reef_effects": [
+        "EXTRA_SHIFT"
+      ],
+      "special_enclosures": [
+        "Aquarium(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "543",
+      "category": "animal",
+      "name_en": "COASTAL MANTA RAY",
+      "name_raw": "COASTAL MANTA RAY",
+      "name_zh": "珊瑚礁鬼蝠魟",
+      "price": 23,
+      "size": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "SeaAnimal",
+        "Asia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "GLIDE(3)"
+      ],
+      "reef_effects": [
+        "CONSERVATION_POINT(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(4)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "544",
+      "category": "animal",
+      "name_en": "CARIBBEAN REEF SHARK",
+      "name_raw": "CARIBBEAN REEF SHARK",
+      "name_zh": "加勒比真鲨",
+      "price": 20,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "SeaAnimal",
+        "Predator",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SHARK_ATTACK(1)"
+      ],
+      "reef_effects": [
+        "SHARK_ATTACK(1)"
+      ],
+      "special_enclosures": [
+        "Aquarium(3)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "545",
+      "category": "animal",
+      "name_en": "LONGCOMB SAWFISH",
+      "name_raw": "LONGCOMB SAWFISH",
+      "name_zh": "后鳍锯鳐",
+      "price": 21,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 9,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "SeaAnimal",
+        "Africa"
+      ],
+      "requirements": [
+        "SeaAnimal"
+      ],
+      "abilities": [
+        "CUT_DOWN"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(3)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "546",
+      "category": "animal",
+      "name_en": "SAND TIGER SHARK",
+      "name_raw": "SAND TIGER SHARK",
+      "name_zh": "锥齿鲨",
+      "price": 32,
+      "size": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Predator",
+        "Australia"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "SHARK_ATTACK(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(4)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "547",
+      "category": "animal",
+      "name_en": "MEDITERRANEAN RAINBOW",
+      "name_raw": "MEDITERRANEAN RAINBOW",
+      "name_zh": "杂斑盔鱼",
+      "price": 8,
+      "size": 1,
+      "rock": 1,
+      "water": 0,
+      "appeal": 3,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SYMBIOSIS"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(0)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "548",
+      "category": "animal",
+      "name_en": "LINED SEAHORSE",
+      "name_raw": "LINED SEAHORSE",
+      "name_zh": "欧洲海马",
+      "price": 7,
+      "size": 1,
+      "rock": 1,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "CAMOUFLAGE",
+        "POUCH(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "549",
+      "category": "animal",
+      "name_en": "COMMON OCTOPUS",
+      "name_raw": "COMMON OCTOPUS",
+      "name_zh": "真蛸",
+      "price": 9,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Europe"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "CAMOUFLAGE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "550",
+      "category": "animal",
+      "name_en": "COMPASS JELLYFISH",
+      "name_raw": "COMPASS JELLYFISH",
+      "name_zh": "罗盘水母",
+      "price": 10,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Europe"
+      ],
+      "requirements": [
+        "Reputation_3"
+      ],
+      "abilities": [
+        "GLIDE(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "551",
+      "category": "animal",
+      "name_en": "LOGGERHEAD SEA TURTLE",
+      "name_raw": "LOGGERHEAD SEA TURTLE",
+      "name_zh": "红海龟",
+      "price": 23,
+      "size": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 8,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Reptile",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SCUBA_DIVE",
+        "MARKETING"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(3)",
+        "ReptileHouse(3)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "552",
+      "category": "animal",
+      "name_en": "GREEN SEA TURTLE",
+      "name_raw": "GREEN SEA TURTLE",
+      "name_zh": "绿海龟",
+      "price": 17,
+      "size": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Reptile",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "SCUBA_DIVE"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(2)",
+        "ReptileHouse(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "553",
+      "category": "animal",
+      "name_en": "TAMBAQUI",
+      "name_raw": "TAMBAQUI",
+      "name_zh": "大盖巨脂鲤",
+      "price": 15,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Herbivore",
+        "Americas"
+      ],
+      "requirements": [],
+      "abilities": [
+        "ADAPT(1)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(1)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "554",
+      "category": "animal",
+      "name_en": "AFRICAN PENGUIN",
+      "name_raw": "AFRICAN PENGUIN",
+      "name_zh": "斑嘴环企鹅",
+      "price": 18,
+      "size": 3,
+      "rock": 1,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "SeaAnimal",
+        "Bird",
+        "Africa"
+      ],
+      "requirements": [
+        "AnimalsII"
+      ],
+      "abilities": [
+        "ADAPT(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "Aquarium(2)"
+      ],
+      "wave": true,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "555",
+      "category": "animal",
+      "name_en": "GOLDEN SNUB-NOSED MONKEY",
+      "name_raw": "GOLDEN SNUB-NOSED MONKEY",
+      "name_zh": "川金丝猴",
+      "price": 18,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Asia"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "abilities": [
+        "PILFERING_1"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "556",
+      "category": "animal",
+      "name_en": "WOLVERINE",
+      "name_raw": "WOLVERINE",
+      "name_zh": "貂熊",
+      "price": 15,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 5,
+      "conservation": 0,
+      "reputation": 1,
+      "tags": [
+        "Bear",
+        "Predator",
+        "Europe"
+      ],
+      "requirements": [],
+      "abilities": [
+        "BOOST_ASSOCIATION"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "557",
+      "category": "animal",
+      "name_en": "Vietnamese Pot-Bellied Pig",
+      "name_raw": "VIETNAMESE POT-BELLIED PIG",
+      "name_zh": "越南大肚猪",
+      "price": 7,
+      "size": 1,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [],
+      "abilities": [
+        "PETTING_ZOO_ANIMAL"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "PettingZoo(1)"
+      ],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "558",
+      "category": "animal",
+      "name_en": "NORTHERN MURIQUI",
+      "name_raw": "NORTHERN MURIQUI",
+      "name_zh": "北绒毛蛛猴",
+      "price": 16,
+      "size": 4,
+      "rock": 1,
+      "water": 0,
+      "appeal": 6,
+      "conservation": 1,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Americas"
+      ],
+      "requirements": [
+        "University"
+      ],
+      "abilities": [
+        "MONKEY_GANG"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "559",
+      "category": "animal",
+      "name_en": "COQUERELS SIFAKA",
+      "name_raw": "COQUERELS SIFAKA",
+      "name_zh": "克氏冕狐猴",
+      "price": 17,
+      "size": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 7,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate",
+        "Africa"
+      ],
+      "requirements": [],
+      "abilities": [
+        "MONKEY_GANG",
+        "JUMPING(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "560",
+      "category": "animal",
+      "name_en": "BRAHMINY KITE",
+      "name_raw": "BRAHMINY KITE",
+      "name_zh": "栗鸢",
+      "price": 12,
+      "size": 3,
+      "rock": 1,
+      "water": 1,
+      "appeal": 6,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird",
+        "Australia"
+      ],
+      "requirements": [],
+      "abilities": [
+        "HUNTER(2)"
+      ],
+      "reef_effects": [],
+      "special_enclosures": [
+        "LargeBirdAviary(1)"
+      ],
+      "wave": false,
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "201",
+      "category": "sponsor",
+      "name_en": "SCIENCE LAB",
+      "name_raw": "SCIENCE LAB",
+      "name_zh": "科学实验室",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "Take 1 card from the deck or in reputation range.",
+        "Take 1 card from the deck or in reputation range.",
+        "Gain {ConservationPoint-1} / {ConservationPoint-2} for 3 / 6 research icons."
+      ],
+      "effects_zh": [
+        "**收入：** 从牌库或声望范围内拿取1张卡牌。",
+        "从牌库抽一张牌或者从声望范围内获得一张牌。",
+        "3/6个研究图标，获得 {ConservationPoint-1} / {ConservationPoint-2} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "202",
+      "category": "sponsor",
+      "name_en": "SPOKESPERSON",
+      "name_raw": "SPOKESPERSON",
+      "name_zh": "发言人",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "effects_en": [
+        "Each time you play a research icon into your zoo, gain {Reputation-1} ."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出研究图标时，获得 {Reputation-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "203",
+      "category": "sponsor",
+      "name_en": "VETERINARIAN",
+      "name_raw": "VETERINARIAN",
+      "name_zh": "兽医",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Supporting a conservation project requires only {Slot-4} ."
+      ],
+      "effects_zh": [
+        "支持保护项目，仅需 {Slot-4} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "204",
+      "category": "sponsor",
+      "name_en": "SCIENCE MUSEUM",
+      "name_raw": "SCIENCE MUSEUM",
+      "name_zh": "科学博物馆",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science",
+        "Science",
+        "Science",
+        "Science"
+      ],
+      "effects_en": [
+        "Each time you play a research icon into your zoo, gain {ConservationPoint-1} ."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出研究图标时，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "205",
+      "category": "sponsor",
+      "name_en": "GORILLA FIELD RESEARCH",
+      "name_raw": "GORILLA FIELD RESEARCH",
+      "name_zh": "大猩猩野外研究",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 1,
+      "reputation": 2,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science",
+        "Science",
+        "Science"
+      ],
+      "effects_en": [],
+      "effects_zh": [],
+      "source": "BASE"
+    },
+    {
+      "id": "206",
+      "category": "sponsor",
+      "name_en": "MEDICAL BREAKTHROUGH",
+      "name_raw": "MEDICAL BREAKTHROUGH",
+      "name_zh": "医学突破",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science",
+        "Science",
+        "Science",
+        "Science"
+      ],
+      "effects_en": [
+        "Income: Gain {ConservationPoint-1} ."
+      ],
+      "effects_zh": [
+        "**收入：** 获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "207",
+      "category": "sponsor",
+      "name_en": "BASIC RESEARCH",
+      "name_raw": "BASIC RESEARCH",
+      "name_zh": "基础研究",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "SponsorsII",
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {ConservationPoint-1} each for 2 different continent and/or animal category icons. For each {ConservationPoint-1} that you gain this way, all other players gain {Money-2} ."
+      ],
+      "effects_zh": [
+        "每有2个不同的大洲和/或动物类目图标，获得 {ConservationPoint-1} 。你以此方式每获得 {ConservationPoint-1} , 每位其他玩家获得 {Money-2} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "208",
+      "category": "sponsor",
+      "name_en": "SCIENCE LIBRARY",
+      "name_raw": "SCIENCE LIBRARY",
+      "name_zh": "科学图书馆",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a research icon is played into any zoo, gain {Money-2} .",
+        "Gain {ConservationPoint-1} for 5 different animal category icons."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出研究图标时， <br> 获得 {Money-2} 。",
+        "5个不同的动物类目图标，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "209",
+      "category": "sponsor",
+      "name_en": "TECHNOLOGY INSTITUTE",
+      "name_raw": "TECHNOLOGY INSTITUTE",
+      "name_zh": "技术研究所",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Income: Gain 1 {XToken} -token."
+      ],
+      "effects_zh": [
+        "**收入：** 获得1枚 {XToken} 标记。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "210",
+      "category": "sponsor",
+      "name_en": "EXPERT ON THE AMERICAS",
+      "name_raw": "EXPERT ON THE AMERICAS",
+      "name_zh": "美洲专家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Americas"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play an Americas icon into your zoo, you may build 1 kiosk for free."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出美洲图标时，你可以免费建造一个贩售亭。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "211",
+      "category": "sponsor",
+      "name_en": "EXPERT ON EUROPE",
+      "name_raw": "EXPERT ON EUROPE",
+      "name_zh": "欧洲专家",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Europe"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a Europe icon into your zoo, you may build a 1-space enclosure for free."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出欧洲图标时，你可以免费建造1个1格饲养区。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "212",
+      "category": "sponsor",
+      "name_en": "EXPERT ON AUSTRALIA",
+      "name_raw": "EXPERT ON AUSTRALIA",
+      "name_zh": "澳洲专家",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Australia"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play an Australia icon into your zoo, you may place 1 card from your hand under this card to gain {Appeal-2} (pouch 1)."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出澳洲图标时，你可以从你的手牌中放置1张卡牌到本卡牌下方，以获得 {Appeal-2} (育儿袋 1)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "213",
+      "category": "sponsor",
+      "name_en": "EXPERT ON ASIA",
+      "name_raw": "EXPERT ON ASIA",
+      "name_zh": "亚洲专家",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Asia"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play an Asia icon into your zoo, you may build 1 pavilion for free."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出亚洲图标时，你可以免费建造1个休憩亭。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "214",
+      "category": "sponsor",
+      "name_en": "EXPERT ON AFRICA",
+      "name_raw": "EXPERT ON AFRICA",
+      "name_zh": "非洲专家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Africa"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play an Africa icon into your zoo, you may place any action card on {Slot-1} ."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出非洲图标时，在你当前行动完成后，你可以将任意一张行动卡牌放置到 {Slot-1} (机灵)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "215",
+      "category": "sponsor",
+      "name_en": "BREEDING COOPERATION",
+      "name_raw": "BREEDING COOPERATION",
+      "name_zh": "全球繁育计划",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Partner_Zoo",
+        "Partner_Zoo"
+      ],
+      "effects_en": [
+        "When playing this card, place 2 player tokens on it. When supporting a **base** conservation project, you may discard exactly 1 token as any icon.",
+        "Gain {ConservationPoint-1} for 5 <br> supports of <br> conservation projects."
+      ],
+      "effects_zh": [
+        "打出本卡牌时，在本卡牌上放置2个玩家标记。当支持 **基础** 保护项目时，你可以弃除本卡牌上的1个标记(仅限1个)以代表任一图标。",
+        "支持了5个保护项目，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "216",
+      "category": "sponsor",
+      "name_en": "TALENTED COMMUNICATOR",
+      "name_raw": "TALENTED COMMUNICATOR",
+      "name_zh": "优秀的协调员",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "Hire 1 association worker. <br> (Full-throated)."
+      ],
+      "effects_zh": [
+        "雇佣1个协会事务员(呼唤)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "217",
+      "category": "sponsor",
+      "name_en": "ENGINEER",
+      "name_raw": "ENGINEER",
+      "name_zh": "工程师",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Each time you build at least 1 building with a Build action {BuildActionCard} . you may build exactly 1 more of the same kind (except for special enclosures) <br> at the normal cost."
+      ],
+      "effects_zh": [
+        "每当你使用“建造”行动 {BuildActionCard} 建造至少1个建筑时，你可以多建造 **1个相同类型** 的建筑(特殊饲养区除外)，按正常费用支付。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "218",
+      "category": "sponsor",
+      "name_en": "BREEDING PROGRAM",
+      "name_raw": "BREEDING PROGRAM",
+      "name_zh": "育种计划",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Science",
+        "Science"
+      ],
+      "effects_en": [
+        "When playing this card, place 2 player tokens on it. When supporting a **base** conservation project, you may discard exactly 1 token as any icon.",
+        "Gain {ConservationPoint-1} for 5 <br> supports of <br> conservation projects."
+      ],
+      "effects_zh": [
+        "打出本卡牌时，在本卡牌上放置2个玩家标记。当支持 **基础** 保护项目时，你可以弃除本卡牌上的1个标记(仅限1个)以代表任一图标。",
+        "支持5个保护项目，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "219",
+      "category": "sponsor",
+      "name_en": "DIVERSITY RESEARCHER",
+      "name_raw": "DIVERSITY RESEARCHER",
+      "name_zh": "综合研究员",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "You may build over water and rock spaces. Ignore all requirements for water and rock spaces.",
+        "Gain {Money-2} for each water and rock requirement."
+      ],
+      "effects_zh": [
+        "你可以覆盖水域和岩石格。忽略所有水域和岩石的需求。",
+        "每个水域和岩石的需求，获得 {Money-2} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "220",
+      "category": "sponsor",
+      "name_en": "FEDERAL GRANTS",
+      "name_raw": "FEDERAL GRANTS",
+      "name_zh": "联邦资助金",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "**Income:** Gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "**收入：** 获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "221",
+      "category": "sponsor",
+      "name_en": "ARCHEOLOGIST",
+      "name_raw": "ARCHEOLOGIST",
+      "name_zh": "考古学家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "effects_en": [
+        "Each time you gain the placement bonus of a border space in your zoo, you additionally gain another free placement bonus."
+      ],
+      "effects_zh": [
+        "每次你获得你动物园边界格的放置奖励时，你免费获得你动物园中另一个未覆盖的放置奖励。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "222",
+      "category": "sponsor",
+      "name_en": "RELEASE OF PATENTS",
+      "name_raw": "RELEASE OF PATENTS",
+      "name_zh": "发布专利",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {ConservationPoint-1} each for each research icon. For each {ConservationPoint-1} that you gain this way, all other players gain {Money-2} ."
+      ],
+      "effects_zh": [
+        "你的动物园里每个研究图标，获得 {ConservationPoint-1} (最多3)。你以此方式每获得 {ConservationPoint-1} ，每位其他玩家获得 {Money-2} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "223",
+      "category": "sponsor",
+      "name_en": "SCIENCE INSTITUTE",
+      "name_raw": "SCIENCE INSTITUTE",
+      "name_zh": "科研机构",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science",
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [],
+      "effects_zh": [],
+      "source": "BASE"
+    },
+    {
+      "id": "224",
+      "category": "sponsor",
+      "name_en": "MIGRATION RECORDING",
+      "name_raw": "MIGRATION RECORDING",
+      "name_zh": "迁徙记录",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "effects_en": [
+        "Each time you support a Release into the Wild conservation project, additionally gain {ConservationPoint-1} . You may support every Release into the Wild conservation project more than once."
+      ],
+      "effects_zh": [
+        "每当你支持 **放归野外** 的保护项目时，额外获得 {ConservationPoint-1} 。 <br> 你可以多次支持每一个 **放归野外** 的保护项目。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "225",
+      "category": "sponsor",
+      "name_en": "QUARANTINE LAB",
+      "name_raw": "QUARANTINE LAB",
+      "name_zh": "检疫实验室",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "The effects of Venom, Constriction, Hypnosis, and Pilfering do not affect you.",
+        "Gain {ConservationPoint-1} for 5 different continent icons."
+      ],
+      "effects_zh": [
+        "**毒液、缠绕、催眠** 和 **偷窃** 的效果，对你无效。",
+        "5个不同的大洲图标，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "226",
+      "category": "sponsor",
+      "name_en": "FOREIGN INSTITUTE",
+      "name_raw": "FOREIGN INSTITUTE",
+      "name_zh": "海外研究所",
+      "strength": 6,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 2,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Gain {ConservationPoint-1} for 5 different continent icons."
+      ],
+      "effects_zh": [
+        "5个不同的大洲图标，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "227",
+      "category": "sponsor",
+      "name_en": "WAZA SPECIAL ASSIGNMENT",
+      "name_raw": "WAZA SPECIAL ASSIGNMENT",
+      "name_zh": "世界动物园协会特别任务",
+      "strength": 6,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Choose and mark on this card. Successively reveal cards from the deck and take the first card of the chosen kind.",
+        "You must not play the other kind any more. Each time you play a small or large animal, you gain {Appeal-2} or {Appeal-4} respectively."
+      ],
+      "effects_zh": [
+        "选择并标记本卡牌上的 {SizeAnimal-2} 或 {SizeAnimal-4} 。从牌库中逐一展示卡牌，将第一张所选择类型的动物卡牌加入你的手牌，然后将其余的卡牌塞入牌库 **底部** 。",
+        "你不能再打出未放标记的类型。每当你打出小型或大型动物时，你获得 {Appeal-2} 或 {Appeal-4} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "228",
+      "category": "sponsor",
+      "name_en": "WAZA SMALL ANIMAL PROGRAM",
+      "name_raw": "WAZA SMALL ANIMAL PROGRAM",
+      "name_zh": "世界动物园协会小型动物计划",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Each time you play only small animals in the Animals action {AnimalActionCard} , you may play 1 further small animal at the normal cost. After that, take 1 small animal from the <br> display (if available)."
+      ],
+      "effects_zh": [
+        "每次你在“动物”行动 {AnimalActionCard} 中， **仅仅** 打出 **小型动物** 时，你可以从你的手牌中按正常费用再打出1个小型动物。随后，从展示区拿取1个小型动物(如果有)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "229",
+      "category": "sponsor",
+      "name_en": "EXPERT IN SMALL ANIMALS",
+      "name_raw": "EXPERT IN SMALL ANIMALS",
+      "name_zh": "小型动物专家",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Your cost to play a small animal is reduced by {Money-3} ."
+      ],
+      "effects_zh": [
+        "你打出小型动物的费用减 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "230",
+      "category": "sponsor",
+      "name_en": "EXPERT IN LARGE ANIMALS",
+      "name_raw": "EXPERT IN LARGE ANIMALS",
+      "name_zh": "大型动物专家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Your cost to play a large animal is reduced by {Money-4} ."
+      ],
+      "effects_zh": [
+        "你打出大型动物的费用减 {Money-4} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "231",
+      "category": "sponsor",
+      "name_en": "SPONSORSHIP: PRIMATES",
+      "name_raw": "SPONSORSHIP: PRIMATES",
+      "name_zh": "灵长类资助计划",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Primate"
+      ],
+      "effects_en": [
+        "**Income:** <br> Gain {Money-3} / {Money-6} / {Money-9} for 1/3/5 primate icons in your zoo."
+      ],
+      "effects_zh": [
+        "**收入：** 你的动物园里有1/3/5个灵长类图标，获得 {Money-3} / {Money-6} / {Money-9} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "232",
+      "category": "sponsor",
+      "name_en": "SPONSORSHIP: REPTILES",
+      "name_raw": "SPONSORSHIP: REPTILES",
+      "name_zh": "爬行类资助计划",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Reptile"
+      ],
+      "effects_en": [
+        "**Income:** <br> Gain {Money-3} / {Money-6} / {Money-9} for 1/3/5 reptile icons in your zoo."
+      ],
+      "effects_zh": [
+        "**收入：** 你的动物园里有1/3/5个爬行类图标，获得 {Money-3} / {Money-6} / {Money-9} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "233",
+      "category": "sponsor",
+      "name_en": "SPONSORSHIP: VULTURES",
+      "name_raw": "SPONSORSHIP: VULTURES",
+      "name_zh": "秃鹫资助计划",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Bird"
+      ],
+      "effects_en": [
+        "**Income:** <br> Gain {Money-3} / {Money-6} / {Money-9} for 1/3/5 bird icons in your zoo."
+      ],
+      "effects_zh": [
+        "**收入：** 你的动物园里有1/3/5个鸟类图标，获得 {Money-3} / {Money-6} / {Money-9} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "234",
+      "category": "sponsor",
+      "name_en": "SPONSORSHIP: LIONS",
+      "name_raw": "SPONSORSHIP: LIONS",
+      "name_zh": "狮子资助计划",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Predator"
+      ],
+      "effects_en": [
+        "**Income:** <br> Gain {Money-3} / {Money-6} / {Money-9} for 1/3/5 predator icons in your zoo."
+      ],
+      "effects_zh": [
+        "**收入：** 你的动物园里有1/3/5个食肉类图标，获得 {Money-3} / {Money-6} / {Money-9} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "235",
+      "category": "sponsor",
+      "name_en": "SPONSORSHIP: ELEPHANTS",
+      "name_raw": "SPONSORSHIP: ELEPHANTS",
+      "name_zh": "大象资助计划",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Herbivore"
+      ],
+      "effects_en": [
+        "**Income:** <br> Gain {Money-3} / {Money-6} / {Money-9} for 1/3/5 herbivore icons in your zoo."
+      ],
+      "effects_zh": [
+        "**收入：** 你的动物园里有1/3/5个食草类图标，获得 {Money-3} / {Money-6} / {Money-9} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "236",
+      "category": "sponsor",
+      "name_en": "PRIMATOLOGIST",
+      "name_raw": "PRIMATOLOGIST",
+      "name_zh": "灵长类动物学家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a primate icon is played into **any** zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出灵长类图标时，获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "237",
+      "category": "sponsor",
+      "name_en": "HERPETOLOGIST",
+      "name_raw": "HERPETOLOGIST",
+      "name_zh": "爬行类动物学家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a reptile icon is played into **any** zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出爬行类图标时，获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "238",
+      "category": "sponsor",
+      "name_en": "ORNITHOLOGIST",
+      "name_raw": "ORNITHOLOGIST",
+      "name_zh": "鸟类学家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a bird icon is played into **any** zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出鸟类图标时，获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "239",
+      "category": "sponsor",
+      "name_en": "EXPERT IN PREDATORS",
+      "name_raw": "EXPERT IN PREDATORS",
+      "name_zh": "食肉动物专家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a predator icon is played into **any** zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出食肉类图标时，获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "240",
+      "category": "sponsor",
+      "name_en": "EXPERT IN HERBIVORES",
+      "name_raw": "EXPERT IN HERBIVORES",
+      "name_zh": "食草动物专家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a herbivore icon is played into **any** zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出食草类图标时，获得 {Money-3} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "241",
+      "category": "sponsor",
+      "name_en": "HYDROLOGIST",
+      "name_raw": "HYDROLOGIST",
+      "name_zh": "水文学家",
+      "strength": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Water"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "For each space you cover that is next to a water space, gain {Money-1} .",
+        "Gain {ConservationPoint-1} , if all water spaces are connected."
+      ],
+      "effects_zh": [
+        "你每覆盖一个与水域相邻的六角格， <br> 获得 {Money-1} 。",
+        "如果所有的水域格都已相连，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "242",
+      "category": "sponsor",
+      "name_en": "GEOLOGIST",
+      "name_raw": "GEOLOGIST",
+      "name_zh": "地质学家",
+      "strength": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Rock"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "For each space you cover that is next to a rock space, gain {Money-1} .",
+        "Gain {ConservationPoint-1} , if all rock spaces are connected."
+      ],
+      "effects_zh": [
+        "你每覆盖一个与岩石相邻的六角格， <br> 获得 {Money-1} 。",
+        "如果所有的岩石格都已相连，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "243",
+      "category": "sponsor",
+      "name_en": "MEERKAT DEN",
+      "name_raw": "MEERKAT DEN",
+      "name_zh": "狐獴窝",
+      "strength": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore"
+      ],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Each time you play a herbivore icon into your zoo, gain {Appeal-2} .",
+        "Place next to at least 1 rock space."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出食草类图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻1个岩石格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "244",
+      "category": "sponsor",
+      "name_en": "PENGUIN POOL",
+      "name_raw": "PENGUIN POOL",
+      "name_zh": "企鹅馆",
+      "strength": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird"
+      ],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Each time you play a bird icon into your zoo, gain {Appeal-2} .",
+        "Place next to at least 1 water space."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出鸟类图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻1个水域格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "245",
+      "category": "sponsor",
+      "name_en": "AQUARIUM",
+      "name_raw": "AQUARIUM",
+      "name_zh": "水族馆",
+      "strength": 5,
+      "rock": 0,
+      "water": 2,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Each time you play a water icon into your zoo, gain {Appeal-2} .",
+        "Place next to at least 2 water spaces."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出水域图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻2个水域格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "246",
+      "category": "sponsor",
+      "name_en": "CABLE CAR",
+      "name_raw": "CABLE CAR",
+      "name_zh": "空中索道",
+      "strength": 6,
+      "rock": 2,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a rock icon into your zoo, gain {Appeal-2} .",
+        "Place next to at least 2 rock spaces."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出岩石图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻2个岩石格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "247",
+      "category": "sponsor",
+      "name_en": "BABOON ROCK",
+      "name_raw": "BABOON ROCK",
+      "name_zh": "狒狒栖息岩",
+      "strength": 6,
+      "rock": 1,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a primate icon into your zoo, gain {Appeal-2} .",
+        "Place next to at least 1 rock space."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出灵长类图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻1个岩石格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "248",
+      "category": "sponsor",
+      "name_en": "RHESUS MONKEY PARK",
+      "name_raw": "RHESUS MONKEY PARK",
+      "name_zh": "猕猴园",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a primate icon into your zoo, gain 1 {XToken} -token."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出灵长类图标时，获得 1个 {XToken} 标记。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "249",
+      "category": "sponsor",
+      "name_en": "BARRED OWL HUT",
+      "name_raw": "BARRED OWL HUT",
+      "name_zh": "猫头鹰棚屋",
+      "strength": 6,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a bird icon into your zoo, draw 2 cards from the deck. Keep 1 and discard the other (Perception 2)."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出鸟类图标时，从牌库中抓取2张卡牌。保留1张并弃除另一张(洞察力 2)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "250",
+      "category": "sponsor",
+      "name_en": "SEA TURTLE TANK",
+      "name_raw": "SEA TURTLE TANK",
+      "name_zh": "海龟水族箱",
+      "strength": 5,
+      "rock": 0,
+      "water": 1,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a reptile icon into your zoo, you may sell up to 2 cards from your hand for each (Sunbathing 2)."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出爬行类图标时，你可以从你的手牌中卖出最多2张卡牌，每张卡牌 {Money-4} (日光浴 2)。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "251",
+      "category": "sponsor",
+      "name_en": "POLAR BEAR EXHIBIT",
+      "name_raw": "POLAR BEAR EXHIBIT",
+      "name_zh": "北极熊展",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bear",
+        "Predator"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a bear icon is played into any zoo, gain {Appeal-2} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出熊类图标时，获得 {Appeal-2} 。",
+        "放置到至少相邻1个水域格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "252",
+      "category": "sponsor",
+      "name_en": "SPOTTED HYENA COMPOUND",
+      "name_raw": "SPOTTED HYENA COMPOUND",
+      "name_zh": "斑鬣狗围场",
+      "strength": 5,
+      "rock": 1,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a predator icon into your zoo, reveal the topmost X cards of the deck. Add 1 animal card to your hand. Discard the other cards. (X = number of your predator icons) ."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出食肉类图标时，展示牌库顶端的X张卡牌。将1张动物卡牌加入你的手牌。弃除其余的卡牌。(X=你动物园里食肉类图标的数量)(狩猎X)。",
+        "放置到至少相邻1个岩石格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "253",
+      "category": "sponsor",
+      "name_en": "OKAPI STABLE",
+      "name_raw": "OKAPI STABLE",
+      "name_zh": "霍加狓棚厩",
+      "strength": 6,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Place 3 player tokens on this card. Each time you play a Herbivore icon into your zoo, you may remove 1 token and play a sponsors card for {Money-X} ( {Money-X} = {Slot-X} )."
+      ],
+      "effects_zh": [
+        "打出本卡牌时，在本卡牌上放置 **3个玩家标记** 。每次你在 **你的动物园** 中打出食草类图标时，你可以移除本卡牌上的1个标记并支付 {Money-X} ，以打出一张赞助商卡牌( {Money-X} = {Slot-X} )。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "254",
+      "category": "sponsor",
+      "name_en": "ZOO SCHOOL",
+      "name_raw": "ZOO SCHOOL",
+      "name_zh": "动物园课外学校",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 1,
+      "reputation": 1,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Place on at least 2 border spaces. Take 1 card from the deck or in reputation range."
+      ],
+      "effects_zh": [
+        "放置到至少2个边界格的位置。从牌库或声望范围内拿取1张卡牌。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "255",
+      "category": "sponsor",
+      "name_en": "ADVENTURE PLAYGROUND",
+      "name_raw": "ADVENTURE PLAYGROUND",
+      "name_zh": "儿童游乐园",
+      "strength": 3,
+      "rock": 1,
+      "water": 0,
+      "appeal": 4,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Place next to at least 1 rock space."
+      ],
+      "effects_zh": [
+        "放置到至少相邻1个岩石格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "256",
+      "category": "sponsor",
+      "name_en": "WATER PLAYGROUND",
+      "name_raw": "WATER PLAYGROUND",
+      "name_zh": "水上乐园",
+      "strength": 3,
+      "rock": 0,
+      "water": 1,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Place next to at least 1 water space."
+      ],
+      "effects_zh": [
+        "放置到至少相邻1个水域格的位置。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "257",
+      "category": "sponsor",
+      "name_en": "SIDE ENTRANCE",
+      "name_raw": "SIDE ENTRANCE",
+      "name_zh": "园区边门",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Place on 2 border spaces. Need not be adjacent to other buildings.",
+        "**Income:** Gain {Money-2} for each building, except empty standard enclosures, next to the side entrance.",
+        "Gain {Appeal-5} if zoo is completely covered."
+      ],
+      "effects_zh": [
+        "放置到2个边界格的位置。不必与其他建筑相邻。",
+        "**收入：** 每个相邻“园区边门”的建筑(闲置的标准饲养区除外)，获得 {Money-2} 。",
+        "如果地图被全部覆盖，则获得 {Appeal-5} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "258",
+      "category": "sponsor",
+      "name_en": "NATIVE SEABIRDS",
+      "name_raw": "NATIVE SEABIRDS",
+      "name_zh": "本地海鸟",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Bird"
+      ],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {Appeal-1} for each connected water space.",
+        "Gain {ConservationPoint-1} for each 2 unconnected water spaces."
+      ],
+      "effects_zh": [
+        "每个相连的水域格，获得 {Appeal-1} 。",
+        "每2个孤立的水域格，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "259",
+      "category": "sponsor",
+      "name_en": "NATIVE LIZARDS",
+      "name_raw": "NATIVE LIZARDS",
+      "name_zh": "本地蜥蜴",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Reptile"
+      ],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {Appeal-1} for each connected rock space.",
+        "Gain {ConservationPoint-1} for each 2 unconnected rock spaces."
+      ],
+      "effects_zh": [
+        "每个相连的岩石格，获得 {Appeal-1} 。",
+        "每2个孤立的岩石格，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "260",
+      "category": "sponsor",
+      "name_en": "NATIVE FARM ANIMALS",
+      "name_raw": "NATIVE FARM ANIMALS",
+      "name_zh": "本地农牧动物",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Herbivore"
+      ],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {Appeal-1} for each connected border space without buildings.",
+        "Gain {ConservationPoint-1} for each group of 6 spaces without buildings."
+      ],
+      "effects_zh": [
+        "每个相连的没有建筑的边界格，获得 {Appeal-1} 。",
+        "每一组由6个没有建筑的可建造六角格连成的区域，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "261",
+      "category": "sponsor",
+      "name_en": "GUIDED SCHOOL TOURS",
+      "name_raw": "GUIDED SCHOOL TOURS",
+      "name_zh": "导游学校参观",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Gain {ConservationPoint-1} for 5 different animal category icons."
+      ],
+      "effects_zh": [
+        "5个不同的动物类目图标，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "262",
+      "category": "sponsor",
+      "name_en": "EXPLORER",
+      "name_raw": "EXPLORER",
+      "name_zh": "探险家",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "Each time you gain a continent or animal category icon that is not yet in your zoo, gain {Appeal-1} and {Money-2} .",
+        "{Money-2} for each different continent or animal category icon in your zoo."
+      ],
+      "effects_zh": [
+        "每次你获得还未在 **你动物园** 里出现的大洲或动物类目图标时，获得 {Appeal-1} 和 {Money-2} 。",
+        "你的动物园里每个不同的大洲和动物类目图标，获得 {Money-2} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "263",
+      "category": "sponsor",
+      "name_en": "WAZA LARGE ANIMAL PROGRAM",
+      "name_raw": "WAZA LARGE ANIMAL PROGRAM",
+      "name_zh": "世界动物园协会大型动物计划",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "SponsorsII",
+        "Reputation"
+      ],
+      "effects_en": [
+        "If you play a large animal, you may ignore 1 condition of your choice.",
+        "You may place 1 5-space enclosure for free."
+      ],
+      "effects_zh": [
+        "如果你打出大型动物，你可以忽略1个由你选择的条件。",
+        "你可以免费放置1个5格饲养区。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "264",
+      "category": "sponsor",
+      "name_en": "FREE-RANGE NEW WORLD MONKEYS",
+      "name_raw": "FREE-RANGE NEW WORLD MONKEYS",
+      "name_zh": "自由放养的新世界猴",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Primate"
+      ],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {Appeal-1} for each connected space with a placement bonus.",
+        "Gain {ConservationPoint-1} for each 2 unconnected spaces with a placement bonus."
+      ],
+      "effects_zh": [
+        "每个相连的具有放置奖励的六角格， <br> 获得 {Appeal-1} 。",
+        "每2个孤立的具有放置奖励的六角格， <br> 获得 {ConservationPoint-1} 。"
+      ],
+      "source": "BASE"
+    },
+    {
+      "id": "265",
+      "category": "sponsor",
+      "name_en": "FRANCHISE BUSINESS",
+      "name_raw": "FRANCHISE BUSINESS",
+      "name_zh": "特许经营",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "Kiosk"
+      ],
+      "effects_en": [
+        "Gain {Money-1} for each kiosk in other zoos.",
+        "Place a kiosk.",
+        "If you have 5 kiosks, gain {ConservationPoint-1} ."
+      ],
+      "effects_zh": [
+        "**收入：其他动物园** 里每有一个贩售亭，获得 {Money-1} 。",
+        "免费放置一个贩售亭。",
+        "如果你拥有5个贩售亭, 则获得 {ConservationPoint-1} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "266",
+      "category": "sponsor",
+      "name_en": "MARINE BIOLOGIST",
+      "name_raw": "MARINE BIOLOGIST",
+      "name_zh": "海洋生物学家",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time a sea animal icon <br> is played into any zoo, gain {Money-3} ."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出海洋类 <br> 图标时，获得 {Money-3} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "267",
+      "category": "sponsor",
+      "name_en": "FARM CAT",
+      "name_raw": "FARM CAT",
+      "name_zh": "农场猫",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Predator"
+      ],
+      "requirements": [
+        "Appeal"
+      ],
+      "effects_en": [
+        "Gain {ConservationPoint-1} for each {Kiosk} with at least 3 empty building spaces next to it (max. {ConservationPoint-3} )."
+      ],
+      "effects_zh": [
+        "每个至少相邻3个空置可建造六角格 <br> 的 {Kiosk} ，获得 {ConservationPoint-1} (最多 {ConservationPoint-3} )。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "268",
+      "category": "sponsor",
+      "name_en": "CONFERENCE ON EUROPE",
+      "name_raw": "CONFERENCE ON EUROPE",
+      "name_zh": "欧洲会议",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Europe"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play a Europe icon into your zoo, you may mark 1 Animal card after finishing the current action.",
+        "Gain {ConservationPoint-1} if you did 3 donations."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出欧洲图标时，你可以在当前行动完成后，标示1张动物卡牌。",
+        "如果你进行了3次捐赠，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "269",
+      "category": "sponsor",
+      "name_en": "CONFERENCE ON AUSTRALIA",
+      "name_raw": "CONFERENCE ON AUSTRALIA",
+      "name_zh": "澳洲会议",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Australia"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Each time you play an Australia icon into your zoo, you may increase the size of a standard enclosure by 1 for free. If the enclosure is occupied, gain {Appeal-2} .",
+        "Gain {Appeal-1} for each <br> card **pouched** (max. 5)."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出澳洲图标时，你可以免费将一个标准饲养区的面积扩大一格。如果该饲养区已占用，获得 {Appeal-2} 。",
+        "每张 **育儿袋** 中的卡牌，获得 {Appeal-1} (最多5)。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "270",
+      "category": "sponsor",
+      "name_en": "MARINE RESEARCH EXPEDITION",
+      "name_raw": "MARINE RESEARCH EXPEDITION",
+      "name_zh": "海洋科考队",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science",
+        "SeaAnimal"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "**Expedition** | You may send a **person** <br> Sponsor card in your zoo away (discard) to gain {ConservationPoint-1} <br> OR <br> **Scuba** **Dive** **3** | Reveal the 3 topmost cards of the deck. Choose 1 Sponsor card and add it to your hand. Discard the other cards."
+      ],
+      "effects_zh": [
+        "每次你在 **你的动物园** 中打出海洋 <br> 类图标时，选择以下一项: <br> **考察** | 你可以派遣你动物园中的一张 **人物** 赞助商卡牌(弃除)，以获得 {ConservationPoint-1} ; <br> **或者，蛙潜** **3** | 展示牌库顶的3张卡牌，选择1张赞助商卡牌并将其加入你的手牌。弃除其余的卡牌。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "271",
+      "category": "sponsor",
+      "name_en": "EXCAVATION SITE",
+      "name_raw": "EXCAVATION SITE",
+      "name_zh": "发掘现场",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [],
+      "effects_en": [
+        "Gain placement bonuses twice for placing this building.",
+        "Gain {ConservationPoint-1} if all placement bonuses are covered."
+      ],
+      "effects_zh": [
+        "放置本建筑时，获得两次放置奖励。",
+        "如果所有的放置奖励都被覆盖，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "272",
+      "category": "sponsor",
+      "name_en": "EXPANSION AREA",
+      "name_raw": "EXPANSION AREA",
+      "name_zh": "扩建区",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "Treat all 3-space enclosures on at least 1 border space as 5-space enclosures.",
+        "Gain {ConservationPoint-1} if all border spaces are covered."
+      ],
+      "effects_zh": [
+        "将所有至少建在1个边界格上的3格饲养区视为5格饲养区。",
+        "如果所有的边界格都被覆盖，获得 {ConservationPoint-1} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "273",
+      "category": "sponsor",
+      "name_en": "PUBLICATIONS",
+      "name_raw": "PUBLICATIONS",
+      "name_zh": "出版物",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science"
+      ],
+      "effects_en": [
+        "When making a donation, pay {Money-1} less for each {ScienceIcon} in your zoo.",
+        "You may make 1 donation."
+      ],
+      "effects_zh": [
+        "当进行捐赠时, 你的动物园中每有 <br> 一个 {ScienceTag} ，少支付 {Money-1} 。",
+        "你可以进行一次捐赠。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "274",
+      "category": "sponsor",
+      "name_en": "MASCOT STATUE",
+      "name_raw": "MASCOT STATUE",
+      "name_zh": "吉祥物雕塑",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 1,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "**Income:** Gain {Appeal-1} .",
+        "Gain {Appeal-2} for each zoo with higher appeal (score last)."
+      ],
+      "effects_zh": [
+        "**收入：** 获得 {Appeal-1} 。",
+        "每有一个具有更高魅力点数的动物园，获得 {Appeal-2} (最后计算)。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "275",
+      "category": "sponsor",
+      "name_en": "HORSE WHISPERER",
+      "name_raw": "HORSE WHISPERER",
+      "name_zh": "驯马师",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "Pet"
+      ],
+      "requirements": [
+        "Reputation"
+      ],
+      "effects_en": [
+        "Each time a Petting Zoo Animal icon is played into **any** **zoo** , gain {Money-2} .",
+        "Search the **discard** **pile** for 1 Petting Zoo Animal and take it into hand."
+      ],
+      "effects_zh": [
+        "每次 **任何动物园** 中打出萌宠类图标时，获得 {Money-2} 。",
+        "从 **弃牌堆** 中查找一个萌宠类动物，并将其加入手牌。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "276",
+      "category": "sponsor",
+      "name_en": "LANDSCAPE GARDENER",
+      "name_raw": "LANDSCAPE GARDENER",
+      "name_zh": "园林学家",
+      "strength": 6,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Each time you build a pavilion, gain 1 {XToken} -marker (max. 1 per action)."
+      ],
+      "effects_zh": [
+        "每次你建造一个休憩亭，获得1枚 {XToken} 标记(每次行动最多1枚)。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "277",
+      "category": "sponsor",
+      "name_en": "FIELD RESEARCH TYPE D ORCAS",
+      "name_raw": "FIELD RESEARCH TYPE D ORCAS",
+      "name_zh": "实地研究D型虎鲸",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 3,
+      "tags": [
+        "Science"
+      ],
+      "requirements": [
+        "Science",
+        "Science",
+        "SeaAnimal"
+      ],
+      "effects_en": [],
+      "effects_zh": [],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "278",
+      "category": "sponsor",
+      "name_en": "AMAZON HOUSE",
+      "name_raw": "AMAZON HOUSE",
+      "name_zh": "亚马逊馆",
+      "strength": 6,
+      "rock": 1,
+      "water": 1,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [
+        "SeaAnimal",
+        "Herbivore",
+        "Primate"
+      ],
+      "requirements": [
+        "SponsorsII",
+        "Americas",
+        "Reputation"
+      ],
+      "effects_en": [
+        "Place next to at least 1 water space and 1 rock space."
+      ],
+      "effects_zh": [
+        "放置到至少相邻1个水域格和1个岩石格的位置。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "279",
+      "category": "sponsor",
+      "name_en": "UNDERWATER TUNNEL",
+      "name_raw": "UNDERWATER TUNNEL",
+      "name_zh": "海底隧道",
+      "strength": 4,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [
+        "SponsorsII"
+      ],
+      "effects_en": [
+        "Can accommodate {SeaAnimalTag} (max. 2 markers).",
+        "Place **on** 2 water spaces.",
+        "Gain {Appeal-3} / {Appeal-5} for 1/2 adjacent aquariums."
+      ],
+      "effects_zh": [
+        "能够安置 {SeaAnimalTag} (最多2个标记)。",
+        "**放置到** 2个水域格的位置。",
+        "相邻1/2个相邻的海洋馆，获得 {Appeal-3} / {Appeal-5} 。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "280",
+      "category": "sponsor",
+      "name_en": "RECONSTRUCTION",
+      "name_raw": "RECONSTRUCTION",
+      "name_zh": "重建",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Do not gain placement bonuses anymore.",
+        "You may reposition up to 3 buildings. You may build 1 pavilion and 1 kiosk."
+      ],
+      "effects_zh": [
+        "不再获得放置奖励。",
+        "你可以改变最多3个建筑的位置。 <br> 你可以免费放置1个贩售亭和1个休憩亭。"
+      ],
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "281",
+      "category": "sponsor",
+      "name_en": "ARCADE",
+      "name_raw": "ARCADE",
+      "name_zh": "游乐中心",
+      "strength": 3,
+      "rock": 0,
+      "water": 0,
+      "appeal": 2,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "**Income:** Gain {Money-1} per {Appeal-10} .",
+        "Gain 2 {Appeal-2} for each zoo with less appeal (score first)."
+      ],
+      "effects_zh": [
+        "**收入:** 每 {Appeal-10} 获得 {Money-1}  。",
+        "每个门票比你少的玩家使你获得 {Appeal-2}  (此效果最先结算)。"
+      ],
+      "source": "PROMO"
+    },
+    {
+      "id": "282",
+      "category": "sponsor",
+      "name_en": "PROMOTION TEAM",
+      "name_raw": "PROMOTION TEAM",
+      "name_zh": "推销团队",
+      "strength": 5,
+      "rock": 0,
+      "water": 0,
+      "appeal": 0,
+      "conservation": 0,
+      "reputation": 0,
+      "tags": [],
+      "requirements": [],
+      "effects_en": [
+        "Find a **person** Sponsor card.",
+        "Each time a **person** Sponsor card is played into **any** **zoo** , gain {Money-2} and {Appeal-1} ."
+      ],
+      "effects_zh": [
+        "找到一张 **人物** 赞助商.",
+        "每当有玩家打出一张 **人物** 赞助商时, 获得 {Money-2} 和 {Appeal-1} ."
+      ],
+      "source": "PROMO"
+    },
+    {
+      "id": "101",
+      "category": "project",
+      "name_en": "SPECIES DIVERSITY",
+      "name_raw": "SPECIES DIVERSITY",
+      "name_zh": "物种多元化",
+      "project_type": "BASE",
+      "tag": "ALL_ANIMALS",
+      "source": "BASE"
+    },
+    {
+      "id": "102",
+      "category": "project",
+      "name_en": "HABITAT DIVERSITY",
+      "name_raw": "HABITAT DIVERSITY",
+      "name_zh": "起源地多元化",
+      "project_type": "BASE",
+      "tag": "ALL_CONTINENTS",
+      "source": "BASE"
+    },
+    {
+      "id": "103",
+      "category": "project",
+      "name_en": "africa",
+      "name_raw": "AFRICA",
+      "name_zh": "非洲",
+      "project_type": "BASE",
+      "tag": "Africa",
+      "source": "BASE"
+    },
+    {
+      "id": "104",
+      "category": "project",
+      "name_en": "Americas",
+      "name_raw": "AMERICAS",
+      "name_zh": "美洲",
+      "project_type": "BASE",
+      "tag": "Americas",
+      "source": "BASE"
+    },
+    {
+      "id": "105",
+      "category": "project",
+      "name_en": "australia",
+      "name_raw": "AUSTRALIA",
+      "name_zh": "澳洲",
+      "project_type": "BASE",
+      "tag": "Australia",
+      "source": "BASE"
+    },
+    {
+      "id": "106",
+      "category": "project",
+      "name_en": "asia",
+      "name_raw": "ASIA",
+      "name_zh": "亚洲",
+      "project_type": "BASE",
+      "tag": "Asia",
+      "source": "BASE"
+    },
+    {
+      "id": "107",
+      "category": "project",
+      "name_en": "Europe",
+      "name_raw": "EUROPE",
+      "name_zh": "欧洲",
+      "project_type": "BASE",
+      "tag": "Europe",
+      "source": "BASE"
+    },
+    {
+      "id": "108",
+      "category": "project",
+      "name_en": "PRIMATES",
+      "name_raw": "PRIMATES",
+      "name_zh": "灵长类",
+      "project_type": "BASE",
+      "tag": "Primate",
+      "source": "BASE"
+    },
+    {
+      "id": "109",
+      "category": "project",
+      "name_en": "REPTILES",
+      "name_raw": "REPTILES",
+      "name_zh": "爬行类",
+      "project_type": "BASE",
+      "tag": "Reptile",
+      "source": "BASE"
+    },
+    {
+      "id": "110",
+      "category": "project",
+      "name_en": "PREDATORS",
+      "name_raw": "PREDATORS",
+      "name_zh": "食肉类",
+      "project_type": "BASE",
+      "tag": "Predator",
+      "source": "BASE"
+    },
+    {
+      "id": "111",
+      "category": "project",
+      "name_en": "HERBIVORES",
+      "name_raw": "HERBIVORES",
+      "name_zh": "食草类",
+      "project_type": "BASE",
+      "tag": "Herbivore",
+      "source": "BASE"
+    },
+    {
+      "id": "112",
+      "category": "project",
+      "name_en": "BIRDS",
+      "name_raw": "BIRDS",
+      "name_zh": "鸟类",
+      "project_type": "BASE",
+      "tag": "Bird",
+      "source": "BASE"
+    },
+    {
+      "id": "113",
+      "category": "project",
+      "name_en": "BAVARIAN FOREST NATIONAL PARK",
+      "name_raw": "BAVARIAN FOREST NATIONAL PARK",
+      "name_zh": "巴伐利亚森林国家公园",
+      "project_type": "RELEASE",
+      "tag": "Europe",
+      "source": "BASE"
+    },
+    {
+      "id": "114",
+      "category": "project",
+      "name_en": "YOSEMITE NATIONAL PARK",
+      "name_raw": "YOSEMITE NATIONAL PARK",
+      "name_zh": "优胜美地国家公园",
+      "project_type": "RELEASE",
+      "tag": "Americas",
+      "source": "BASE"
+    },
+    {
+      "id": "115",
+      "category": "project",
+      "name_en": "ANGTHONG NATIONAL PARK",
+      "name_raw": "ANGTHONG NATIONAL PARK",
+      "name_zh": "安通国家公园",
+      "project_type": "RELEASE",
+      "tag": "Asia",
+      "source": "BASE"
+    },
+    {
+      "id": "116",
+      "category": "project",
+      "name_en": "SERENGETI NATIONAL PARK",
+      "name_raw": "SERENGETI NATIONAL PARK",
+      "name_zh": "塞伦盖蒂国家公园",
+      "project_type": "RELEASE",
+      "tag": "Africa",
+      "source": "BASE"
+    },
+    {
+      "id": "117",
+      "category": "project",
+      "name_en": "BLUE MOUNTAINS NATIONAL PARK",
+      "name_raw": "BLUE MOUNTAINS NATIONAL PARK",
+      "name_zh": "蓝山国家公园",
+      "project_type": "RELEASE",
+      "tag": "Australia",
+      "source": "BASE"
+    },
+    {
+      "id": "118",
+      "category": "project",
+      "name_en": "SAVANNA",
+      "name_raw": "SAVANNA",
+      "name_zh": "热带大草原",
+      "project_type": "RELEASE",
+      "tag": "Predator",
+      "source": "BASE"
+    },
+    {
+      "id": "119",
+      "category": "project",
+      "name_en": "LOW MOUNTAIN RANGE",
+      "name_raw": "LOW MOUNTAIN RANGE",
+      "name_zh": "低矮山脉",
+      "project_type": "RELEASE",
+      "tag": "Bird",
+      "source": "BASE"
+    },
+    {
+      "id": "120",
+      "category": "project",
+      "name_en": "BAMBOO FOREST",
+      "name_raw": "BAMBOO FOREST",
+      "name_zh": "竹林",
+      "project_type": "RELEASE",
+      "tag": "Herbivore",
+      "source": "BASE"
+    },
+    {
+      "id": "121",
+      "category": "project",
+      "name_en": "SEA CAVE",
+      "name_raw": "SEA CAVE",
+      "name_zh": "海蚀洞",
+      "project_type": "RELEASE",
+      "tag": "Reptile",
+      "source": "BASE"
+    },
+    {
+      "id": "122",
+      "category": "project",
+      "name_en": "JUNGLE",
+      "name_raw": "JUNGLE",
+      "name_zh": "丛林",
+      "project_type": "RELEASE",
+      "tag": "Primate",
+      "source": "BASE"
+    },
+    {
+      "id": "123",
+      "category": "project",
+      "name_en": "BIRD BREEDING PROGRAM",
+      "name_raw": "BIRD BREEDING PROGRAM",
+      "name_zh": "鸟类动物繁育计划",
+      "project_type": "BREED",
+      "tag": "Bird",
+      "source": "BASE"
+    },
+    {
+      "id": "124",
+      "category": "project",
+      "name_en": "PREDATOR BREEDING PROGRAM",
+      "name_raw": "PREDATOR BREEDING PROGRAM",
+      "name_zh": "食肉类动物繁育计划",
+      "project_type": "BREED",
+      "tag": "Predator",
+      "source": "BASE"
+    },
+    {
+      "id": "125",
+      "category": "project",
+      "name_en": "REPTILE BREEDING PROGRAM",
+      "name_raw": "REPTILE BREEDING PROGRAM",
+      "name_zh": "爬行类动物繁育计划",
+      "project_type": "BREED",
+      "tag": "Reptile",
+      "source": "BASE"
+    },
+    {
+      "id": "126",
+      "category": "project",
+      "name_en": "HERBIVORE BREEDING PROGRAM",
+      "name_raw": "HERBIVORE BREEDING PROGRAM",
+      "name_zh": "食草类动物繁育计划",
+      "project_type": "BREED",
+      "tag": "Herbivore",
+      "source": "BASE"
+    },
+    {
+      "id": "127",
+      "category": "project",
+      "name_en": "PRIMATE BREEDING PROGRAM",
+      "name_raw": "PRIMATE BREEDING PROGRAM",
+      "name_zh": "灵长类动物繁育计划",
+      "project_type": "BREED",
+      "tag": "Primate",
+      "source": "BASE"
+    },
+    {
+      "id": "128",
+      "category": "project",
+      "name_en": "AQUATIC",
+      "name_raw": "AQUATIC",
+      "name_zh": "水生态",
+      "project_type": "NORMAL",
+      "tag": "Water",
+      "source": "BASE"
+    },
+    {
+      "id": "129",
+      "category": "project",
+      "name_en": "GEOLOGICAL",
+      "name_raw": "GEOLOGICAL",
+      "name_zh": "地质学",
+      "project_type": "NORMAL",
+      "tag": "Rock",
+      "source": "BASE"
+    },
+    {
+      "id": "130",
+      "category": "project",
+      "name_en": "SMALL ANIMALS",
+      "name_raw": "SMALL ANIMALS",
+      "name_zh": "小型动物",
+      "project_type": "NORMAL",
+      "tag": "ANIMAL_SIZE_2",
+      "source": "BASE"
+    },
+    {
+      "id": "131",
+      "category": "project",
+      "name_en": "LARGE ANIMALS",
+      "name_raw": "LARGE ANIMALS",
+      "name_zh": "大型动物",
+      "project_type": "NORMAL",
+      "tag": "ANIMAL_SIZE_4",
+      "source": "BASE"
+    },
+    {
+      "id": "132",
+      "category": "project",
+      "name_en": "RESEARCH",
+      "name_raw": "RESEARCH",
+      "name_zh": "科研",
+      "project_type": "NORMAL",
+      "tag": "Science",
+      "source": "BASE"
+    },
+    {
+      "id": "001",
+      "category": "endgame",
+      "name_en": "Large Animal Zoo",
+      "name_raw": "Large Animal Zoo",
+      "name_zh": "大型动物公园",
+      "desc_en": "Gain {ConservationPoint} for **large** **animals** in your zoo.",
+      "desc_zh": "根据你动物园里的 **大型动物** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "002",
+      "category": "endgame",
+      "name_en": "Small Animal Zoo",
+      "name_raw": "Small Animal Zoo",
+      "name_zh": "小型动物公园",
+      "desc_en": "Gain {ConservationPoint} for **small** **animals** in your zoo.",
+      "desc_zh": "根据你动物园里的 **小型动物** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "003",
+      "category": "endgame",
+      "name_en": "Research Zoo",
+      "name_raw": "Research Zoo",
+      "name_zh": "科研动物园",
+      "desc_en": "Gain {ConservationPoint} for **research** **icons** in your zoo.",
+      "desc_zh": "根据你动物园里的 **研究** 图标， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "004",
+      "category": "endgame",
+      "name_en": "Architectural Zoo",
+      "name_raw": "Architectural Zoo",
+      "name_zh": "主题建筑动物园",
+      "desc_en": "Gain {ConservationPoint} for **building** of your zoo.",
+      "desc_zh": "根据你动物园里的 **建筑物** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "005",
+      "category": "endgame",
+      "name_en": "Conservation Zoo",
+      "name_raw": "Conservation Zoo",
+      "name_zh": "公益保护动物园",
+      "desc_en": "Gain {ConservationPoint} for **supporting** **conservation** **projects**",
+      "desc_zh": "根据你 **支持的保护项目** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "006",
+      "category": "endgame",
+      "name_en": "Naturalists Zoo",
+      "name_raw": "Naturalists Zoo",
+      "name_zh": "自然动物园",
+      "desc_en": "Gain {ConservationPoint} for **empty** **building** **spaces** in your zo0.",
+      "desc_zh": "根据你动物园里 **空置的可建造** <br> **六角格** ，获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "007",
+      "category": "endgame",
+      "name_en": "Favorite Zoo",
+      "name_raw": "Favorite Zoo",
+      "name_zh": "人气动物园",
+      "desc_en": "Gain {ConservationPoint} for the **reputation** of your zoo.",
+      "desc_zh": "根据你动物园的 **声望** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "008",
+      "category": "endgame",
+      "name_en": "Sponsored Zoo",
+      "name_raw": "Sponsored Zoo",
+      "name_zh": "慈善动物园",
+      "desc_en": "Gain {ConservationPoint} for **sponsors** **cards** in your zoo.",
+      "desc_zh": "根据你动物园的 **赞助商卡牌** ， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "009",
+      "category": "endgame",
+      "name_en": "Diverse Species Zoo",
+      "name_raw": "Diverse Species Zoo",
+      "name_zh": "综合物种动物园",
+      "desc_en": "",
+      "desc_zh": "",
+      "source": "BASE"
+    },
+    {
+      "id": "010",
+      "category": "endgame",
+      "name_en": "Climbing Park",
+      "name_raw": "Climbing Park",
+      "name_zh": "岩石公园",
+      "desc_en": "Gain {ConservationPoint} for **rock** **icons** in your zoo.",
+      "desc_zh": "根据你动物园的 **岩石** 图标， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "011",
+      "category": "endgame",
+      "name_en": "Aquatic Park",
+      "name_raw": "Aquatic Park",
+      "name_zh": "水生态公园",
+      "desc_en": "Gain {ConservationPoint} for **water** **icons** in your zoo.",
+      "desc_zh": "根据你动物园的 **水域** 图标， <br> 获得 {ConservationPoint} 。",
+      "source": "BASE"
+    },
+    {
+      "id": "012",
+      "category": "endgame",
+      "name_en": "Designer Zoo",
+      "name_raw": "Designer Zoo",
+      "name_zh": "时尚动物园",
+      "desc_en": "Gain {ConservationPoint} for **different** **shaped** **buildings** in your zoo.",
+      "desc_zh": "根据你动物园里的 **不同形状建筑** ， <br> 获得 {ConservationPoint} 。",
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "013",
+      "category": "endgame",
+      "name_en": "Specialized Habitat Zoo",
+      "name_raw": "Specialized Habitat Zoo",
+      "name_zh": "专项栖息动物园",
+      "desc_en": "Choose 1 **continent** **icon** you did **not** **support** a **Base** **Conservation** **Project** with. Gain {ConservationPoint} for those icons.",
+      "desc_zh": "选择你 **未支持的基础保护项目** 上的1个 **大洲** 图标。 <br> 根据那些图标，获得 {ConservationPoint} 。",
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "014",
+      "category": "endgame",
+      "name_en": "Specialized Species Zoo",
+      "name_raw": "Specialized Species Zoo",
+      "name_zh": "专项物种动物园",
+      "desc_en": "Choose 1 **animal** **category** **icon** you did **not** **support** a **Base** **Conservation** **Project** with. Gain {ConservationPoint} for those icons.",
+      "desc_zh": "选择你 **未支持的基础保护项目** 上的1个 **动物类目** 图标。 <br> 根据那些图标，获得 {ConservationPoint} 。",
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "015",
+      "category": "endgame",
+      "name_en": "Catered Picnic Areas",
+      "name_raw": "Catered Picnic Areas",
+      "name_zh": "露营野餐区",
+      "desc_en": "Gain {ConservationPoint} for **sets** **of** **kiosk** **and** **pavilion** (do not have to be adjacent).",
+      "desc_zh": "根据 **成套的贩售亭和休憩亭** (无需相邻)，获得 {ConservationPoint} 。",
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "016",
+      "category": "endgame",
+      "name_en": "Accessible Zoo",
+      "name_raw": "Accessible Zoo",
+      "name_zh": "无障碍动物园",
+      "desc_en": "Gain {ConservationPoint} for **conditions** **on** **cards** in your zoo.",
+      "desc_zh": "根据你动物园中的 **卡牌上的条件数** ， <br> 获得 {ConservationPoint} 。",
+      "source": "MARINE_WORLD"
+    },
+    {
+      "id": "017",
+      "category": "endgame",
+      "name_en": "International Zoo",
+      "name_raw": "International Zoo",
+      "name_zh": "国际动物园",
+      "desc_en": "",
+      "desc_zh": "",
+      "source": "MARINE_WORLD"
+    }
+  ],
+  "maps": {
+    "m1": {
+      "id": "m1",
+      "name_en": "Observation Tower",
+      "name_zh": "观测塔",
+      "desc_en": [
+        "Gain 2 Appeals every time you flip a standard enclosure to its occupied side next to the Observation Tower.",
+        "The enclosure must be adjacent to the space with the tower, not merely to any one of the other 3 rock spaces.",
+        "The platform has no effect on special enclosures.",
+        "If you release an animal into the wild (and thus flip an occupied enclosure back to the empty side) and then accommodate a new animal in this enclosure, you gain the 2 appeal again. The Observation Tower itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "每次你将一个与观测塔相邻的标准饲养区翻面至已占据的一面时，获得2魅力。",
+        "饲养区必须与观测塔的六角格相邻，而不仅仅是与另外3个岩石格相邻。",
+        "这个观测平台对特殊饲养区无效。",
+        "如果你将一个动物放归野外(而因此将一个已占用的饲养区翻回闲置的一面)，然后安置一个新动物到该饲养区，你将再次获得2魅力。"
+      ],
+      "source": "BASE"
+    },
+    "m2": {
+      "id": "m2",
+      "name_en": "Outdoor Areas",
+      "name_zh": "户外营地",
+      "desc_en": [
+        "Each standard enclosure adjacent to Gates has +2 capacity.",
+        "After placing any standard enclosure adjacent to the Outdoor Areas, you treat it as if it were 2 spaces larger for all purposes (e. g. release).",
+        "The enclosure must be adjacent to the space with the Outdoor Area, not merely to any one of the other 4 water spaces.",
+        "The Outdoor Area itself is not considered a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "与大门相邻的每个标准饲养区的容量+2。",
+        "饲养区必须与户外营地的六角格相邻，而不仅仅是与另外4个水域格相邻。",
+        "户外营地对特殊饲养区无效。",
+        "当安置动物时，你可以将任何与户外营地相邻的标准饲养区，视为扩大2格的饲养区。"
+      ],
+      "source": "BASE"
+    },
+    "m3": {
+      "id": "m3",
+      "name_en": "Silver Lake",
+      "name_zh": "银湖",
+      "desc_en": [
+        "Profitable area around the Lake."
+      ],
+      "desc_zh": [
+        "银湖四周是高利润地区。"
+      ],
+      "source": "BASE"
+    },
+    "m4": {
+      "id": "m4",
+      "name_en": "Commercial Harbor",
+      "name_zh": "商业港口",
+      "desc_en": [
+        "Active if Harbor is connected: Once during your turn, you may discard 1 hand card for 3 Money (at any time).",
+        "The Commercial Harbor is considered to be connected as soon as you have placed a building on the adjacent building space.",
+        "You may use the ability at any time during your turn, before, after, or during an action. However, you may only discard 1 card with the Commercial Harbor per turn. You may not use the ability during a break or someone else’s turn. The Commercial Harbor itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "如果港口已连接，则被激活：在你每个回合中仅限1次，你可以弃除1张手牌换取3块钱（在任何时候）。",
+        "你可以再你回合的前、中、后任意时刻，或是行动中，使用其能力。",
+        "你不可以在休息期间或其他玩家的回合中，使用其能力。"
+      ],
+      "source": "BASE"
+    },
+    "m5": {
+      "id": "m5",
+      "name_en": "Park Restaurant",
+      "name_zh": "主题餐厅",
+      "desc_en": [
+        "Income: gain 1 Money income for each covered space adjacent to the Restaurant.",
+        "The left bonus: you can build 1 of the 2 depicted special enclosures in your zoo for free, even if you did not upgrade the Build Action card yet.",
+        "During the break, you gain income of 1 money for each space adjacent to the Park Restaurant with\na building on it. It does not matter if these are single buildings or if several spaces belong to the same building. It also doesn’t matter what kind of buildings you build there and whether\nenclosures are occupied or not. The Park Restaurant itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "收入：与餐厅相邻的每个已被覆盖的六角格，获得1收入。",
+        "左侧动保奖励: 即使你还没有升级“建造”行动卡牌，你依然能够免费建造这2个指定特殊饲养区中的1个。",
+        "餐厅收入与你在这里建造的建筑类型，以及饲养区是否被占用无关。"
+      ],
+      "source": "BASE"
+    },
+    "m6": {
+      "id": "m6",
+      "name_en": "Research Institute",
+      "name_zh": "研究院",
+      "desc_en": [
+        "Active if Institute is connected: Each time you play an animal card, ignore 1 condition of your choice.",
+        "The Research Institute is considered connected as soon as you have placed a building on the adjacent building space. You may build your first building directly adjacent to the Research Institute, but you do not have to. Once active, you can play Animal cards even when you are 1 condition short; you must still fulfill all other conditions. You cannot ignore rock or water requirements."
+      ],
+      "desc_zh": [
+        "如果研究院已连接，则被激活：每次你打出动物卡牌时，忽略由你选择的1个条件。",
+        "一旦激活，你能在缺少1个条件的情况下，打出动物卡牌，但你不能忽略岩石或者水域格的需求。"
+      ],
+      "source": "BASE"
+    },
+    "m7": {
+      "id": "m7",
+      "name_en": "Ice Cream Parlors",
+      "name_zh": "冰淇淋甜品店",
+      "desc_en": [
+        "All kiosk placement bonuses covered: Income: Gain 1 Money extra income for each kiosk"
+      ],
+      "desc_zh": [
+        "所有贩售亭都被覆盖的奖励： 收入: 每个贩售亭，获得1块钱额外收入"
+      ],
+      "source": "BASE"
+    },
+    "m8": {
+      "id": "m8",
+      "name_en": "Hollywood Hills",
+      "name_zh": "好莱坞山",
+      "desc_en": [
+        "Each time you cover an H, reveal cards from the deck and add the first Sponsor card to your hand. All H covered: Each Sponsor card Strength decrease 1 when played.",
+        "The left bonus: if you have not yet upgraded the Association Action card, you can not gain a third partner zoo.",
+        "Spaces with an H may be covered like any other space. This is similar to a placement bonus, but does not count as one (e. g. for card 221). Every time you place a building on an H, reveal cards from the deck one by one until you reveal a Sponsor card. Add this card to your hand and put all other revealed cards onto the discard pile. Once you have covered all 3 spaces, the level of each Sponsor card you play is 1 lower. This means you can play them more easily."
+      ],
+      "desc_zh": [
+        "每次你覆盖 H 时，从牌堆中逐一展示卡牌，并将第一张赞助商卡牌加入你的手牌。所有 H 被覆盖：打出赞助商卡牌时，该卡牌强度-1。",
+        "左侧动保奖励: 如果未升级“协会”行动卡牌，则不能通过这个奖励来获得第三个合作动物园。",
+        "具有H标记的六角格可以如同其它六角格一样被覆盖，这类似于放置奖励，但并不视为一个放置奖励(不能触发考古学家的效果)。每次你放置一个建筑到H标记上时，从牌库中依次展示卡牌，直到你展示了一张赞助商卡牌，将该牌加入手牌并弃置其余展示的卡牌。一旦你覆盖了所有的H标志，则你之后打出的每张赞助商卡牌等级-1。"
+      ],
+      "source": "BASE"
+    },
+    "m9": {
+      "id": "m9",
+      "name_en": "Geographical Zoo",
+      "name_zh": "地理动物园",
+      "desc_en": [
+        "This zoo map has 5 areas of 6 spaces each. Each of these areas is color coded to a specific continent. At the start of the game, place 1 player marker each on the 5 spaces that belong to those areas. These spaces are also color coded to the continent and have a black outline of the respective continent on white ground next to it.",
+        "When you play an animal into your zoo and at least 1 space of the enclosure you put the animal in is in the area belonging to the same continent as the animal, then you may remove the player marker from that continent area and get one of the 5 bonuses depicted. Put the marker back into your supply. It does not matter whether the enclosure is a standard enclosure or a special enclosure.",
+        "You can gain the bonus once per continent icon/area. If you have already removed the player marker before, you cannot gain the bonus for this continent again.",
+        "Each time you gain a bonus, you can choose any 1 of the 5 bonuses. So you can take the same bonus multiple times during the game. When you remove the 5th and final player marker, you gain 1 Conservation point in addition to the bonus you get.",
+        "The left bonus: When you take this bonus on the left side of your zoo map, you can remove any 1 player marker from 1 of the 5 continent areas (without having to play a matching animal). Gain 1 bonus as usual (plus 1 Conservation point if this was the 5th and final player marker you removed).",
+        "When using the Flock Animal ability, you cannot gain a continent bonus (because you do not use a specific enclosure). When you build this special building and move an animal from a standard enclosure into it, you can gain the continent bonus if the animal moved shares a continent symbol with an area this building is in."
+      ],
+      "desc_zh": [
+        "游戏开始时，在版图上每个大洲的空缺位置上放置一个玩家标记。",
+        "每个大洲限一次，当你放置对应大洲动物到版图对应大洲区域时，可以移除大洲标记并选择右侧5个奖励中的任意一个，并将玩家标记移回供应区。",
+        "不论是普通饲养区还是特殊饲养区都可以触发技能。",
+        "每次你获得奖励时，移除一个大洲玩家标记，并选择下方奖励中的一个。",
+        "左侧动保奖励: 移除一个大洲玩家标记，并选择下方奖励中的一个。",
+        "群居动物无法触发技能，因为群居动物并不会使用特定的饲养区。"
+      ],
+      "source": "PROMO"
+    },
+    "m10": {
+      "id": "m10",
+      "name_en": "Rescue Station",
+      "name_zh": "救助站",
+      "desc_en": [
+        "When gaining this placement bonus, you gain Digging 1: Choose up to 1× : EITHER discard 1 card from the display and replenish OR discard 1 card from your hand and draw 1 other from the deck.",
+        "If the discarded card is an animal card (except for a Petting Zoo animal ), you may slide it underneath your zoo map from the top, at one of the 3 slots marked by an arrow that does not have a card yet, so that only the top of the card is visible. The animal counts as “in your zoo” from that moment on and triggers any other card that looks for icons or animals being played into your zoo. Ignore the rest of the card. That means you do not gain any effects from the animal card itself.",
+        "You can have up to 3 cards at the top of your zoo map. If you gain the bonus more than 3 times, for example because of Sponsor card 221, Archaeologist, you cannot replace one of the cards with a new card. In that case you can only use Digging 1.",
+        "You do not need to fulfill any conditions depicted on the animal card. You do not need to pay the money cost. The animal card does not need an enclosure. Any enclosure requirements still count as in your zoo (since they are also icons).",
+        "If the animal card is a large or small animal, it also counts as such in your zoo. You may not release the animal into the Wild."
+      ],
+      "desc_zh": [
+        "刨挖1 (你可以从手牌中弃1张牌并摸1张牌，或者从展示区弃1张牌并补充1张牌)。",
+        "如果你弃置的是动物牌(除了萌宠)，可以将卡牌放置到上方绿色箭头区域，该卡牌视为“已打出”，但不会获得其它卡牌效果(例如魅力和卡牌上的特殊技能)。",
+        "已打出的内容包括：标志 (可以触发赞助卡牌的打出标志效果)/饲养区需求 (例如可以完成小型动物的保护项目)/岩石标水域需求。",
+        "你最多只能放置3张动物卡牌，如果在触发技能时已经放置了3张动物，则你只能触发挖掘1的效果。",
+        "你不能放生箭头指示的动物。"
+      ],
+      "source": "PROMO"
+    },
+    "m11": {
+      "id": "m11",
+      "name_en": "Caves",
+      "name_zh": "洞穴",
+      "desc_en": [
+        "Store: Place 1 hand card under your notepad (can be taken back into your hand at ant time). During each break, gain 2 money per stored card."
+      ],
+      "desc_zh": [
+        "储存: 放置1张手牌到你的便签薄下方 (你能随时拿回该卡牌)。在每次休息中,每存放一张卡片获得2元。"
+      ],
+      "source": "PROMO"
+    },
+    "m12": {
+      "id": "m12",
+      "name_en": "Artificial Intelligence",
+      "name_zh": "人工智能",
+      "desc_en": [
+        "Conceal the leftmost open action strength (the \"3\") always remains open). Action strength is increased to the next highest visible number."
+      ],
+      "desc_zh": [
+        "遮盖最左侧空置的行动强度格 (强度\"3\"的始终不能被遮盖)。行动强度提升至下一个可见的更高数值强度。"
+      ],
+      "source": "PROMO"
+    },
+    "m13": {
+      "id": "m13",
+      "name_en": "Drawing Board",
+      "name_zh": "测绘板",
+      "desc_en": [
+        "If you completely cover an area on your mao, immediately and during each break gain the depicted bonus."
+      ],
+      "desc_zh": [
+        "如果你完全覆盖了你地图上的一个区域,则立刻活儿该区域所示的奖励,并且在每次休息时再次获得该奖励。"
+      ],
+      "source": "PROMO"
+    },
+    "m14": {
+      "id": "m14",
+      "name_en": "Lagoon",
+      "name_zh": "环礁湖",
+      "desc_en": [
+        "Find a person Sponsor card (including 1x at start of game) and take it into your hand."
+      ],
+      "desc_zh": [
+        "找出一张人物赞助商卡牌 (包括游戏开始时),并将其拿入你的手牌中。"
+      ],
+      "source": "PROMO"
+    },
+    "m0": {
+      "id": "m0",
+      "name_en": "Map 0",
+      "name_zh": "地图 0",
+      "desc_en": [],
+      "desc_zh": [],
+      "source": "BEGINNER"
+    },
+    "ma": {
+      "id": "mA",
+      "name_en": "Map A",
+      "name_zh": "地图 A",
+      "desc_en": [
+        "You start with a free size-3 enclosure and a kiosk in the bottom left corner. No special ability. "
+      ],
+      "desc_zh": [
+        "开局时，你在左下角有一个免费的3格饲养区和一个贩售亭。没有特殊能力。"
+      ],
+      "source": "BEGINNER"
+    },
+    "mt1": {
+      "id": "mt1",
+      "name_en": "Tournament 1",
+      "name_zh": "锦标赛地图1",
+      "desc_en": [
+        "Active if left top bonus unlocked: once during your turn, you may discard 1 hand card to increase the strength of an action by +1."
+      ],
+      "desc_zh": [
+        "如果左上动保奖励解锁,则被激活: 在你的回合中, 你可以弃除1张手牌, 来使你的行动强度 +1。"
+      ],
+      "source": "PROMO"
+    },
+    "m1a": {
+      "id": "m1a",
+      "name_en": "Observation Tower",
+      "name_zh": "观测塔",
+      "desc_en": [
+        "Gain 2 Appeals every time you flip a standard enclosure to its occupied side next to the Observation Tower.",
+        "The enclosure must be adjacent to the space with the tower, not merely to any one of the other 3 rock spaces.",
+        "The platform has no effect on special enclosures.",
+        "If you release an animal into the wild (and thus flip an occupied enclosure back to the empty side) and then accommodate a new animal in this enclosure, you gain the 2 appeal again. The Observation Tower itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "每次你将一个与观测塔相邻的标准饲养区翻面至已占据的一面时，获得2魅力。",
+        "饲养区必须与观测塔的六角格相邻，而不仅仅是与另外3个岩石格相邻。",
+        "这个观测平台对特殊饲养区无效。",
+        "如果你将一个动物放归野外(而因此将一个已占用的饲养区翻回闲置的一面)，然后安置一个新动物到该饲养区，你将再次获得2魅力。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m2a": {
+      "id": "m2a",
+      "name_en": "Outdoor Areas",
+      "name_zh": "户外营地",
+      "desc_en": [
+        "Each standard enclosure adjacent to Gates has +2 capacity.",
+        "After placing any standard enclosure adjacent to the Outdoor Areas, you treat it as if it were 2 spaces larger for all purposes (e. g. release).",
+        "The enclosure must be adjacent to the space with the Outdoor Area, not merely to any one of the other 4 water spaces.",
+        "The Outdoor Area itself is not considered a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "与大门相邻的每个标准饲养区的容量+2。",
+        "饲养区必须与户外营地的六角格相邻，而不仅仅是与另外4个水域格相邻。",
+        "户外营地对特殊饲养区无效。",
+        "当安置动物时，你可以将任何与户外营地相邻的标准饲养区，视为扩大2格的饲养区。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m3a": {
+      "id": "m3a",
+      "name_en": "Silver Lake",
+      "name_zh": "银湖",
+      "desc_en": [
+        "Profitable area around the Lake."
+      ],
+      "desc_zh": [
+        "银湖四周是高利润地区。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m4a": {
+      "id": "m4a",
+      "name_en": "Commercial Harbor",
+      "name_zh": "商业港口",
+      "desc_en": [
+        "Active if Harbor is connected: Once during your turn, you may discard 1 hand card for 3 Money (at any time).",
+        "The Commercial Harbor is considered to be connected as soon as you have placed a building on the adjacent building space.",
+        "You may use the ability at any time during your turn, before, after, or during an action. However, you may only discard 1 card with the Commercial Harbor per turn. You may not use the ability during a break or someone else’s turn. The Commercial Harbor itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "如果港口已连接，则被激活：在你每个回合中仅限1次，你可以弃除1张手牌换取3块钱（在任何时候）。",
+        "你可以再你回合的前、中、后任意时刻，或是行动中，使用其能力。",
+        "你不可以在休息期间或其他玩家的回合中，使用其能力。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m5a": {
+      "id": "m5a",
+      "name_en": "Park Restaurant",
+      "name_zh": "主题餐厅",
+      "desc_en": [
+        "Income: gain 1 Money income for each covered space adjacent to the Restaurant.",
+        "The left bonus: you can build 1 of the 2 depicted special enclosures in your zoo for free, even if you did not upgrade the Build Action card yet.",
+        "During the break, you gain income of 1 money for each space adjacent to the Park Restaurant with\na building on it. It does not matter if these are single buildings or if several spaces belong to the same building. It also doesn’t matter what kind of buildings you build there and whether\nenclosures are occupied or not. The Park Restaurant itself does not count as a building (e. g. for kiosks)."
+      ],
+      "desc_zh": [
+        "收入：与餐厅相邻的每个已被覆盖的六角格，获得1收入。",
+        "左侧动保奖励: 即使你还没有升级“建造”行动卡牌，你依然能够免费建造这2个指定特殊饲养区中的1个。",
+        "餐厅收入与你在这里建造的建筑类型，以及饲养区是否被占用无关。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m6a": {
+      "id": "m6a",
+      "name_en": "Research Institute",
+      "name_zh": "研究院",
+      "desc_en": [
+        "Active if Institute is connected: Each time you play an animal card, ignore 1 condition of your choice.",
+        "The Research Institute is considered connected as soon as you have placed a building on the adjacent building space. You may build your first building directly adjacent to the Research Institute, but you do not have to. Once active, you can play Animal cards even when you are 1 condition short; you must still fulfill all other conditions. You cannot ignore rock or water requirements."
+      ],
+      "desc_zh": [
+        "如果研究院已连接，则被激活：每次你打出动物卡牌时，忽略由你选择的1个条件。",
+        "一旦激活，你能在缺少1个条件的情况下，打出动物卡牌，但你不能忽略岩石或者水域格的需求。"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m7a": {
+      "id": "m7a",
+      "name_en": "Ice Cream Parlors",
+      "name_zh": "冰淇淋甜品店",
+      "desc_en": [
+        "All kiosk placement bonuses covered: Income: Gain 1 Money extra income for each kiosk"
+      ],
+      "desc_zh": [
+        "所有贩售亭都被覆盖的奖励： 收入: 每个贩售亭，获得1块钱额外收入"
+      ],
+      "source": "ALTERNATIVE"
+    },
+    "m8a": {
+      "id": "m8a",
+      "name_en": "Hollywood Hills",
+      "name_zh": "好莱坞山",
+      "desc_en": [
+        "Each time you cover an H, reveal cards from the deck and add the first Sponsor card to your hand. All H covered: Each Sponsor card Strength decrease 1 when played.",
+        "The left bonus: if you have not yet upgraded the Association Action card, you can not gain a third partner zoo.",
+        "Spaces with an H may be covered like any other space. This is similar to a placement bonus, but does not count as one (e. g. for card 221). Every time you place a building on an H, reveal cards from the deck one by one until you reveal a Sponsor card. Add this card to your hand and put all other revealed cards onto the discard pile. Once you have covered all 3 spaces, the level of each Sponsor card you play is 1 lower. This means you can play them more easily."
+      ],
+      "desc_zh": [
+        "每次你覆盖 H 时，从牌堆中逐一展示卡牌，并将第一张赞助商卡牌加入你的手牌。所有 H 被覆盖：打出赞助商卡牌时，该卡牌强度-1。",
+        "左侧动保奖励: 如果未升级“协会”行动卡牌，则不能通过这个奖励来获得第三个合作动物园。",
+        "具有H标记的六角格可以如同其它六角格一样被覆盖，这类似于放置奖励，但并不视为一个放置奖励(不能触发考古学家的效果)。每次你放置一个建筑到H标记上时，从牌库中依次展示卡牌，直到你展示了一张赞助商卡牌，将该牌加入手牌并弃置其余展示的卡牌。一旦你覆盖了所有的H标志，则你之后打出的每张赞助商卡牌等级-1。"
+      ],
+      "source": "ALTERNATIVE"
+    }
+  },
+  "name_index": {
+    "capybara": 0,
+    "cheetah": 1,
+    "lion": 2,
+    "leopard": 3,
+    "caracal": 4,
+    "fennec fox": 5,
+    "siberian tiger": 6,
+    "sumatran tiger": 7,
+    "sloth bear": 8,
+    "sun bear": 9,
+    "yellow throated marten": 10,
+    "grizzly bear": 11,
+    "jaguar": 12,
+    "cougar": 13,
+    "south american coati": 14,
+    "raccoon": 15,
+    "eurasian brown bear": 16,
+    "wolf": 17,
+    "eurasian lynx": 18,
+    "european badger": 19,
+    "stoat": 20,
+    "new zealand fur seal": 21,
+    "australian sea lion": 22,
+    "new zealand sea lion": 23,
+    "australian dingo": 24,
+    "tasmanian devil": 25,
+    "african bush elephant": 26,
+    "white rhinoceros": 27,
+    "giraffe": 28,
+    "grevy's zebra": 29,
+    "pygmy hippopotamus": 30,
+    "asian elephant": 31,
+    "indian rhinoceros": 32,
+    "giant panda": 33,
+    "red panda": 34,
+    "malayan tapir": 35,
+    "american bison": 36,
+    "muskox": 37,
+    "reindeer": 38,
+    "lama": 39,
+    "mountain tapir": 40,
+    "european bison": 41,
+    "moose": 42,
+    "red deer": 43,
+    "alpine ibex": 44,
+    "crested porcupine": 45,
+    "dugong": 46,
+    "red kangaroo": 47,
+    "koala": 48,
+    "platypus": 49,
+    "common wombat": 50,
+    "proboscis monkey": 51,
+    "senegal bushbaby": 52,
+    "collared mangabey": 53,
+    "ring tailed lemur": 54,
+    "mantled guereza": 55,
+    "barbary macaque": 56,
+    "mandrill": 57,
+    "japanese macaque": 58,
+    "red shanked douc": 59,
+    "dusky leaf monkey": 60,
+    "horsfield's tarsier": 61,
+    "northern plains gray langur": 62,
+    "panamanian white faced capuchin": 63,
+    "brown spider monkey": 64,
+    "golden lion tamarin": 65,
+    "bolivian red howler": 66,
+    "ecuadorian squirell monkey": 67,
+    "cotton top tamarin": 68,
+    "nile crocodile": 69,
+    "western green mamba": 70,
+    "african spurred tortoise": 71,
+    "rock monitor": 72,
+    "common agama": 73,
+    "indian rock python": 74,
+    "king cobra": 75,
+    "komodo dragon": 76,
+    "veiled chameleon": 77,
+    "chinese water dragon": 78,
+    "american alligator": 79,
+    "broad snouted caiman": 80,
+    "galapagos giant tortoise": 81,
+    "anaconda": 82,
+    "boa constrictor": 83,
+    "european pond turtle": 84,
+    "common european adder": 85,
+    "common wall lizard": 86,
+    "european grass snake": 87,
+    "slow worm": 88,
+    "saltwater crocodile": 89,
+    "gould's monitor": 90,
+    "frilled lizard": 91,
+    "inland taipan": 92,
+    "thorny devil": 93,
+    "african ostrich": 94,
+    "secretary bird": 95,
+    "marabou": 96,
+    "lesser flamingo": 97,
+    "shoebill": 98,
+    "cinereous vulture": 99,
+    "long billed vulture": 100,
+    "indian peafowl": 101,
+    "great hornbill": 102,
+    "snowy owl": 103,
+    "andean condor": 104,
+    "bald eagle": 105,
+    "king vulture": 106,
+    "greater rhea": 107,
+    "scarlet macaw": 108,
+    "golden eagle": 109,
+    "white stork": 110,
+    "greater flamingo": 111,
+    "eurasian eagle owl": 112,
+    "barn owl": 113,
+    "emu": 114,
+    "australian pelican": 115,
+    "northern cassowary": 116,
+    "laughing kookaburra": 117,
+    "lesser bird of paradise": 118,
+    "domestic goat": 119,
+    "sheep": 120,
+    "horse": 121,
+    "donkey": 122,
+    "domestic rabbit": 123,
+    "mangalica": 124,
+    "guinea pig": 125,
+    "alpaca": 126,
+    "coconut lorikeet": 127,
+    "bennett's wallaby": 128,
+    "magnificent sea anemone": 129,
+    "orange clownfish": 130,
+    "palette surgeonfish": 131,
+    "zooplankton": 132,
+    "blackside hawkfish": 133,
+    "southern blue ringed octopus": 134,
+    "sharknose goby": 135,
+    "longhorn cowfish": 136,
+    "blackbar triggerfish": 137,
+    "devil firefish": 138,
+    "american whitespotted filefish": 139,
+    "guineafowl puffer": 140,
+    "bluespotted ribbontail ray": 141,
+    "humphead wrasse": 142,
+    "coastal manta ray": 143,
+    "caribbean reef shark": 144,
+    "longcomb sawfish": 145,
+    "sand tiger shark": 146,
+    "mediterranean rainbow": 147,
+    "lined seahorse": 148,
+    "common octopus": 149,
+    "compass jellyfish": 150,
+    "loggerhead sea turtle": 151,
+    "green sea turtle": 152,
+    "tambaqui": 153,
+    "african penguin": 154,
+    "golden snub nosed monkey": 155,
+    "wolverine": 156,
+    "vietnamese pot bellied pig": 157,
+    "northern muriqui": 158,
+    "coquerels sifaka": 159,
+    "brahminy kite": 160,
+    "science lab": 161,
+    "spokesperson": 162,
+    "veterinarian": 163,
+    "science museum": 164,
+    "gorilla field research": 165,
+    "medical breakthrough": 166,
+    "basic research": 167,
+    "science library": 168,
+    "technology institute": 169,
+    "expert on the americas": 170,
+    "expert on europe": 171,
+    "expert on australia": 172,
+    "expert on asia": 173,
+    "expert on africa": 174,
+    "breeding cooperation": 175,
+    "talented communicator": 176,
+    "engineer": 177,
+    "breeding program": 178,
+    "diversity researcher": 179,
+    "federal grants": 180,
+    "archeologist": 181,
+    "release of patents": 182,
+    "science institute": 183,
+    "migration recording": 184,
+    "quarantine lab": 185,
+    "foreign institute": 186,
+    "waza special assignment": 187,
+    "waza small animal program": 188,
+    "expert in small animals": 189,
+    "expert in large animals": 190,
+    "sponsorship primates": 191,
+    "sponsorship reptiles": 192,
+    "sponsorship vultures": 193,
+    "sponsorship lions": 194,
+    "sponsorship elephants": 195,
+    "primatologist": 196,
+    "herpetologist": 197,
+    "ornithologist": 198,
+    "expert in predators": 199,
+    "expert in herbivores": 200,
+    "hydrologist": 201,
+    "geologist": 202,
+    "meerkat den": 203,
+    "penguin pool": 204,
+    "aquarium": 205,
+    "cable car": 206,
+    "baboon rock": 207,
+    "rhesus monkey park": 208,
+    "barred owl hut": 209,
+    "sea turtle tank": 210,
+    "polar bear exhibit": 211,
+    "spotted hyena compound": 212,
+    "okapi stable": 213,
+    "zoo school": 214,
+    "adventure playground": 215,
+    "water playground": 216,
+    "side entrance": 217,
+    "native seabirds": 218,
+    "native lizards": 219,
+    "native farm animals": 220,
+    "guided school tours": 221,
+    "explorer": 222,
+    "waza large animal program": 223,
+    "free range new world monkeys": 224,
+    "franchise business": 225,
+    "marine biologist": 226,
+    "farm cat": 227,
+    "conference on europe": 228,
+    "conference on australia": 229,
+    "marine research expedition": 230,
+    "excavation site": 231,
+    "expansion area": 232,
+    "publications": 233,
+    "mascot statue": 234,
+    "horse whisperer": 235,
+    "landscape gardener": 236,
+    "field research type d orcas": 237,
+    "amazon house": 238,
+    "underwater tunnel": 239,
+    "reconstruction": 240,
+    "arcade": 241,
+    "promotion team": 242,
+    "species diversity": 243,
+    "habitat diversity": 244,
+    "africa": 245,
+    "americas": 246,
+    "australia": 247,
+    "asia": 248,
+    "europe": 249,
+    "primates": 250,
+    "reptiles": 251,
+    "predators": 252,
+    "herbivores": 253,
+    "birds": 254,
+    "bavarian forest national park": 255,
+    "yosemite national park": 256,
+    "angthong national park": 257,
+    "serengeti national park": 258,
+    "blue mountains national park": 259,
+    "savanna": 260,
+    "low mountain range": 261,
+    "bamboo forest": 262,
+    "sea cave": 263,
+    "jungle": 264,
+    "bird breeding program": 265,
+    "predator breeding program": 266,
+    "reptile breeding program": 267,
+    "herbivore breeding program": 268,
+    "primate breeding program": 269,
+    "aquatic": 270,
+    "geological": 271,
+    "small animals": 272,
+    "large animals": 273,
+    "research": 274,
+    "large animal zoo": 275,
+    "small animal zoo": 276,
+    "research zoo": 277,
+    "architectural zoo": 278,
+    "conservation zoo": 279,
+    "naturalists zoo": 280,
+    "favorite zoo": 281,
+    "sponsored zoo": 282,
+    "diverse species zoo": 283,
+    "climbing park": 284,
+    "aquatic park": 285,
+    "designer zoo": 286,
+    "specialized habitat zoo": 287,
+    "specialized species zoo": 288,
+    "catered picnic areas": 289,
+    "accessible zoo": 290,
+    "international zoo": 291
+  }
+}

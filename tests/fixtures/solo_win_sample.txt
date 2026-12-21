@@ -1,0 +1,61 @@
+Replay Ark Nova #900000001
+Game log
+Move 2 :12/01/2026 10:00:00 PM
+DemoPlayer will play Map 2a
+Drawing random unique action cards.
+Move 3 :10:00:15 PM
+You draw Compass Jellyfish, Medical Breakthrough, New Zealand Fur Seal, Scarlet Macaw, Meerkat Den, Science Institute, Bluespotted Ribbontail Ray, White Rhinoceros from the deck
+You draw Large Animal Zoo, Research Zoo from the deck (scoring cards)
+DemoPlayer will play with action cards: Build 4, Cards, Animals, Association and Sponsors 2
+DemoPlayer draws 8 card(s) from the deck
+DemoPlayer draws 2 scoring cards from the deck
+Move 4 :10:01:00 PM
+You discard Compass Jellyfish, New Zealand Fur Seal, Meerkat Den, Bluespotted Ribbontail Ray
+DemoPlayer discards 4 cards (initial selection)
+Move 5 :10:01:10 PM
+DemoPlayer chooses action card SponsorsI with strength 4
+DemoPlayer plays Science Institute
+Move 6 :10:01:25 PM
+DemoPlayer chooses action card CardsI with strength 5
+DemoPlayer snaps Technology Institute from the display
+Move 7 :10:01:40 PM
+DemoPlayer chooses action card BuildI with strength 5
+DemoPlayer pays 8 for building a size-4 enclosure
+DemoPlayer plays Technology Institute
+DemoPlayer gains 1 xtoken (Technology Institute)
+Move 8 :10:02:00 PM
+DemoPlayer pays 1 xtoken for increasing card strength
+DemoPlayer chooses action card SponsorsI with strength 5
+DemoPlayer plays Medical Breakthrough
+Move 9 :10:02:30 PM
+Starting a new break
+DemoPlayer gains 17 money (appeal income)
+DemoPlayer gains 1 xtoken (Technology Institute)
+DemoPlayer gains 1 conservation (Medical Breakthrough)
+End of the break
+Move 10 :10:03:00 PM
+DemoPlayer upgrades AssociationII
+DemoPlayer chooses action card AssociationII with strength 5
+DemoPlayer takes a new university
+DemoPlayer donates 5 money to get 1 conservation
+Move 11 :10:03:30 PM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays White Rhinoceros for 24 and places it in a size-4 enclosure
+DemoPlayer gains 9 appeal (White Rhinoceros)
+Move 12 :10:04:00 PM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays Scarlet Macaw for 13 and places it in a size-1 enclosure
+DemoPlayer gains 4 appeal (Scarlet Macaw)
+Move 13 :10:04:30 PM
+DemoPlayer chooses action card AssociationII with strength 5
+DemoPlayer supports a conservation project on the third slot : Americas
+DemoPlayer gains 2 conservation (Americas)
+Move 14 :10:05:00 PM
+DemoPlayer triggers scoring card discard by reaching 10 conservation points
+You discard Large Animal Zoo (scoring card)
+DemoPlayer discards 1 scoring card
+Move 15 :10:05:20 PM
+DemoPlayer gains 4 conservation (Research Zoo)
+Game result notice: In spring 2023, the game scoring has been changed in general and the solo mode scoring in particular was changed from a 0-point success to a 100-point success system.
+DemoPlayer has 66 and scores 51 for having 25. DemoPlayer scores 117.
+End of game

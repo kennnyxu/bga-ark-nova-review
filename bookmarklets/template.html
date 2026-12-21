@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGA《方舟动物园》输局归档书签安装页</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 26px; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .card p { margin: 8px 0 16px; color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .bookmarklet {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: grab;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+      user-select: none;
+    }
+    .bookmarklet.green {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+    }
+    .copy-btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tip {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    ol { margin: 8px 0 0 18px; padding: 0; color: var(--muted); font-size: 14px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BGA《方舟动物园》输局归档书签安装页 <span class="badge">v2.5</span></h1>
+    <p class="subtitle">已按真实 <code>/gamestats</code> DOM（<code>#gamelist_inner</code> + <code>#see_more_tables</code>）精准适配：自动跳过已放弃局、识别尾页与 <code>No more results</code> 提示立即停翻。</p>
+
+    <div class="tip">
+      <strong>安装方法（5 秒）：</strong>按 <code>Ctrl + Shift + B</code> 显示书签栏，删除旧书签，把下面彩色按钮<strong>直接拖到书签栏松手</strong>即可！
+    </div>
+
+    <div class="card">
+      <h2>1. 输局全自动归档（主力书签）<span class="badge">/gamestats &amp; /player</span></h2>
+      <p>
+        打开 BGA 历史战绩页（推荐 <code>boardgamearena.com/gamestats?player=你的ID</code> 并筛选 Ark Nova）后点击此书签：
+        <br>① <strong>⚡ 一键增量同步</strong>：自动记住玩家名与筛选偏好（<code>localStorage</code>），依次选目录 → 增量翻页 → 导出新输局；
+        <br>② <strong>本地查重与残缺自动修复</strong>：自动校验文件夹内已有日志完整性，有效局直接跳过不打开，此前保存的空壳/残缺日志自动重下覆盖；
+        <br>③ <strong>遇本地已有ID即停翻 + 四层防无限翻页</strong>：锁定 <code>#see_more_tables</code>（忽略 <code>#see_more_opponents</code>），尾页不足 10 条或出现 <code>No more results</code> 立即停止；
+        <br>④ <strong>安全限速与进度条</strong>：默认每批 20 局（可调 5/10/20/50/全部）、2.5s–4s 随机间隔、进度条与预计剩余时间、限流熔断保护、无日志快跳及失败局一键重试。
+      </p>
+      <div class="actions">
+        <a id="bm-filter" class="bookmarklet" href="{{ARCHIVE_LOSSES_HREF}}">BGA 输局全自动归档</a>
+        <button class="copy-btn" onclick="copyBm('bm-filter', this)">复制脚本代码</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. 单局手动导出（备用书签）<span class="badge">/gamereview</span></h2>
+      <p>
+        在任意对局回放页（<code>boardgamearena.com/gamereview?table=...</code>）点击即可保存为 <code>arknova_&lt;桌号&gt;.txt</code>。
+      </p>
+      <div class="actions">
+        <a id="bm-export" class="bookmarklet green" href="{{EXPORT_SINGLE_HREF}}">BGA 存单局日志</a>
+        <button class="copy-btn" onclick="copyBm('bm-export', this)">复制脚本代码</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. 合规与安全提示</h2>
+      <ol>
+        <li>本工具仅在您本人已登录的浏览器中读取您有权访问的<strong>已结束对局回放</strong>，不存储任何账号密码或 Cookie。</li>
+        <li>请勿调大并发或去除限速间隔，避免对 Board Game Arena 服务器造成负担或触发风控。</li>
+        <li>下载的 <code>.txt</code> 建议放在独立本地目录（如 <code>~/Desktop/BGA</code>），然后运行 <code>python scripts/parse_bga_log.py &lt;目录&gt;</code> 进行复盘。</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    function copyBm(id, btn) {
+      var href = document.getElementById(id).href;
+      navigator.clipboard.writeText(href).then(function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制！新建书签粘贴到网址栏即可';
+        setTimeout(function () { btn.textContent = old; }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>

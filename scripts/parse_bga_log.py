@@ -1,0 +1,1335 @@
+#!/usr/bin/env python3
+"""
+BGA Ark Nova Replay Log Parser & Analytics Engine.
+
+Parses manually copied BGA gamereview text logs (single file or directory of .txt files)
+and enriches every card/map mention with Ender-Wiggin2019/Next-Ark-Nova-Cards metadata
+(cost, size, tags, abilities, Chinese & English names).
+
+Usage:
+  python parse_bga_log.py <path_to_txt_or_dir> [--player NAME] [--format md|json] [--out FILE]
+"""
+
+from __future__ import annotations
+
+import argparse
+import itertools
+import json
+import re
+import shutil
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+
+BGA_CARD_ALIASES: dict[str, str] = {
+    "indian cobra": "king cobra",
+    "northern giraffe": "giraffe",
+    "short snouted seahorse": "lined seahorse",
+    "archaeologist": "archeologist",
+}
+
+
+def normalize_name(name: str) -> str:
+    s = name.strip().lower()
+    s = s.replace("\u2019", "'").replace("\u2018", "'").replace("-", " ")
+    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+class CardDB:
+    def __init__(self, db_path: Path):
+        data = json.loads(db_path.read_text(encoding="utf-8"))
+        self.cards: list[dict[str, Any]] = data["cards"]
+        self.maps: dict[str, dict[str, Any]] = data["maps"]
+        self.index: dict[str, dict[str, Any]] = {}
+        for card in self.cards:
+            for cand in (card.get("name_raw", ""), card.get("name_en", "")):
+                k = normalize_name(cand)
+                if k and k not in self.index:
+                    self.index[k] = card
+
+    def lookup(self, name: str) -> dict[str, Any] | None:
+        k = normalize_name(name)
+        if k in self.index:
+            return self.index[k]
+        alias = BGA_CARD_ALIASES.get(k)
+        if alias and alias in self.index:
+            return self.index[alias]
+        # Try stripping trailing 's' or minor punctuation variations
+        if k.endswith("s") and k[:-1] in self.index:
+            return self.index[k[:-1]]
+        return None
+
+    def format_card(self, name: str, with_meta: bool = False) -> str:
+        c = self.lookup(name)
+        if not c:
+            return name
+        zh = c.get("name_zh") or name
+        label = f"{zh} ({name})" if zh != name else name
+        if not with_meta:
+            return label
+        cat = c["category"]
+        if cat == "animal":
+            tags = ",".join(c.get("tags", []))
+            return f"{label} [动物 费{c.get('price',0)} 栏{c.get('size',0)} 魅{c.get('appeal',0)} 保{c.get('conservation',0)} 声{c.get('reputation',0)} {tags}]"
+        if cat == "sponsor":
+            tags = ",".join(c.get("tags", []))
+            return f"{label} [赞助 强{c.get('strength',0)} {tags}]"
+        if cat == "project":
+            return f"{label} [保育项目]"
+        if cat == "endgame":
+            return f"{label} [终局计分]"
+        return label
+
+    def lookup_map(self, map_str: str) -> dict[str, Any] | None:
+        # e.g. "Map 2a" -> "m2a", "Map 5" -> "m5", "Map 0" -> "m0"
+        m = re.search(r"map\s*(\d+[a-z]?)", map_str, re.I)
+        if not m:
+            return None
+        key = "m" + m.group(1).lower()
+        return self.maps.get(key)
+
+
+def split_card_list(raw: str) -> list[str]:
+    return [p.strip() for p in raw.split(",") if p.strip()]
+
+
+def new_player_state(name: str) -> dict[str, Any]:
+    return {
+        "name": name,
+        "map": None,
+        "action_cards_setup": None,
+        "final_score": None,
+        "appeal_final": None,
+        "conservation_final": None,
+        "initial_hand_drawn": [],
+        "initial_hand_discarded": [],
+        "initial_hand_kept": [],
+        "scoring_cards_drawn": [],
+        "scoring_cards_discarded": [],
+        "total_actions": 0,
+        "x_actions": 0,
+        "multiplier_uses": 0,
+        "extra_actions": 0,
+        "actions_by_break": defaultdict(int),
+        "action_counts": Counter(),
+        "action_strength_sum": Counter(),
+        "action_log": [],
+        "upgrades": [],
+        "animals_played": [],
+        "animals_released": [],
+        "sponsors_played": [],
+        "projects_supported": [],
+        "partner_zoos": 0,
+        "universities": 0,
+        "workers_gained": 0,
+        "donations": [],
+        "buildings": [],
+        "snaps": [],
+        "display_takes": [],
+        "break_discards": [],
+        "break_triggers": 0,
+        "xtokens_gained": 0,
+        "xtokens_spent": 0,
+        "xtokens_sources": Counter(),
+        "appeal_sources": Counter(),
+        "conservation_sources": Counter(),
+        "reputation_sources": Counter(),
+        "money_gained_by_source": Counter(),
+        "money_spent_by_category": Counter(),
+        "break_incomes": [],
+        "_turn_has_chosen": False,
+        "_card_evidence": set(),
+    }
+
+
+def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dict[str, Any]:
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+    table_id = None
+    for ln in lines[:40]:
+        m = re.search(r"Replay Ark Nova\s*#(\d+)", ln, re.I)
+        if m:
+            table_id = m.group(1)
+            break
+
+    # Trim to Game log .. End of game if markers exist
+    start_idx = 0
+    end_idx = len(lines)
+    for i, ln in enumerate(lines):
+        if ln == "Game log":
+            start_idx = i + 1
+            break
+    for i in range(start_idx, len(lines)):
+        if ln := lines[i]:
+            if ln == "End of game" or ln.startswith("Thinking time evolution"):
+                end_idx = i
+                break
+
+    log_lines = lines[start_idx:end_idx]
+
+    players: dict[str, dict[str, Any]] = {}
+    pov_player: str | None = None
+    current_move: int = 0
+    current_time: str = ""
+    current_break: int = 1
+    in_break: bool = False
+    current_break_income: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    pending_you_draws: list[dict[str, Any]] = []
+    pending_you_discards: list[dict[str, Any]] = []
+    pending_you_evidence: list[dict[str, Any]] = []
+    initial_draw_pools: list[list[str]] = []
+    initial_discard_pools: list[list[str]] = []
+    initial_scoring_pools: list[list[str]] = []
+    initial_draw_move: int | None = None
+    initial_discard_move: int | None = None
+    breaks_timeline: list[dict[str, Any]] = []
+    display_events: list[dict[str, Any]] = []
+    is_solo = False
+    final_score_lines: list[str] = []
+
+    def get_p(pname: str) -> dict[str, Any]:
+        if pname not in players:
+            players[pname] = new_player_state(pname)
+        return players[pname]
+
+    def pop_matching_you(
+        queue: list[dict[str, Any]],
+        expected_types: tuple[str, ...],
+        pname: str,
+        allow_multi_player: bool = False,
+        drawn_cards: list[str] | None = None,
+    ) -> dict[str, Any] | None:
+        """Match a POV 'You ...' event strictly on the same Move.
+
+        In BGA finished gamereview replays, initial 8-card draws, 2-card scoring draws,
+        and initial 4-card discards are logged for EVERY player in the same Move.
+        When `drawn_cards` is provided for initial discard matching, match by subset
+        intersection so reversed submission orders still attribute cleanly.
+        """
+        nonlocal pov_player
+        while queue and queue[0]["move"] < current_move:
+            queue.pop(0)
+        if not queue:
+            return None
+        if not allow_multi_player and pov_player is not None and pname != pov_player:
+            return None
+
+        if drawn_cards:
+            drawn_set = set(drawn_cards)
+            for idx, ev in enumerate(queue):
+                if ev["move"] == current_move and ev["type"] in expected_types:
+                    if ev["cards"] and set(ev["cards"]).issubset(drawn_set):
+                        if pov_player is None:
+                            pov_player = pname
+                        return queue.pop(idx)
+
+        for idx, ev in enumerate(queue):
+            if ev["move"] == current_move and ev["type"] in expected_types:
+                if pov_player is None:
+                    pov_player = pname
+                return queue.pop(idx)
+        return None
+
+    for ln in log_lines:
+        # Move header: "Move 2 :12/20/2026 11:22:47 PM" or "Move 3 :11:23:10 PM"
+        m_move = re.match(r"^Move\s+(\d+)\s*:\s*(.*)$", ln)
+        if m_move:
+            current_move = int(m_move.group(1))
+            current_time = m_move.group(2).strip()
+            continue
+
+        if ln.startswith("Game result notice:"):
+            if "solo mode" in ln.lower():
+                is_solo = True
+            continue
+
+        if ln == "Starting a new break":
+            in_break = True
+            current_break_income = defaultdict(lambda: defaultdict(int))
+            continue
+
+        if ln == "End of the break":
+            in_break = False
+            for pname, inc in current_break_income.items():
+                get_p(pname)["break_incomes"].append(
+                    {
+                        "break": current_break,
+                        "move": current_move,
+                        "income": dict(inc),
+                        "total_money": sum(v for k, v in inc.items() if k.endswith("_money")),
+                    }
+                )
+            breaks_timeline.append({"break": current_break, "end_move": current_move, "time": current_time})
+            current_break += 1
+            continue
+
+        # Display replenishment
+        m_disp = re.match(r"^The display is replenished with (.+)$", ln)
+        if m_disp:
+            display_events.append(
+                {"move": current_move, "break": current_break, "cards": split_card_list(m_disp.group(1))}
+            )
+            continue
+
+        # POV "You ..." lines (always paired with the next player line in BGA logs)
+        m_you_draw_score = re.match(r"^You draw (.+) from the deck \(scoring cards\)$", ln)
+        if m_you_draw_score:
+            sc_cards = split_card_list(m_you_draw_score.group(1))
+            pending_you_draws.append({"type": "scoring", "cards": sc_cards, "move": current_move})
+            if len(sc_cards) == 2 and (initial_draw_move is None or current_move == initial_draw_move):
+                initial_draw_move = current_move
+                initial_scoring_pools.append(sc_cards)
+            continue
+
+        m_you_draw = re.match(r"^You draw (.+) from the deck$", ln)
+        if m_you_draw:
+            d_cards = split_card_list(m_you_draw.group(1))
+            pending_you_draws.append({"type": "deck", "cards": d_cards, "move": current_move})
+            if len(d_cards) == 8 and (initial_draw_move is None or current_move == initial_draw_move):
+                initial_draw_move = current_move
+                initial_draw_pools.append(d_cards)
+            continue
+
+        m_you_sell = re.match(r"^You sell (.+?) cards? for \d+ money$", ln)
+        if m_you_sell:
+            pending_you_evidence.append({"move": current_move, "cards": split_card_list(m_you_sell.group(1))})
+            continue
+
+        m_you_pouch = re.match(r"^You pouch (.+?) cards? for \d+ appeal$", ln)
+        if m_you_pouch:
+            pending_you_evidence.append({"move": current_move, "cards": split_card_list(m_you_pouch.group(1))})
+            continue
+
+        m_you_adapt_draw = re.match(r"^You draw (.+) for adapt effect$", ln)
+        if m_you_adapt_draw:
+            pending_you_draws.append({"type": "adapt_scoring", "cards": split_card_list(m_you_adapt_draw.group(1)), "move": current_move})
+            continue
+
+        m_you_disc_score = re.match(r"^You discard (.+) \(scoring card\)$", ln)
+        if m_you_disc_score:
+            pending_you_discards.append({"type": "scoring_10cp", "cards": split_card_list(m_you_disc_score.group(1)), "move": current_move})
+            continue
+
+        m_you_adapt_disc = re.match(r"^You discard (.+) for adapt effect$", ln)
+        if m_you_adapt_disc:
+            pending_you_discards.append({"type": "adapt_scoring", "cards": split_card_list(m_you_adapt_disc.group(1)), "move": current_move})
+            continue
+
+        m_you_disc = re.match(r"^You discard (.+)$", ln)
+        if m_you_disc:
+            disc_cards = split_card_list(m_you_disc.group(1))
+            pending_you_discards.append({"type": "cards", "cards": disc_cards, "move": current_move})
+            if len(disc_cards) == 4 and (initial_discard_move is None or current_move == initial_discard_move):
+                if initial_draw_move is not None and current_move <= initial_draw_move + 5:
+                    initial_discard_move = current_move
+                    initial_discard_pools.append(disc_cards)
+            continue
+
+        # Map selection
+        m_map = re.match(r"^(.+?) will play (Map .+)$", ln)
+        if m_map:
+            p = get_p(m_map.group(1))
+            p["map"] = m_map.group(2).strip()
+            continue
+
+        # Action cards setup
+        m_ac_setup = re.match(r"^(.+?) will play with action cards:\s*(.+)$", ln)
+        if m_ac_setup:
+            p = get_p(m_ac_setup.group(1))
+            p["action_cards_setup"] = m_ac_setup.group(2).strip()
+            continue
+
+        # Initial hand / deck draw (match with pending POV on same move; multi-player gamereview logs all players)
+        m_draw_n = re.match(r"^(.+?) draws (\d+) card\(s\) from the deck$", ln)
+        if m_draw_n:
+            pname, cnt = m_draw_n.group(1), int(m_draw_n.group(2))
+            p = get_p(pname)
+            ev = pop_matching_you(
+                pending_you_draws,
+                ("deck",),
+                pname,
+                allow_multi_player=(cnt == 8 and not p["initial_hand_drawn"]),
+            )
+            if ev and cnt == 8 and not p["initial_hand_drawn"]:
+                p["initial_hand_drawn"] = ev["cards"]
+            continue
+
+        m_draw_sc = re.match(r"^(.+?) draws (\d+) scoring cards? from the deck$", ln)
+        if m_draw_sc:
+            pname = m_draw_sc.group(1)
+            p = get_p(pname)
+            ev = pop_matching_you(
+                pending_you_draws,
+                ("scoring",),
+                pname,
+                allow_multi_player=(not p["scoring_cards_drawn"]),
+            )
+            if ev:
+                p["scoring_cards_drawn"].extend(ev["cards"])
+            continue
+
+        m_draw_adapt = re.match(r"^(.+?) draws (\d+) scoring card\(s\) for adapt effect$", ln)
+        if m_draw_adapt:
+            pname = m_draw_adapt.group(1)
+            p = get_p(pname)
+            ev = pop_matching_you(pending_you_draws, ("adapt_scoring",), pname)
+            if ev:
+                p["scoring_cards_drawn"].extend(ev["cards"])
+            continue
+
+        # Initial discard (match by subset intersection with player's drawn hand if multiple players discarded)
+        m_init_disc = re.match(r"^(.+?) discards (\d+) cards? \(initial selection\)$", ln)
+        if m_init_disc:
+            pname = m_init_disc.group(1)
+            p = get_p(pname)
+            ev = pop_matching_you(
+                pending_you_discards,
+                ("cards",),
+                pname,
+                allow_multi_player=True,
+                drawn_cards=p["initial_hand_drawn"] or None,
+            )
+            if ev:
+                p["initial_hand_discarded"] = ev["cards"]
+                if p["initial_hand_drawn"]:
+                    disc_set = set(ev["cards"])
+                    p["initial_hand_kept"] = [c for c in p["initial_hand_drawn"] if c not in disc_set]
+            continue
+
+        # Break discard
+        m_brk_disc = re.match(r"^(.+?) discards (\d+) cards? during break$", ln)
+        if m_brk_disc:
+            pname = m_brk_disc.group(1)
+            p = get_p(pname)
+            ev = pop_matching_you(pending_you_discards, ("cards",), pname)
+            cards = ev["cards"] if ev else []
+            p["break_discards"].append({"move": current_move, "break": current_break, "count": int(m_brk_disc.group(2)), "cards": cards})
+            continue
+
+        # Scoring card discard
+        m_sc_disc = re.match(r"^(.+?) discards (\d+) scoring card(?:\(s\) for adapt effect)?$", ln)
+        if m_sc_disc:
+            pname = m_sc_disc.group(1)
+            p = get_p(pname)
+            ev = pop_matching_you(pending_you_discards, ("scoring_10cp", "adapt_scoring"), pname)
+            if ev:
+                p["scoring_cards_discarded"].extend(ev["cards"])
+            continue
+
+        # Choose action card (tracks multiplier repeats vs distinct turns)
+        m_act = re.match(r"^(.+?) chooses action card (Animals|Association|Build|Cards|Sponsors)(I{1,2}) with strength (\d+)$", ln)
+        if m_act:
+            pname, ac, lvl, strength = m_act.group(1), m_act.group(2), m_act.group(3), int(m_act.group(4))
+            p = get_p(pname)
+            p["action_counts"][ac] += 1
+            p["action_strength_sum"][ac] += strength
+            entry: dict[str, Any] = {
+                "move": current_move,
+                "break": current_break,
+                "action": ac,
+                "level": lvl,
+                "strength": strength,
+            }
+            if not p["_turn_has_chosen"]:
+                p["total_actions"] += 1
+                p["actions_by_break"][current_break] += 1
+                p["_turn_has_chosen"] = True
+            else:
+                entry["multiplier_repeat"] = True
+            p["action_log"].append(entry)
+            continue
+
+        # Multiplier token usage
+        m_mult = re.match(r"^(.+?) uses a multiplier token$", ln)
+        if m_mult:
+            get_p(m_mult.group(1))["multiplier_uses"] += 1
+            continue
+
+        # Finishing action (detects X-Actions where no "chooses action card" occurred)
+        m_fin = re.match(r"^(.+?) places action card (Animals|Association|Build|Cards|Sponsors) at position 1 \(finishing action\)$", ln)
+        if m_fin:
+            pname, ac = m_fin.group(1), m_fin.group(2)
+            p = get_p(pname)
+            if not p["_turn_has_chosen"]:
+                p["x_actions"] += 1
+                p["total_actions"] += 1
+                p["actions_by_break"][current_break] += 1
+                p["action_log"].append(
+                    {
+                        "move": current_move,
+                        "break": current_break,
+                        "action": "X-Action",
+                        "card": ac,
+                        "level": None,
+                        "strength": 0,
+                    }
+                )
+            p["_turn_has_chosen"] = False
+            continue
+
+        # Upgrade action card
+        m_upg = re.match(r"^(.+?) upgrades (Animals|Association|Build|Cards|Sponsors)II$", ln)
+        if m_upg:
+            pname, ac = m_upg.group(1), m_upg.group(2)
+            get_p(pname)["upgrades"].append({"move": current_move, "break": current_break, "card": ac})
+            continue
+
+        # Play / buy animal (including special placements such as "using Flocking ability")
+        m_ani = re.match(r"^(.+?) (plays|buys) (.+?)(?: from display)? for (\d+) and places it (?:in|using) (.+)$", ln)
+        if m_ani:
+            pname, verb, card_name, cost_s, enc = m_ani.group(1), m_ani.group(2), m_ani.group(3), m_ani.group(4), m_ani.group(5)
+            cost = int(cost_s)
+            p = get_p(pname)
+            cmeta = db.lookup(card_name)
+            p["animals_played"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "card": card_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                    "from_display": verb == "buys" or "from display" in ln,
+                    "cost_paid": cost,
+                    "base_price": cmeta.get("price") if cmeta else None,
+                    "size": cmeta.get("size") if cmeta else None,
+                    "enclosure": enc,
+                    "tags": cmeta.get("tags", []) if cmeta else [],
+                }
+            )
+            p["money_spent_by_category"]["animals"] += cost
+            p["_card_evidence"].add(normalize_name(card_name))
+            continue
+
+        # Release animal into the wild
+        m_rel = re.match(r"^(.+?) releases (.+?) into the wild", ln, re.I)
+        if m_rel:
+            pname, card_name = m_rel.group(1), m_rel.group(2).strip()
+            cmeta = db.lookup(card_name)
+            get_p(pname)["animals_released"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "card": card_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                }
+            )
+            continue
+
+        # Buy sponsor from display (without "and places it in" or "conservation project")
+        m_buy_spon = re.match(r"^(.+?) buys (.+?) from display", ln)
+        if m_buy_spon and "places it" not in ln and "conservation project" not in ln.lower():
+            pname, card_name = m_buy_spon.group(1), m_buy_spon.group(2).strip()
+            p = get_p(pname)
+            cmeta = db.lookup(card_name)
+            p["sponsors_played"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "card": card_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                    "strength": cmeta.get("strength") if cmeta else None,
+                    "tags": cmeta.get("tags", []) if cmeta else [],
+                    "from_display": True,
+                }
+            )
+            continue
+
+        # Coffee token / break trigger
+        m_coffee = re.match(r"^(.+?) moves the coffee token", ln, re.I)
+        if m_coffee:
+            get_p(m_coffee.group(1))["break_triggers"] += 1
+            continue
+
+        m_adv_break = re.match(r"^(.+?) advances break token of (\d+) space\(s\)", ln, re.I)
+        if m_adv_break:
+            get_p(m_adv_break.group(1))["break_triggers"] += 1
+            continue
+
+        # Play sponsor (guard against non-sponsor 'plays ...' sentences)
+        m_spon = re.match(r"^(.+?) plays (.+)$", ln)
+        if (
+            m_spon
+            and "new conservation project" not in ln.lower()
+            and "places it" not in ln
+            and "will play" not in ln
+        ):
+            pname, card_name = m_spon.group(1), m_spon.group(2).strip()
+            p = get_p(pname)
+            cmeta = db.lookup(card_name)
+            p["_card_evidence"].add(normalize_name(card_name))
+            if cmeta and cmeta.get("category") == "animal":
+                p["animals_played"].append(
+                    {
+                        "move": current_move,
+                        "break": current_break,
+                        "card": card_name,
+                        "name_zh": cmeta["name_zh"],
+                        "from_display": False,
+                        "cost_paid": 0,
+                        "base_price": cmeta.get("price"),
+                        "size": cmeta.get("size"),
+                        "enclosure": "special/free",
+                        "tags": cmeta.get("tags", []),
+                    }
+                )
+            elif cmeta is None or cmeta.get("category") == "sponsor":
+                p["sponsors_played"].append(
+                    {
+                        "move": current_move,
+                        "break": current_break,
+                        "card": card_name,
+                        "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                        "strength": cmeta.get("strength") if cmeta else None,
+                        "tags": cmeta.get("tags", []) if cmeta else [],
+                    }
+                )
+            continue
+
+        # Pay money for buying sponsor card (e.g. Build/effect or display)
+        m_pay_spon = re.match(r"^(.+?) pays (\d+) money for buying sponsor card$", ln)
+        if m_pay_spon:
+            p = get_p(m_pay_spon.group(1))
+            p["money_spent_by_category"]["sponsor_buy"] += int(m_pay_spon.group(2))
+            continue
+
+        # Snap card
+        m_snap = re.match(r"^(.+?) snaps (.+?) from the display$", ln)
+        if m_snap:
+            pname, card_name = m_snap.group(1), m_snap.group(2).strip()
+            cmeta = db.lookup(card_name)
+            get_p(pname)["snaps"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "card": card_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                    "category": cmeta["category"] if cmeta else "unknown",
+                }
+            )
+            continue
+
+        # Conservation project supported
+        m_proj = re.match(r"^(.+?) supports a conservation project on the (.+?) slot\s*:\s*(.+)$", ln)
+        if m_proj:
+            pname, slot, proj_name = m_proj.group(1), m_proj.group(2).strip(), m_proj.group(3).strip()
+            cmeta = db.lookup(proj_name)
+            get_p(pname)["projects_supported"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "slot": slot,
+                    "project": proj_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else proj_name,
+                }
+            )
+            continue
+
+        # Partner zoo / University / Worker
+        m_pz = re.match(r"^(.+?) takes a new Partner zoo$", ln, re.I)
+        if m_pz:
+            get_p(m_pz.group(1))["partner_zoos"] += 1
+            continue
+
+        m_uni = re.match(r"^(.+?) takes a new university$", ln, re.I)
+        if m_uni:
+            get_p(m_uni.group(1))["universities"] += 1
+            continue
+
+        m_wrk = re.match(r"^(.+?) gains a new Association worker$", ln, re.I)
+        if m_wrk:
+            get_p(m_wrk.group(1))["workers_gained"] += 1
+            continue
+
+        # Take in reputation range from display
+        m_take_disp = re.match(r"^(.+?) takes (.+?) in reputation range from the display$", ln)
+        if m_take_disp:
+            pname, card_name = m_take_disp.group(1), m_take_disp.group(2).strip()
+            cmeta = db.lookup(card_name)
+            get_p(pname)["display_takes"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "card": card_name,
+                    "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                }
+            )
+            continue
+
+        # Sell cards / Pouch cards / Venom / Extra action
+        m_sell = re.match(r"^(.+?) sells (\d+) card\(s\) for (\d+) money$", ln)
+        if m_sell:
+            pname, amt = m_sell.group(1), int(m_sell.group(3))
+            p = get_p(pname)
+            p["money_gained_by_source"]["sell_cards"] += amt
+            while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
+                pending_you_evidence.pop(0)
+            if pending_you_evidence and pending_you_evidence[0]["move"] == current_move:
+                for c in pending_you_evidence.pop(0)["cards"]:
+                    p["_card_evidence"].add(normalize_name(c))
+            continue
+
+        m_pouch = re.match(r"^(.+?) pouches (\d+) card\(s\) for (\d+) appeal$", ln)
+        if m_pouch:
+            pname, amt = m_pouch.group(1), int(m_pouch.group(3))
+            p = get_p(pname)
+            p["appeal_sources"]["pouch"] += amt
+            while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
+                pending_you_evidence.pop(0)
+            if pending_you_evidence and pending_you_evidence[0]["move"] == current_move:
+                for c in pending_you_evidence.pop(0)["cards"]:
+                    p["_card_evidence"].add(normalize_name(c))
+            continue
+
+        m_venom = re.match(r"^(.+?) pays (\d+) money for Venom$", ln, re.I)
+        if m_venom:
+            get_p(m_venom.group(1))["money_spent_by_category"]["venom"] += int(m_venom.group(2))
+            continue
+
+        m_extra = re.match(r"^(.+?) gets an extra action(?:\s*\((.+)\))?$", ln, re.I)
+        if m_extra:
+            get_p(m_extra.group(1))["extra_actions"] += 1
+            continue
+
+        # Donate (paid or free)
+        m_don_free = re.match(r"^(.+?) donates for free to get (\d+) conservation$", ln)
+        if m_don_free:
+            pname, cp = m_don_free.group(1), int(m_don_free.group(2))
+            p = get_p(pname)
+            p["donations"].append({"move": current_move, "break": current_break, "cost": 0, "cp": cp})
+            p["conservation_sources"]["donation"] += cp
+            continue
+
+        m_don = re.match(r"^(.+?) donates (\d+) money to get (\d+) conservation$", ln)
+        if m_don:
+            pname, cost, cp = m_don.group(1), int(m_don.group(2)), int(m_don.group(3))
+            p = get_p(pname)
+            p["donations"].append({"move": current_move, "break": current_break, "cost": cost, "cp": cp})
+            p["money_spent_by_category"]["donations"] += cost
+            p["conservation_sources"]["donation"] += cp
+            continue
+
+        # Building (paid)
+        m_bld = re.match(r"^(.+?) pays (\d+) for building (.+)$", ln)
+        if m_bld:
+            pname, cost, what = m_bld.group(1), int(m_bld.group(2)), m_bld.group(3).strip()
+            p = get_p(pname)
+            p["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": cost})
+            p["money_spent_by_category"]["build"] += cost
+            continue
+
+        # Free building
+        m_fbld = re.match(r"^(.+?) adds (.+?) (?:for free|\((.+)\))$", ln)
+        if m_fbld:
+            pname, what, src = m_fbld.group(1), m_fbld.group(2).strip(), (m_fbld.group(3) or "free").strip()
+            get_p(pname)["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": 0, "source": src})
+            continue
+
+        # X-token spent
+        m_xspend = re.match(r"^(.+?) pays (\d+) xtokens? for increasing card strength$", ln)
+        if m_xspend:
+            p = get_p(m_xspend.group(1))
+            p["xtokens_spent"] += int(m_xspend.group(2))
+            continue
+
+        # Gains (money, xtoken, appeal, conservation, reputation)
+        m_gain = re.match(r"^(.+?) gains (\d+) (money|xtokens?|appeal|conservation|reputation)(?:\s*\((.+)\))?$", ln)
+        if m_gain:
+            pname, amt, res, src = m_gain.group(1), int(m_gain.group(2)), m_gain.group(3), (m_gain.group(4) or "action").strip()
+            p = get_p(pname)
+            if res == "money":
+                p["money_gained_by_source"][src] += amt
+                if src.lower() == "break":
+                    p["break_triggers"] += 1
+                if in_break:
+                    current_break_income[pname][f"{src}_money"] += amt
+            elif res.startswith("xtoken"):
+                p["xtokens_gained"] += amt
+                p["xtokens_sources"][src] += amt
+                if in_break:
+                    current_break_income[pname][f"{src}_xtoken"] += amt
+            elif res == "appeal":
+                p["appeal_sources"][src] += amt
+            elif res == "conservation":
+                p["conservation_sources"][src] += amt
+                p["_card_evidence"].add(normalize_name(src))
+                if in_break:
+                    current_break_income[pname][f"{src}_cp"] += amt
+            elif res == "reputation":
+                p["reputation_sources"][src] += amt
+            continue
+
+        # Final score line: "<player> has 66 and scores 51 for having 25. <player> scores 117."
+        m_final = re.match(r"^(.+?) has (-?\d+) and scores (-?\d+) for having (\d+)\.\s*(.+?) scores (-?\d+)\.$", ln)
+        if m_final:
+            pname = m_final.group(1)
+            p = get_p(pname)
+            p["appeal_final"] = int(m_final.group(2))
+            p["conservation_final"] = int(m_final.group(4))
+            p["final_score"] = int(m_final.group(6))
+            final_score_lines.append(ln)
+            continue
+
+    # Posterior evidence-based multiplayer initial hand & scoring card attribution
+    player_names = list(players.keys())
+    if len(player_names) >= 2 and len(initial_draw_pools) == len(player_names):
+        # Step A: pair each 4-card discard pool to the 8-card draw pool with highest overlap
+        used_disc: set[int] = set()
+        paired_hands: list[tuple[list[str], list[str], list[str]]] = []
+        for pool in initial_draw_pools:
+            pool_norm = {normalize_name(c) for c in pool}
+            best_j = None
+            best_ov = 0
+            for j, dpool in enumerate(initial_discard_pools):
+                if j in used_disc:
+                    continue
+                ov = sum(1 for c in dpool if normalize_name(c) in pool_norm)
+                if ov > best_ov:
+                    best_ov = ov
+                    best_j = j
+            if best_j is not None and best_ov >= 2:
+                used_disc.add(best_j)
+                disc = initial_discard_pools[best_j]
+                disc_norm = {normalize_name(c) for c in disc}
+                kept = [c for c in pool if normalize_name(c) not in disc_norm]
+                paired_hands.append((pool, disc, kept))
+            else:
+                paired_hands.append((pool, [], []))
+
+        # Step B: find 1-to-1 player assignment maximizing evidence overlap (handles POV != 1st player)
+        best_perm = tuple(range(len(player_names)))
+        best_score = -1
+        for perm in itertools.permutations(range(len(player_names))):
+            score = 0
+            for p_idx, h_idx in enumerate(perm):
+                ev = players[player_names[p_idx]]["_card_evidence"]
+                drawn, _, kept = paired_hands[h_idx]
+                score += 3 * sum(1 for c in kept if normalize_name(c) in ev)
+                score += sum(1 for c in drawn if normalize_name(c) in ev)
+            if score > best_score:
+                best_score = score
+                best_perm = perm
+
+        if best_score > 0:
+            for p_idx, h_idx in enumerate(best_perm):
+                p = players[player_names[p_idx]]
+                drawn, disc, kept = paired_hands[h_idx]
+                p["initial_hand_drawn"] = drawn
+                p["initial_hand_discarded"] = disc
+                p["initial_hand_kept"] = kept
+
+    if len(player_names) >= 2 and len(initial_scoring_pools) == len(player_names):
+        best_sperm = tuple(range(len(player_names)))
+        best_sscore = -1
+        for perm in itertools.permutations(range(len(player_names))):
+            score = 0
+            for p_idx, s_idx in enumerate(perm):
+                p = players[player_names[p_idx]]
+                ev = p["_card_evidence"] | {normalize_name(c) for c in p["scoring_cards_discarded"]}
+                score += sum(1 for c in initial_scoring_pools[s_idx] if normalize_name(c) in ev)
+            if score > best_sscore:
+                best_sscore = score
+                best_sperm = perm
+        if best_sscore > 0:
+            for p_idx, s_idx in enumerate(best_sperm):
+                p = players[player_names[p_idx]]
+                # Replace initial 2 scoring cards while preserving any later adapt/resistance draws
+                later_draws = p["scoring_cards_drawn"][2:]
+                p["scoring_cards_drawn"] = list(initial_scoring_pools[s_idx]) + later_draws
+
+    # Convert Counters / defaultdicts for JSON serialization
+    result_players: dict[str, Any] = {}
+    for pname, p in players.items():
+        avg_strength = {
+            ac: round(p["action_strength_sum"][ac] / cnt, 2)
+            for ac, cnt in p["action_counts"].items()
+            if cnt > 0
+        }
+        map_info = db.lookup_map(p["map"]) if p["map"] else None
+        kept_scoring = [c for c in p["scoring_cards_drawn"] if c not in p["scoring_cards_discarded"]]
+        result_players[pname] = {
+            "name": pname,
+            "map": p["map"],
+            "map_zh": map_info["name_zh"] if map_info else None,
+            "action_cards_setup": p["action_cards_setup"],
+            "final_score": p["final_score"],
+            "appeal_final": p["appeal_final"],
+            "conservation_final": p["conservation_final"],
+            "score_per_action": round(p["final_score"] / p["total_actions"], 2) if p["final_score"] is not None and p["total_actions"] else None,
+            "total_actions": p["total_actions"],
+            "x_actions": p["x_actions"],
+            "multiplier_uses": p["multiplier_uses"],
+            "extra_actions": p["extra_actions"],
+            "actions_by_break": {str(k): v for k, v in sorted(p["actions_by_break"].items())},
+            "action_counts": dict(p["action_counts"]),
+            "action_avg_strength": avg_strength,
+            "upgrades": p["upgrades"],
+            "initial_hand_drawn": [db.format_card(c, with_meta=True) for c in p["initial_hand_drawn"]],
+            "initial_hand_kept": [db.format_card(c, with_meta=True) for c in p["initial_hand_kept"]],
+            "initial_hand_discarded": [db.format_card(c, with_meta=True) for c in p["initial_hand_discarded"]],
+            "scoring_cards_kept": [db.format_card(c) for c in kept_scoring],
+            "scoring_cards_discarded": [db.format_card(c) for c in p["scoring_cards_discarded"]],
+            "animals_played": p["animals_played"],
+            "animals_released": p["animals_released"],
+            "sponsors_played": p["sponsors_played"],
+            "projects_supported": p["projects_supported"],
+            "partner_zoos": p["partner_zoos"],
+            "universities": p["universities"],
+            "workers_gained": p["workers_gained"],
+            "donations": p["donations"],
+            "donations_total_cost": sum(d["cost"] for d in p["donations"]),
+            "donations_total_cp": sum(d["cp"] for d in p["donations"]),
+            "buildings": p["buildings"],
+            "snaps": p["snaps"],
+            "display_takes": p["display_takes"],
+            "break_discards": p["break_discards"],
+            "break_triggers": p["break_triggers"],
+            "xtokens_gained": p["xtokens_gained"],
+            "xtokens_spent": p["xtokens_spent"],
+            "xtokens_sources": dict(p["xtokens_sources"]),
+            "appeal_sources": dict(p["appeal_sources"]),
+            "conservation_sources": dict(p["conservation_sources"]),
+            "reputation_sources": dict(p["reputation_sources"]),
+            "money_gained_by_source": dict(p["money_gained_by_source"]),
+            "money_spent_by_category": dict(p["money_spent_by_category"]),
+            "break_incomes": p["break_incomes"],
+            "action_log": p["action_log"],
+        }
+
+    # Compute player ranks by final_score descending
+    ranked = sorted(
+        [(pn, pd["final_score"]) for pn, pd in result_players.items() if pd["final_score"] is not None],
+        key=lambda x: x[1],
+        reverse=True,
+    )
+    for idx, (pn, _) in enumerate(ranked, start=1):
+        result_players[pn]["rank"] = idx
+    for pd in result_players.values():
+        pd.setdefault("rank", None)
+
+    parsed_result: dict[str, Any] = {
+        "source_file": source_file,
+        "table_id": table_id,
+        "mode": "solo" if (is_solo or len(players) == 1) else f"{len(players)}P",
+        "pov_player": pov_player or (next(iter(players)) if len(players) == 1 else None),
+        "total_breaks": len(breaks_timeline),
+        "breaks_timeline": breaks_timeline,
+        "players": result_players,
+        "winner": ranked[0][0] if ranked else None,
+        "final_score_lines": final_score_lines,
+        "winner_line": final_score_lines[0] if final_score_lines else None,
+    }
+    if parsed_result["pov_player"]:
+        gap = compute_loss_gap(parsed_result, parsed_result["pov_player"])
+        if gap:
+            parsed_result["loss_gap"] = gap
+    return parsed_result
+
+
+def compute_loss_gap(parsed: dict[str, Any], target_player: str) -> dict[str, Any] | None:
+    """Compute delta metrics (target - winner) when target lost a multiplayer game."""
+    players = parsed.get("players", {})
+    winner_name = parsed.get("winner")
+    if len(players) < 2 or not winner_name or target_player not in players or winner_name not in players:
+        return None
+    if target_player == winner_name:
+        return None
+    me = players[target_player]
+    win = players[winner_name]
+    if me.get("rank") == 1 or me.get("final_score") is None or win.get("final_score") is None:
+        return None
+
+    def diff(a: int | None, b: int | None) -> int | None:
+        if a is None or b is None:
+            return None
+        return a - b
+
+    me_first_upg = me["upgrades"][0]["break"] if me.get("upgrades") else None
+    win_first_upg = win["upgrades"][0]["break"] if win.get("upgrades") else None
+    me_brk_money = sum(b.get("total_money", 0) for b in me.get("break_incomes", []))
+    win_brk_money = sum(b.get("total_money", 0) for b in win.get("break_incomes", []))
+
+    return {
+        "player": target_player,
+        "winner": winner_name,
+        "player_rank": me.get("rank"),
+        "score_diff": diff(me.get("final_score"), win.get("final_score")),
+        "appeal_diff": diff(me.get("appeal_final"), win.get("appeal_final")),
+        "conservation_diff": diff(me.get("conservation_final"), win.get("conservation_final")),
+        "actions_diff": diff(me.get("total_actions"), win.get("total_actions")),
+        "x_actions_diff": diff(me.get("x_actions", 0), win.get("x_actions", 0)),
+        "first_upgrade_break_player": me_first_upg,
+        "first_upgrade_break_winner": win_first_upg,
+        "first_upgrade_break_diff": diff(me_first_upg, win_first_upg),
+        "total_upgrades_diff": diff(len(me.get("upgrades", [])), len(win.get("upgrades", []))),
+        "animals_count_diff": diff(len(me.get("animals_played", [])), len(win.get("animals_played", []))),
+        "sponsors_count_diff": diff(len(me.get("sponsors_played", [])), len(win.get("sponsors_played", []))),
+        "projects_count_diff": diff(len(me.get("projects_supported", [])), len(win.get("projects_supported", []))),
+        "donations_cp_diff": diff(me.get("donations_total_cp", 0), win.get("donations_total_cp", 0)),
+        "partner_zoos_diff": diff(me.get("partner_zoos", 0), win.get("partner_zoos", 0)),
+        "universities_diff": diff(me.get("universities", 0), win.get("universities", 0)),
+        "total_break_money_diff": diff(me_brk_money, win_brk_money),
+        "xtokens_gained_diff": diff(me.get("xtokens_gained", 0), win.get("xtokens_gained", 0)),
+        "xtokens_spent_diff": diff(me.get("xtokens_spent", 0), win.get("xtokens_spent", 0)),
+    }
+
+
+def _fmt_diff(val: int | None) -> str:
+    if val is None:
+        return "N/A"
+    return f"+{val}" if val > 0 else str(val)
+
+
+def render_markdown(parsed: dict[str, Any], target_player: str | None = None) -> str:
+    out: list[str] = []
+    tid = parsed.get("table_id") or "Unknown"
+    out.append(f"# BGA《方舟动物园》对局结构化解析报告 (#{tid})")
+    out.append("")
+    out.append(f"- **来源文件**：`{parsed['source_file']}`")
+    out.append(f"- **模式**：{parsed['mode']} | **总休息次数（Breaks）**：{parsed['total_breaks']}")
+    if parsed.get("final_score_lines"):
+        for fsl in parsed["final_score_lines"]:
+            out.append(f"- **终局结算**：`{fsl}`")
+    out.append("")
+
+    pnames = list(parsed["players"].keys())
+    if target_player and target_player in parsed["players"]:
+        pnames = [target_player]
+
+    for pname in pnames:
+        p = parsed["players"][pname]
+        gap = compute_loss_gap(parsed, pname)
+        if gap:
+            win = parsed["players"][gap["winner"]]
+            out.append(f"### 输局差距诊断（你：`{pname}` 第 {gap['player_rank']} 名 vs 本局冠军：`{gap['winner']}`）")
+            out.append("| 指标 | 你 | 冠军 | 差值（你 - 冠军） |")
+            out.append("| :--- | :---: | :---: | :---: |")
+            rows = [
+                ("总分", p.get("final_score"), win.get("final_score"), gap["score_diff"]),
+                ("魅力值", p.get("appeal_final"), win.get("appeal_final"), gap["appeal_diff"]),
+                ("保育点", p.get("conservation_final"), win.get("conservation_final"), gap["conservation_diff"]),
+                ("总行动数", p.get("total_actions"), win.get("total_actions"), gap["actions_diff"]),
+                ("其中 X 行动数", p.get("x_actions", 0), win.get("x_actions", 0), gap["x_actions_diff"]),
+                ("首次升级 Break", gap["first_upgrade_break_player"], gap["first_upgrade_break_winner"], gap["first_upgrade_break_diff"]),
+                ("升级卡总数", len(p.get("upgrades", [])), len(win.get("upgrades", [])), gap["total_upgrades_diff"]),
+                ("打出动物数", len(p.get("animals_played", [])), len(win.get("animals_played", [])), gap["animals_count_diff"]),
+                ("打出赞助数", len(p.get("sponsors_played", [])), len(win.get("sponsors_played", [])), gap["sponsors_count_diff"]),
+                ("支持保育项目数", len(p.get("projects_supported", [])), len(win.get("projects_supported", [])), gap["projects_count_diff"]),
+                ("捐款获得保育", p.get("donations_total_cp", 0), win.get("donations_total_cp", 0), gap["donations_cp_diff"]),
+                ("合作动物园", p.get("partner_zoos", 0), win.get("partner_zoos", 0), gap["partner_zoos_diff"]),
+                ("大学", p.get("universities", 0), win.get("universities", 0), gap["universities_diff"]),
+                ("休息累计现金收入", sum(b.get("total_money", 0) for b in p.get("break_incomes", [])), sum(b.get("total_money", 0) for b in win.get("break_incomes", [])), gap["total_break_money_diff"]),
+                ("X Token 获得", p.get("xtokens_gained", 0), win.get("xtokens_gained", 0), gap["xtokens_gained_diff"]),
+                ("X Token 消耗", p.get("xtokens_spent", 0), win.get("xtokens_spent", 0), gap["xtokens_spent_diff"]),
+            ]
+            for label, mv, wv, dv in rows:
+                out.append(f"| {label} | {mv if mv is not None else 'N/A'} | {wv if wv is not None else 'N/A'} | {_fmt_diff(dv)} |")
+            out.append("")
+        out.append(f"## 玩家：`{pname}`")
+        map_disp = f"{p['map']} ({p['map_zh']})" if p.get("map_zh") else (p.get("map") or "未知")
+        out.append(f"- **地图**：{map_disp}")
+        if p.get("action_cards_setup"):
+            out.append(f"- **初始行动卡配置**：{p['action_cards_setup']}")
+        out.append(
+            f"- **最终得分**：**{p['final_score']}**（魅力 {p['appeal_final']} / 保育 {p['conservation_final']}）"
+            f" | **总行动数**：{p['total_actions']}（含 X 行动 {p.get('x_actions', 0)} 次 / 乘数 {p.get('multiplier_uses', 0)} 次）"
+            f" | **单动均分**：{p['score_per_action']}"
+        )
+        out.append(
+            f"- **协会发育**：合作动物园 {p['partner_zoos']} | 大学 {p['universities']} | 新增工人 {p['workers_gained']} "
+            f"| 捐款 {len(p['donations'])} 次（共花 {p['donations_total_cost']} 钱换 {p['donations_total_cp']} 保育）"
+        )
+        out.append(
+            f"- **X Token 经济**：获得 {p['xtokens_gained']} / 消耗 {p['xtokens_spent']}（来源：{p['xtokens_sources']}）"
+        )
+        out.append("")
+
+        # Upgrades
+        out.append("### 1. 行动卡升级顺序与行动分布")
+        if p["upgrades"]:
+            upg_str = " → ".join(f"**{u['card']} II** (B{u['break']} M{u['move']})" for u in p["upgrades"])
+        else:
+            upg_str = "无升级记录"
+        out.append(f"- **升级顺序**：{upg_str}")
+        out.append(f"- **各阶段行动数（Break 1 → 终局）**：{p['actions_by_break']}")
+        out.append("")
+        out.append("| 行动卡 | 使用次数 | 平均强度 |")
+        out.append("| :--- | :---: | :---: |")
+        for ac in ("Animals", "Association", "Build", "Cards", "Sponsors"):
+            cnt = p["action_counts"].get(ac, 0)
+            avg = p["action_avg_strength"].get(ac, 0)
+            out.append(f"| {ac} | {cnt} | {avg} |")
+        out.append("")
+
+        # Initial hand
+        if p["initial_hand_drawn"]:
+            out.append("### 2. 起手选牌（8 留 4）与终局计分卡")
+            out.append("- **保留的 4 张**：")
+            for c in p["initial_hand_kept"]:
+                out.append(f"  - {c}")
+            out.append("- **弃掉的 4 张**：")
+            for c in p["initial_hand_discarded"]:
+                out.append(f"  - {c}")
+            if p["scoring_cards_kept"] or p["scoring_cards_discarded"]:
+                out.append(f"- **最终保留终局计分卡**：{', '.join(p['scoring_cards_kept']) or '无'}")
+                out.append(f"- **弃掉的终局计分卡**：{', '.join(p['scoring_cards_discarded']) or '无'}")
+            out.append("")
+
+        # Economy per break
+        if p["break_incomes"]:
+            out.append("### 3. 每次休息（Break）经济产出")
+            out.append("| Break | Move | 总现金收入 | 收入明细 |")
+            out.append("| :---: | :---: | :---: | :--- |")
+            for bi in p["break_incomes"]:
+                detail = ", ".join(f"{k}:{v}" for k, v in bi["income"].items())
+                out.append(f"| Break {bi['break']} | M{bi['move']} | {bi['total_money']} | {detail} |")
+            out.append("")
+
+        # Sponsors played
+        out.append("### 4. 打出的赞助商卡")
+        if p["sponsors_played"]:
+            out.append("| 阶段 | Move | 卡牌 | 强度 | 标签 |")
+            out.append("| :---: | :---: | :--- | :---: | :--- |")
+            for sp in p["sponsors_played"]:
+                tags = ", ".join(sp["tags"]) if sp["tags"] else "-"
+                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}) | {sp['strength']} | {tags} |")
+        else:
+            out.append("- 无")
+        out.append("")
+
+        # Animals played
+        out.append("### 5. 打出的动物卡")
+        if p["animals_played"]:
+            out.append("| 阶段 | Move | 动物 | 实付/原价 | 围栏 | 来源 | 标签 |")
+            out.append("| :---: | :---: | :--- | :---: | :--- | :---: | :--- |")
+            for an in p["animals_played"]:
+                src = "展示区直买" if an["from_display"] else "手牌"
+                tags = ", ".join(an["tags"]) if an["tags"] else "-"
+                out.append(
+                    f"| B{an['break']} | M{an['move']} | {an['name_zh']} ({an['card']}) | "
+                    f"{an['cost_paid']} / {an['base_price']} | {an['enclosure']} | {src} | {tags} |"
+                )
+        else:
+            out.append("- 无")
+        out.append("")
+
+        # Conservation & Projects
+        out.append("### 6. 保育项目与分数来源拆解")
+        if p["projects_supported"]:
+            for pr in p["projects_supported"]:
+                out.append(f"- B{pr['break']} M{pr['move']}: 支持 **{pr['name_zh']} ({pr['project']})**（{pr['slot']} 槽位）")
+        out.append(f"- **保育点来源**：{p['conservation_sources']}")
+        out.append(f"- **魅力值来源**：{p['appeal_sources']}")
+        out.append(f"- **声望来源**：{p['reputation_sources']}")
+        out.append(f"- **现金支出分布**：{p['money_spent_by_category']}")
+        if p["snaps"]:
+            snap_str = ", ".join(f"{s['name_zh']}(B{s['break']})" for s in p["snaps"])
+            out.append(f"- **抢牌（Snap）记录**：{snap_str}")
+        out.append("")
+
+    return "\n".join(out)
+
+
+def render_batch_summary(games: list[dict[str, Any]], target_player: str | None = None) -> str:
+    valid_games = [g for g in games if g.get("players")]
+    empty_games = [g for g in games if not g.get("players")]
+
+    out: list[str] = []
+    out.append(f"# BGA《方舟动物园》多局汇总分析（有效解析 {len(valid_games)} 局 / 共 {len(games)} 文件）")
+    if empty_games:
+        bad_labels = [
+            f"#{g['table_id']}" if g.get("table_id") else Path(g.get("source_file", "?")).name
+            for g in empty_games
+        ]
+        out.append("")
+        out.append(
+            f"> ⚠️ 已自动跳过 **{len(empty_games)}** 份空壳/残缺日志（建议用新版归档书签自动重下修复）："
+            f"{', '.join(bad_labels)}"
+        )
+    out.append("")
+    out.append("| Table ID | 模式 | 玩家 | 地图 | 得分 | 魅力/保育 | 总行动 | 休息数 | 升级顺序 |")
+    out.append("| :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |")
+
+    scores = []
+    wins = 0
+    losses = 0
+    loss_gaps: list[dict[str, Any]] = []
+    map_records: dict[str, list[int]] = defaultdict(list)  # map -> [1 for win, 0 for loss]
+    action_totals = Counter()
+    upgrade_first = Counter()
+    sponsor_freq = Counter()
+    animal_freq = Counter()
+
+    for g in games:
+        if not g.get("players"):
+            continue
+        if target_player and target_player in g["players"]:
+            pnames = [target_player]
+        elif g.get("pov_player") and g["pov_player"] in g["players"]:
+            pnames = [g["pov_player"]]
+        else:
+            pnames = [next(iter(g["players"]))]
+        for pname in pnames:
+            if not pname or pname not in g["players"]:
+                continue
+            p = g["players"][pname]
+            if p["final_score"] is not None:
+                scores.append(p["final_score"])
+            is_win = None
+            if g["mode"] == "solo" and p["final_score"] is not None:
+                is_win = p["final_score"] >= 100
+            elif p.get("rank") is not None:
+                is_win = p["rank"] == 1
+            if is_win is True:
+                wins += 1
+            elif is_win is False:
+                losses += 1
+            if p.get("map") and is_win is not None:
+                map_records[p["map"]].append(1 if is_win else 0)
+            gap = compute_loss_gap(g, pname)
+            if gap:
+                loss_gaps.append(gap)
+            for ac, cnt in p["action_counts"].items():
+                action_totals[ac] += cnt
+            if p["upgrades"]:
+                upgrade_first[p["upgrades"][0]["card"]] += 1
+            for sp in p["sponsors_played"]:
+                sponsor_freq[sp["name_zh"]] += 1
+            for an in p["animals_played"]:
+                animal_freq[an["name_zh"]] += 1
+            upgs = "→".join(u["card"] for u in p["upgrades"])
+            out.append(
+                f"| #{g.get('table_id') or '?'} | {g['mode']} | {pname} | {p.get('map') or '?'} | "
+                f"{p['final_score']} | {p['appeal_final']}/{p['conservation_final']} | "
+                f"{p['total_actions']} | {g['total_breaks']} | {upgs} |"
+            )
+
+    out.append("")
+    if wins or losses:
+        out.append(f"- **战绩统计**：{wins} 胜 / {losses} 负")
+    if scores:
+        out.append(f"- **平均得分**：{round(sum(scores)/len(scores), 1)}（最高 {max(scores)} / 最低 {min(scores)}）")
+    if upgrade_first:
+        out.append(f"- **首升行动卡偏好**：{dict(upgrade_first)}")
+    if action_totals:
+        out.append(f"- **累计行动分布**：{dict(action_totals)}")
+    if sponsor_freq:
+        out.append(f"- **高频赞助卡 Top 10**：{sponsor_freq.most_common(10)}")
+    if animal_freq:
+        out.append(f"- **高频动物卡 Top 10**：{animal_freq.most_common(10)}")
+
+    if loss_gaps:
+        def avg_key(key: str) -> str:
+            vals = [g[key] for g in loss_gaps if g.get(key) is not None]
+            if not vals:
+                return "N/A"
+            v = round(sum(vals) / len(vals), 1)
+            return f"+{v}" if v > 0 else str(v)
+
+        out.append("")
+        out.append(f"## 输局共性诊断（基于 {len(loss_gaps)} 场多人输局 vs 本局冠军）")
+        out.append(f"- **场均总分差距**：{avg_key('score_diff')}（魅力 {avg_key('appeal_diff')} / 保育 {avg_key('conservation_diff')}）")
+        out.append(f"- **场均引擎与数量差距**：动物 {avg_key('animals_count_diff')} / 赞助 {avg_key('sponsors_count_diff')} / 保育项目 {avg_key('projects_count_diff')} / 捐款保育 {avg_key('donations_cp_diff')}")
+        out.append(f"- **场均节奏与经济差距**：行动数 {avg_key('actions_diff')} / 首次升级 Break {avg_key('first_upgrade_break_diff')} / 休息现金收入 {avg_key('total_break_money_diff')}")
+        weak_maps = sorted(
+            [(m, sum(r), len(r), round(sum(r) / len(r) * 100, 1)) for m, r in map_records.items() if sum(r) < len(r)],
+            key=lambda x: (x[3], -x[2]),
+        )
+        if weak_maps:
+            wm_str = ", ".join(f"{m} ({w}/{t}, {pct}%)" for m, w, t, pct in weak_maps[:5])
+            out.append(f"- **低胜率地图**：{wm_str}")
+    return "\n".join(out)
+
+
+def sync_from_downloads(dest_dir: Path, downloads_dir: Path | None = None) -> list[Path]:
+    """Move arknova_*.txt files from browser Downloads folder into dest_dir."""
+    src_dir = downloads_dir or (Path.home() / "Downloads")
+    if not src_dir.exists():
+        return []
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    moved: list[Path] = []
+    for f in sorted(src_dir.glob("arknova_*.txt")):
+        target = dest_dir / f.name
+        if target.exists():
+            # Overwrite only if newly downloaded file is larger/newer
+            if f.stat().st_mtime > target.stat().st_mtime:
+                shutil.move(str(f), str(target))
+                moved.append(target)
+            else:
+                f.unlink(missing_ok=True)
+        else:
+            shutil.move(str(f), str(target))
+            moved.append(target)
+    return moved
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Parse BGA Ark Nova replay text logs.")
+    parser.add_argument("input_path", help="Path to a .txt log file, directory of .txt files, or '-' for stdin")
+    parser.add_argument("--player", help="Filter output to a specific player name")
+    parser.add_argument("--format", choices=["md", "json"], default="md", help="Output format")
+    parser.add_argument("--db", help="Path to cards_db.json")
+    parser.add_argument("--out", help="Optional output file path")
+    parser.add_argument(
+        "--sync-downloads",
+        action="store_true",
+        help="Auto-move arknova_*.txt from ~/Downloads into input_path (when input_path is a directory) before parsing",
+    )
+    args = parser.parse_args()
+
+    script_dir = Path(__file__).resolve().parent
+    db_path = Path(args.db) if args.db else (script_dir.parent / "data" / "cards_db.json")
+    if not db_path.exists():
+        print(f"ERROR: cards_db.json not found at {db_path}. Run build_cards_db.py first.", file=sys.stderr)
+        sys.exit(1)
+
+    db = CardDB(db_path)
+
+    if args.input_path == "-":
+        text = sys.stdin.read()
+        parsed_list = [parse_single_log(text, db, "<stdin>")]
+    else:
+        p = Path(args.input_path)
+        if args.sync_downloads and (p.is_dir() or not p.exists()):
+            moved = sync_from_downloads(p)
+            if moved:
+                print(f"[sync] Moved {len(moved)} file(s) from Downloads into {p}: {[m.name for m in moved]}", file=sys.stderr)
+        if p.is_dir():
+            files = sorted(p.glob("*.txt"))
+            if not files:
+                print(f"ERROR: No .txt files found in {p}", file=sys.stderr)
+                sys.exit(1)
+            parsed_list = [parse_single_log(f.read_text(encoding="utf-8", errors="replace"), db, str(f)) for f in files]
+        else:
+            parsed_list = [parse_single_log(p.read_text(encoding="utf-8", errors="replace"), db, str(p))]
+
+    if args.format == "json":
+        if args.player:
+            for g in parsed_list:
+                gap = compute_loss_gap(g, args.player)
+                if gap:
+                    g["loss_gap"] = gap
+        payload = parsed_list[0] if len(parsed_list) == 1 else {"games": parsed_list}
+        output = json.dumps(payload, ensure_ascii=False, indent=2)
+    else:
+        if len(parsed_list) == 1:
+            output = render_markdown(parsed_list[0], target_player=args.player)
+        else:
+            valid_games = [g for g in parsed_list if g.get("players")]
+            parts = [render_batch_summary(parsed_list, target_player=args.player)]
+            for g in valid_games:
+                parts.append("\n---\n" + render_markdown(g, target_player=args.player))
+            output = "\n".join(parts)
+
+    if args.out:
+        Path(args.out).write_text(output, encoding="utf-8")
+        print(f"Wrote {args.out}")
+    else:
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(output)
+
+
+if __name__ == "__main__":
+    main()

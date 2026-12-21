@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Unit tests for parse_bga_log.py, Loss Gap Analysis, and privacy hygiene."""
+
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import parse_bga_log as parser  # noqa: E402
+
+FIXTURES = REPO_ROOT / "tests" / "fixtures"
+DB_PATH = REPO_ROOT / "data" / "cards_db.json"
+
+
+class TestArkNovaParser(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.db = parser.CardDB(DB_PATH)
+
+    def test_card_db_lookups(self) -> None:
+        rhino = self.db.lookup("White Rhinoceros")
+        self.assertIsNotNone(rhino)
+        assert rhino is not None
+        self.assertEqual(rhino["category"], "animal")
+        self.assertEqual(rhino["price"], 24)
+
+        lab = self.db.lookup("Science Institute")
+        self.assertIsNotNone(lab)
+        assert lab is not None
+        self.assertEqual(lab["category"], "sponsor")
+
+        proj = self.db.lookup("Americas")
+        self.assertIsNotNone(proj)
+        assert proj is not None
+        self.assertEqual(proj["category"], "project")
+
+        map2a = self.db.lookup_map("Map 2a")
+        self.assertIsNotNone(map2a)
+
+    def test_solo_win_fixture(self) -> None:
+        txt = (FIXTURES / "solo_win_sample.txt").read_text(encoding="utf-8")
+        res = parser.parse_single_log(txt, self.db, "solo_win_sample.txt")
+        self.assertEqual(res["table_id"], "900000001")
+        self.assertEqual(res["mode"], "solo")
+        self.assertEqual(res["total_breaks"], 1)
+        self.assertNotIn("loss_gap", res)
+
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(p["final_score"], 117)
+        self.assertEqual(p["appeal_final"], 66)
+        self.assertEqual(p["conservation_final"], 25)
+        self.assertEqual(len(p["initial_hand_kept"]), 4)
+        self.assertEqual(len(p["initial_hand_discarded"]), 4)
+        self.assertEqual(p["xtokens_gained"], 2)
+        self.assertEqual(p["xtokens_spent"], 1)
+        self.assertEqual(len(p["animals_played"]), 2)
+        self.assertEqual(len(p["sponsors_played"]), 3)
+        self.assertEqual(len(p["donations"]), 1)
+
+    def test_mp_2p_loss_gap_and_pov_isolation(self) -> None:
+        txt = (FIXTURES / "mp_2p_loss_sample.txt").read_text(encoding="utf-8")
+        res = parser.parse_single_log(txt, self.db, "mp_2p_loss_sample.txt")
+        self.assertEqual(res["mode"], "2P")
+        self.assertEqual(res["pov_player"], "DemoPlayer")
+        self.assertEqual(res["winner"], "ChampPlayer")
+        self.assertEqual(res["players"]["ChampPlayer"]["rank"], 1)
+        self.assertEqual(res["players"]["DemoPlayer"]["rank"], 2)
+        self.assertEqual(len(res["final_score_lines"]), 2)
+
+        # POV isolation: ChampPlayer must NOT receive DemoPlayer's private hand
+        self.assertEqual(len(res["players"]["DemoPlayer"]["initial_hand_kept"]), 4)
+        self.assertEqual(len(res["players"]["ChampPlayer"]["initial_hand_kept"]), 0)
+
+        # Extra BGA patterns: release animal + coffee token
+        self.assertEqual(len(res["players"]["ChampPlayer"]["animals_released"]), 1)
+        self.assertGreaterEqual(res["players"]["ChampPlayer"]["break_triggers"], 1)
+
+        # Loss Gap exact calculations (DemoPlayer - ChampPlayer)
+        gap = res.get("loss_gap")
+        self.assertIsNotNone(gap)
+        assert gap is not None
+        self.assertEqual(gap["player"], "DemoPlayer")
+        self.assertEqual(gap["winner"], "ChampPlayer")
+        self.assertEqual(gap["score_diff"], 70 - 108)
+        self.assertEqual(gap["appeal_diff"], 48 - 72)
+        self.assertEqual(gap["conservation_diff"], 14 - 20)
+        self.assertEqual(gap["first_upgrade_break_player"], 2)
+        self.assertEqual(gap["first_upgrade_break_winner"], 1)
+        self.assertEqual(gap["first_upgrade_break_diff"], 1)
+        self.assertEqual(gap["total_upgrades_diff"], 1 - 2)
+        self.assertEqual(gap["projects_count_diff"], 1 - 2)
+        self.assertEqual(gap["donations_cp_diff"], 0 - 1)
+        self.assertEqual(gap["total_break_money_diff"], (12 + 16 + 20) - (18 + 24 + 30))
+
+        md = parser.render_markdown(res, target_player="DemoPlayer")
+        self.assertIn("输局差距诊断", md)
+        self.assertIn("-38", md)
+        self.assertIn("ChampPlayer", md)
+
+    def test_batch_summary_and_corrupted_log(self) -> None:
+        solo = parser.parse_single_log((FIXTURES / "solo_win_sample.txt").read_text(encoding="utf-8"), self.db)
+        mp = parser.parse_single_log((FIXTURES / "mp_2p_loss_sample.txt").read_text(encoding="utf-8"), self.db)
+        bad = parser.parse_single_log("Unrelated text without any game log", self.db, "bad.txt")
+        summary = parser.render_batch_summary([solo, mp, bad], target_player="DemoPlayer")
+        self.assertIn("#900000001", summary)
+        self.assertIn("#900000002", summary)
+        self.assertIn("输局共性诊断", summary)
+        self.assertIn("1 胜 / 1 负", summary)
+        self.assertIn("Map 1", summary)
+
+    def test_sync_from_downloads(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dl = pathlib.Path(tmp) / "dl"
+            dest = pathlib.Path(tmp) / "dest"
+            dl.mkdir()
+            dest.mkdir()
+            (dl / "arknova_123456.txt").write_text("sample", encoding="utf-8")
+            (dl / "unrelated.txt").write_text("keep", encoding="utf-8")
+            moved = parser.sync_from_downloads(dest, dl)
+            self.assertEqual(len(moved), 1)
+            self.assertTrue((dest / "arknova_123456.txt").exists())
+            self.assertTrue((dl / "unrelated.txt").exists())
+
+    def test_flocking_animal_not_classified_as_sponsor(self) -> None:
+        log = """
+Replay Ark Nova #900000010
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 6a
+Move 2 :10:00:10 AM
+DemoPlayer advances break token of 5 space(s), now at 5/9
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays Moose for 16 and places it using Flocking ability
+DemoPlayer gains 7 appeal (Moose)
+Move 3 :10:01:00 AM
+DemoPlayer has 50 and scores 20 for having 12. DemoPlayer scores 70.
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "flocking.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(len(p["animals_played"]), 1)
+        self.assertEqual(p["animals_played"][0]["card"], "Moose")
+        self.assertEqual(len(p["sponsors_played"]), 0)
+        self.assertEqual(p["break_triggers"], 1)
+
+    def test_mp_reversed_initial_discard_subset_matching(self) -> None:
+        log = """
+Replay Ark Nova #900000011
+Game log
+Move 1 :10:00:00 AM
+Alice will play Map 1
+Bob will play Map 5
+Move 2 :10:00:10 AM
+You draw White Rhinoceros, Scarlet Macaw, Science Institute, Medical Breakthrough, Donkey, Guinea Pig, Slow Worm, Barn Owl from the deck
+You draw Moose, Cheetah, Emu, Kangaroo, African Penguin, Jaguar, Sumatran Tiger, Polar Bear from the deck
+Alice draws 8 card(s) from the deck
+Bob draws 8 card(s) from the deck
+Move 3 :10:00:20 AM
+You discard Emu, Kangaroo, Jaguar, Polar Bear
+You discard Donkey, Guinea Pig, Slow Worm, Barn Owl
+Alice discards 4 cards (initial selection)
+Bob discards 4 cards (initial selection)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "mp_rev.txt")
+        alice_kept = " ".join(res["players"]["Alice"]["initial_hand_kept"])
+        bob_kept = " ".join(res["players"]["Bob"]["initial_hand_kept"])
+        self.assertIn("White Rhinoceros", alice_kept)
+        self.assertNotIn("Donkey", alice_kept)
+        self.assertIn("Moose", bob_kept)
+        self.assertNotIn("Emu", bob_kept)
+
+    def test_batch_summary_reports_empty_shells_cleanly(self) -> None:
+        solo = parser.parse_single_log((FIXTURES / "solo_win_sample.txt").read_text(encoding="utf-8"), self.db)
+        shell = parser.parse_single_log("Replay Ark Nova #900000099\nGame log\nThinking time evolution", self.db, "shell.txt")
+        summary = parser.render_batch_summary([solo, shell], target_player="DemoPlayer")
+        self.assertIn("有效解析 1 局 / 共 2 文件", summary)
+        self.assertIn("#900000099", summary)
+        self.assertIn("空壳/残缺日志", summary)
+
+    def test_x_actions_and_multiplier_exact_turn_count(self) -> None:
+        log = """
+Replay Ark Nova #900000020
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 2a
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card SponsorsI with strength 4
+DemoPlayer plays Science Institute
+DemoPlayer places action card Sponsors at position 1 (finishing action)
+Move 3 :10:00:20 AM
+DemoPlayer gains 1 xtoken
+DemoPlayer places action card Cards at position 1 (finishing action)
+Move 4 :10:00:30 AM
+DemoPlayer chooses action card SponsorsII with strength 4
+DemoPlayer gains 8 money
+DemoPlayer chooses action card SponsorsII with strength 4
+DemoPlayer uses a multiplier token
+DemoPlayer gains 8 money
+DemoPlayer places action card Sponsors at position 1 (finishing action)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "x_mult.txt")
+        p = res["players"]["DemoPlayer"]
+        # 3 distinct turns: normal Sponsors, X-Action (Cards), Multiplier-doubled Sponsors
+        self.assertEqual(p["total_actions"], 3)
+        self.assertEqual(p["x_actions"], 1)
+        self.assertEqual(p["multiplier_uses"], 1)
+        self.assertEqual(p["action_counts"]["Sponsors"], 3)
+
+    def test_free_donation_and_card_aliases_and_misc_events(self) -> None:
+        log = """
+Replay Ark Nova #900000021
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 1
+DemoPlayer plays Archaeologist
+DemoPlayer plays Indian Cobra for 12 and places it in a size-2 enclosure
+DemoPlayer plays a new conservation project
+DemoPlayer donates for free to get 1 conservation
+DemoPlayer sells 2 card(s) for 8 money
+DemoPlayer pouches 1 card(s) for 2 appeal
+DemoPlayer pays 2 money for Venom
+DemoPlayer gets an extra action (Bald Eagle)
+DemoPlayer takes White Rhinoceros in reputation range from the display
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "misc.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(len(p["sponsors_played"]), 1)
+        self.assertEqual(p["sponsors_played"][0]["name_zh"], "考古学家")
+        self.assertEqual(p["animals_played"][0]["name_zh"], "印度眼镜蛇")
+        self.assertEqual(len(p["donations"]), 1)
+        self.assertEqual(p["donations_total_cost"], 0)
+        self.assertEqual(p["donations_total_cp"], 1)
+        self.assertEqual(p["money_gained_by_source"]["sell_cards"], 8)
+        self.assertEqual(p["appeal_sources"]["pouch"], 2)
+        self.assertEqual(p["money_spent_by_category"]["venom"], 2)
+        self.assertEqual(p["extra_actions"], 1)
+        self.assertEqual(len(p["display_takes"]), 1)
+
+    def test_mp_swapped_pov_initial_hand_attribution(self) -> None:
+        # Exact BGA gamereview pattern when POV (PlayerB) is 2nd in turn order:
+        # You draw prints PlayerB first, PlayerA second; public draws print PlayerA first, PlayerB second!
+        log = """
+Replay Ark Nova #900000022
+Game log
+Move 3 :10:00:00 AM
+PlayerA will play Map 12
+PlayerB will play Map 14
+Move 9 :10:00:10 AM
+You draw Cheetah, Andean Condor, Rhesus Monkey Park, Sea Turtle Tank, Sheep, Llama, American Alligator, Ring-tailed Lemur from the deck
+You draw Expert On Australia, Proboscis Monkey, New Zealand Fur Seal, Muskox, Asian Elephant, Barn Owl, Reindeer, Platypus from the deck
+PlayerA draws 8 card(s) from the deck
+PlayerB draws 8 card(s) from the deck
+Move 11 :10:00:20 AM
+You discard Proboscis Monkey, New Zealand Fur Seal, Muskox, Asian Elephant
+You discard Rhesus Monkey Park, Llama, Ring-tailed Lemur, Expert On Europe
+PlayerA discards 4 cards (initial selection)
+PlayerB discards 4 cards (initial selection)
+Move 15 :10:01:00 AM
+PlayerA plays Expert On Australia
+PlayerA plays Barn Owl for 12 and places it in a size-1 enclosure
+PlayerB plays Sea Turtle Tank
+PlayerB plays Andean Condor for 14 and places it in the Large Bird Aviary
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "mp_swap.txt")
+        a_kept = " ".join(res["players"]["PlayerA"]["initial_hand_kept"])
+        b_kept = " ".join(res["players"]["PlayerB"]["initial_hand_kept"])
+        self.assertIn("Expert On Australia", a_kept)
+        self.assertIn("Barn Owl", a_kept)
+        self.assertNotIn("Sea Turtle Tank", a_kept)
+        self.assertIn("Sea Turtle Tank", b_kept)
+        self.assertIn("Andean Condor", b_kept)
+        self.assertNotIn("Expert On Australia", b_kept)
+
+    def test_zero_personal_leaks_in_repo(self) -> None:
+        home_user = pathlib.Path.home().name
+        patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]
+        if len(home_user) >= 3:
+            patterns.append(re.escape(home_user))
+        forbidden = re.compile("|".join(patterns), re.I)
+        for p in sorted(REPO_ROOT.rglob("*")):
+            if ".git" in p.parts or "__pycache__" in p.parts:
+                continue
+            if p.is_file() and p.suffix in (".py", ".js", ".mjs", ".html", ".md", ".txt"):
+                txt = p.read_text(encoding="utf-8")
+                m = forbidden.search(txt)
+                self.assertIsNone(m, f"Personal reference leaked in {p}: {m.group(0) if m else ''}")
+
+
+if __name__ == "__main__":
+    unittest.main()
