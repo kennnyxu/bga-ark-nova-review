@@ -17,6 +17,7 @@ Use this checklist when turning the parsed metrics from `parse_bga_log.py` into 
   - **Playability in Break 1–2**: Did the player keep too many high-requirement cards (Animals II, multiple icons, size 4–5 enclosures) without a path to play them early?
   - **Map & Unique Action Card Synergy**: Check whether kept cards leverage the map's placement bonuses (e.g. Map 2a Outdoor Areas, rock/water access) and unique action cards (e.g. Build 4, Sponsors 2).
   - **Tag Cohesion**: Do kept cards align with available base conservation projects or a clear University/Partner Zoo line?
+- **Card Detail & Requirement-Ignoring Check**: For every card referenced in the review, explicitly state its cost/strength, enclosure size (+ rock/water/special enclosure), prerequisites, and final effect. Highlight whether the player's map (`Map 6 / 6a Research Institute`) or sponsors (`Diversity Researcher`, `WAZA Large Animal Program`) waive prerequisites, and check whether the player actually connected/leveraged them cleanly or got stuck on un-ignorable rock/water requirements.
 
 ## 3. Action Card Upgrade Order & Action Efficiency
 - **Upgrade timing**: Upgrading 2–3 key cards by Break 3 is ideal. Delaying the first upgrade past Break 2 usually slows tempo.

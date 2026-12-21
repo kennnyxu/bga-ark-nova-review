@@ -281,6 +281,36 @@ End of game
         self.assertIn("Andean Condor", b_kept)
         self.assertNotIn("Expert On Australia", b_kept)
 
+    def test_ignore_condition_map_and_sponsor_and_full_card_metadata(self) -> None:
+        log = """
+Replay Ark Nova #900000030
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 6a
+Move 2 :10:00:10 AM
+DemoPlayer plays Diversity Researcher
+DemoPlayer plays Andean Condor for 17 and places it in the Large Bird Aviary
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "ign.txt")
+        p = res["players"]["DemoPlayer"]
+        scopes = {s["scope"] for s in p["ignore_condition_sources"]}
+        self.assertIn("animal_non_terrain", scopes)
+        self.assertIn("terrain", scopes)
+
+        condor = p["animals_played"][0]
+        self.assertEqual(condor["size"], 5)
+        self.assertEqual(condor["rock"], 1)
+        self.assertEqual(condor["requirements"], ["Bird"])
+        self.assertIn("SCAVENGING(4)", condor["effect"])
+
+        md = parser.render_markdown(res)
+        self.assertIn("忽略前置条件能力", md)
+        self.assertIn("⚡免岩水", md)
+        self.assertIn("⚡可忽略1前置", md)
+        self.assertIn("前置条件", md)
+        self.assertIn("最终效果", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

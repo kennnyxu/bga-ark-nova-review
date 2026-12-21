@@ -39,6 +39,97 @@ def normalize_name(name: str) -> str:
     return s
 
 
+def clean_effect_text(text: str) -> str:
+    """Normalize Next-Ark-Nova-Cards placeholder tokens into readable Chinese."""
+    s = text.replace("**", "").strip()
+    s = re.sub(r"\{Money-(\d+)\}", r"\1钱", s)
+    s = re.sub(r"\{ConservationPoint-(\d+)\}", r"\1保育", s)
+    s = re.sub(r"\{Appeal-(\d+)\}", r"\1魅力", s)
+    s = re.sub(r"\{Reputation-(\d+)\}", r"\1声望", s)
+    s = re.sub(r"\{([^}]+)\}", r"\1", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def format_card_requirements(c: dict[str, Any]) -> str:
+    parts: list[str] = list(c.get("requirements", []))
+    if c.get("rock"):
+        parts.append(f"岩{c['rock']}")
+    if c.get("water"):
+        parts.append(f"水{c['water']}")
+    return ", ".join(parts) if parts else "无"
+
+
+def format_card_effect(c: dict[str, Any]) -> str:
+    cat = c.get("category")
+    if cat == "animal":
+        bits: list[str] = []
+        if c.get("appeal"):
+            bits.append(f"魅{c['appeal']}")
+        if c.get("conservation"):
+            bits.append(f"保{c['conservation']}")
+        if c.get("reputation"):
+            bits.append(f"声{c['reputation']}")
+        if c.get("abilities"):
+            bits.append(" ".join(c["abilities"]))
+        if c.get("reef_effects"):
+            bits.append("礁:" + " ".join(c["reef_effects"]))
+        return " | ".join(bits) if bits else "-"
+    if cat == "sponsor":
+        bits = []
+        if c.get("appeal"):
+            bits.append(f"魅{c['appeal']}")
+        if c.get("conservation"):
+            bits.append(f"保{c['conservation']}")
+        if c.get("reputation"):
+            bits.append(f"声{c['reputation']}")
+        effs = [clean_effect_text(e) for e in c.get("effects_zh", []) if e]
+        if effs:
+            bits.append("；".join(effs))
+        return " | ".join(bits) if bits else "-"
+    if cat == "endgame":
+        return clean_effect_text(c.get("desc_zh") or c.get("desc_en") or "-")
+    if cat == "project":
+        return f"保育项目({c.get('tag') or '-'})"
+    return "-"
+
+
+def detect_ignore_condition_sources(map_info: dict[str, Any] | None, sponsors_played: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """Identify maps and played sponsors that let the player ignore card requirements."""
+    sources: list[dict[str, str]] = []
+    if map_info and map_info.get("id", "").lower() in ("m6", "m6a"):
+        sources.append(
+            {
+                "type": "map",
+                "name": f"{map_info.get('id')} {map_info.get('name_zh', '')}".strip(),
+                "rule": "连接研究院后，每次打出动物卡可忽略 1 个前置条件（不可忽略岩/水需求）",
+                "scope": "animal_non_terrain",
+            }
+        )
+    for sp in sponsors_played:
+        cid = str(sp.get("card_id") or "")
+        cname = normalize_name(sp.get("card") or "")
+        if cid == "219" or cname == "diversity researcher":
+            sources.append(
+                {
+                    "type": "sponsor",
+                    "name": f"{sp.get('name_zh')} (B{sp.get('break')} M{sp.get('move')})",
+                    "rule": "忽略所有水域和岩石需求，并可覆盖岩/水格",
+                    "scope": "terrain",
+                }
+            )
+        elif cid == "263" or cname == "waza large animal program":
+            sources.append(
+                {
+                    "type": "sponsor",
+                    "name": f"{sp.get('name_zh')} (B{sp.get('break')} M{sp.get('move')})",
+                    "rule": "打出大型动物（栏位≥4）时可忽略 1 个前置条件",
+                    "scope": "large_animal",
+                }
+            )
+    return sources
+
+
 class CardDB:
     def __init__(self, db_path: Path):
         data = json.loads(db_path.read_text(encoding="utf-8"))
@@ -72,16 +163,19 @@ class CardDB:
         if not with_meta:
             return label
         cat = c["category"]
+        reqs = format_card_requirements(c)
+        eff = format_card_effect(c)
         if cat == "animal":
             tags = ",".join(c.get("tags", []))
-            return f"{label} [动物 费{c.get('price',0)} 栏{c.get('size',0)} 魅{c.get('appeal',0)} 保{c.get('conservation',0)} 声{c.get('reputation',0)} {tags}]"
+            spec = f"({','.join(c['special_enclosures'])})" if c.get("special_enclosures") else ""
+            return f"{label} [动物 | 费{c.get('price',0)} | 栏{c.get('size',0)}{spec} | 前置:{reqs} | 效果:{eff} | {tags}]"
         if cat == "sponsor":
             tags = ",".join(c.get("tags", []))
-            return f"{label} [赞助 强{c.get('strength',0)} {tags}]"
+            return f"{label} [赞助 | 强{c.get('strength',0)} | 前置:{reqs} | 效果:{eff} | {tags}]"
         if cat == "project":
-            return f"{label} [保育项目]"
+            return f"{label} [保育项目 | {eff}]"
         if cat == "endgame":
-            return f"{label} [终局计分]"
+            return f"{label} [终局计分 | 效果:{eff}]"
         return label
 
     def lookup_map(self, map_str: str) -> dict[str, Any] | None:
@@ -495,6 +589,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "cost_paid": cost,
                     "base_price": cmeta.get("price") if cmeta else None,
                     "size": cmeta.get("size") if cmeta else None,
+                    "rock": cmeta.get("rock", 0) if cmeta else 0,
+                    "water": cmeta.get("water", 0) if cmeta else 0,
+                    "special_enclosures": cmeta.get("special_enclosures", []) if cmeta else [],
+                    "requirements": cmeta.get("requirements", []) if cmeta else [],
+                    "effect": format_card_effect(cmeta) if cmeta else "-",
                     "enclosure": enc,
                     "tags": cmeta.get("tags", []) if cmeta else [],
                 }
@@ -528,9 +627,14 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 {
                     "move": current_move,
                     "break": current_break,
+                    "card_id": cmeta.get("id") if cmeta else None,
                     "card": card_name,
                     "name_zh": cmeta["name_zh"] if cmeta else card_name,
                     "strength": cmeta.get("strength") if cmeta else None,
+                    "rock": cmeta.get("rock", 0) if cmeta else 0,
+                    "water": cmeta.get("water", 0) if cmeta else 0,
+                    "requirements": cmeta.get("requirements", []) if cmeta else [],
+                    "effect": format_card_effect(cmeta) if cmeta else "-",
                     "tags": cmeta.get("tags", []) if cmeta else [],
                     "from_display": True,
                 }
@@ -571,6 +675,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                         "cost_paid": 0,
                         "base_price": cmeta.get("price"),
                         "size": cmeta.get("size"),
+                        "rock": cmeta.get("rock", 0),
+                        "water": cmeta.get("water", 0),
+                        "special_enclosures": cmeta.get("special_enclosures", []),
+                        "requirements": cmeta.get("requirements", []),
+                        "effect": format_card_effect(cmeta),
                         "enclosure": "special/free",
                         "tags": cmeta.get("tags", []),
                     }
@@ -580,9 +689,14 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     {
                         "move": current_move,
                         "break": current_break,
+                        "card_id": cmeta.get("id") if cmeta else None,
                         "card": card_name,
                         "name_zh": cmeta["name_zh"] if cmeta else card_name,
                         "strength": cmeta.get("strength") if cmeta else None,
+                        "rock": cmeta.get("rock", 0) if cmeta else 0,
+                        "water": cmeta.get("water", 0) if cmeta else 0,
+                        "requirements": cmeta.get("requirements", []) if cmeta else [],
+                        "effect": format_card_effect(cmeta) if cmeta else "-",
                         "tags": cmeta.get("tags", []) if cmeta else [],
                     }
                 )
@@ -848,11 +962,14 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if cnt > 0
         }
         map_info = db.lookup_map(p["map"]) if p["map"] else None
+        ignore_sources = detect_ignore_condition_sources(map_info, p["sponsors_played"])
         kept_scoring = [c for c in p["scoring_cards_drawn"] if c not in p["scoring_cards_discarded"]]
         result_players[pname] = {
             "name": pname,
             "map": p["map"],
             "map_zh": map_info["name_zh"] if map_info else None,
+            "map_desc_zh": map_info.get("desc_zh", []) if map_info else [],
+            "ignore_condition_sources": ignore_sources,
             "action_cards_setup": p["action_cards_setup"],
             "final_score": p["final_score"],
             "appeal_final": p["appeal_final"],
@@ -869,8 +986,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             "initial_hand_drawn": [db.format_card(c, with_meta=True) for c in p["initial_hand_drawn"]],
             "initial_hand_kept": [db.format_card(c, with_meta=True) for c in p["initial_hand_kept"]],
             "initial_hand_discarded": [db.format_card(c, with_meta=True) for c in p["initial_hand_discarded"]],
-            "scoring_cards_kept": [db.format_card(c) for c in kept_scoring],
-            "scoring_cards_discarded": [db.format_card(c) for c in p["scoring_cards_discarded"]],
+            "scoring_cards_kept": [db.format_card(c, with_meta=True) for c in kept_scoring],
+            "scoring_cards_discarded": [db.format_card(c, with_meta=True) for c in p["scoring_cards_discarded"]],
             "animals_played": p["animals_played"],
             "animals_released": p["animals_released"],
             "sponsors_played": p["sponsors_played"],
@@ -1030,6 +1147,11 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         out.append(f"## 玩家：`{pname}`")
         map_disp = f"{p['map']} ({p['map_zh']})" if p.get("map_zh") else (p.get("map") or "未知")
         out.append(f"- **地图**：{map_disp}")
+        if p.get("map_desc_zh"):
+            out.append(f"- **地图效果**：{p['map_desc_zh'][0]}")
+        if p.get("ignore_condition_sources"):
+            ign_str = "；".join(f"**{s['name']}**（{s['rule']}）" for s in p["ignore_condition_sources"])
+            out.append(f"- **⚡ 忽略前置条件能力**：{ign_str}")
         if p.get("action_cards_setup"):
             out.append(f"- **初始行动卡配置**：{p['action_cards_setup']}")
         out.append(
@@ -1090,11 +1212,24 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         # Sponsors played
         out.append("### 4. 打出的赞助商卡")
         if p["sponsors_played"]:
-            out.append("| 阶段 | Move | 卡牌 | 强度 | 标签 |")
-            out.append("| :---: | :---: | :--- | :---: | :--- |")
+            out.append("| 阶段 | Move | 卡牌 | 强度 | 前置条件 | 最终效果 | 标签 |")
+            out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- |")
             for sp in p["sponsors_played"]:
                 tags = ", ".join(sp["tags"]) if sp["tags"] else "-"
-                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}) | {sp['strength']} | {tags} |")
+                req_parts = list(sp.get("requirements", []))
+                if sp.get("rock"):
+                    req_parts.append(f"岩{sp['rock']}")
+                if sp.get("water"):
+                    req_parts.append(f"水{sp['water']}")
+                reqs = ", ".join(req_parts) if req_parts else "无"
+                eff = (sp.get("effect") or "-").replace("|", "/")
+                flag = ""
+                cid = str(sp.get("card_id") or "")
+                if cid == "219":
+                    flag = " ⚡忽略岩水"
+                elif cid == "263":
+                    flag = " ⚡大型动物忽略1条件"
+                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}){flag} | {sp['strength']} | {reqs} | {eff} | {tags} |")
         else:
             out.append("- 无")
         out.append("")
@@ -1102,14 +1237,38 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         # Animals played
         out.append("### 5. 打出的动物卡")
         if p["animals_played"]:
-            out.append("| 阶段 | Move | 动物 | 实付/原价 | 围栏 | 来源 | 标签 |")
-            out.append("| :---: | :---: | :--- | :---: | :--- | :---: | :--- |")
+            has_terrain_ign = any(s["scope"] == "terrain" for s in p.get("ignore_condition_sources", []))
+            has_non_terrain_ign = any(s["scope"] == "animal_non_terrain" for s in p.get("ignore_condition_sources", []))
+            has_large_ign = any(s["scope"] == "large_animal" for s in p.get("ignore_condition_sources", []))
+
+            out.append("| 阶段 | Move | 动物 | 实付/原价 | 占格/围栏 | 前置条件 | 最终效果 | 来源 | 标签 |")
+            out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :--- |")
             for an in p["animals_played"]:
                 src = "展示区直买" if an["from_display"] else "手牌"
                 tags = ", ".join(an["tags"]) if an["tags"] else "-"
+                sz_str = f"栏{an.get('size', '?')}"
+                if an.get("special_enclosures"):
+                    sz_str += f"({','.join(an['special_enclosures'])})"
+                sz_str += f" → {an['enclosure']}"
+
+                req_parts = list(an.get("requirements", []))
+                if an.get("rock"):
+                    req_parts.append(f"岩{an['rock']}")
+                if an.get("water"):
+                    req_parts.append(f"水{an['water']}")
+                reqs = ", ".join(req_parts) if req_parts else "无"
+
+                notes: list[str] = []
+                if has_terrain_ign and (an.get("rock") or an.get("water")):
+                    notes.append("⚡免岩水")
+                if an.get("requirements") and (has_non_terrain_ign or (has_large_ign and (an.get("size") or 0) >= 4)):
+                    notes.append("⚡可忽略1前置")
+                note_str = (" [" + ",".join(notes) + "]") if notes else ""
+
+                eff = (an.get("effect") or "-").replace("|", "/")
                 out.append(
                     f"| B{an['break']} | M{an['move']} | {an['name_zh']} ({an['card']}) | "
-                    f"{an['cost_paid']} / {an['base_price']} | {an['enclosure']} | {src} | {tags} |"
+                    f"{an['cost_paid']} / {an['base_price']} | {sz_str} | {reqs}{note_str} | {eff} | {src} | {tags} |"
                 )
         else:
             out.append("- 无")

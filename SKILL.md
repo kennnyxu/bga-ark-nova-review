@@ -46,13 +46,19 @@ Read [review-framework.md](./references/review-framework.md) before writing the 
 
 ### Step 3: Deliver the Structured Review Report
 
-Combine the parser's quantitative output with qualitative strategic coaching in Chinese (or the user's language), organized into:
-1. **对局概览与核心指标**（地图、模式、分数构成、总行动数、单动均分）
+Combine the parser's quantitative output with qualitative strategic coaching in Chinese (or the user's language).
+
+**Mandatory Card & Map Detail Rules**:
+- **Every card mentioned in the review** (animals, sponsors, endgame scoring cards, opening keeps/discards) MUST explicitly list its **费用/强度、占格子数（含岩/水/特殊围栏）、前置条件、最终效果** (read directly from the parser output so the user can trace how each animal/sponsor was playable).
+- **Explicitly flag requirement-ignoring maps & cards** (`⚡ 忽略前置条件能力`, e.g., `Map 6 / 6a 研究院` ignoring 1 non-terrain condition, `综合研究员` ignoring rock/water, `世界动物园协会大型动物计划` ignoring 1 condition for size ≥ 4 animals) whenever analyzing opening hand keeps, enclosure/terrain planning, or why an animal could be played early/late.
+
+Organize the report into:
+1. **对局概览与核心指标**（地图及其特殊效果、是否具备忽略前置条件能力、模式、分数构成、总行动数、单动均分）
 2. **输局差距诊断（多人局未获第 1 时必写）**（基于 `你 vs 本局冠军` 差值表，定位是魅力差距、保育差距、升级节奏还是经济落后）
-3. **起手 8 留 4 与终局计分卡复盘**（结合实际打法评估留牌合理性）
+3. **起手 8 留 4 与终局计分卡复盘**（逐张列出费用/栏位/前置条件/效果，结合地图与忽略前置能力评估留牌与可行性）
 4. **节奏与行动卡升级复盘**（每个 Break 的行动分配、升级顺位与时机、行动平均强度）
-5. **经济、赞助引擎与 X-Token 效率**（每次 Break 收入增长曲线、赞助回本周期、捐款性价比）
-6. **动物打出、保育项目与终局冲刺**（折扣利用、展示区直买时机、保育项目槽位与 10 CP 弃计分卡节点）
+5. **经济、赞助引擎与 X-Token 效率**（每次 Break 收入增长曲线、赞助前置/效果与回本周期、捐款性价比）
+6. **动物打出、保育项目与终局冲刺**（逐只列出费用/占格/岩水/前置条件/最终效果及忽略条件标记、保育项目槽位与 10 CP 弃计分卡节点）
 7. **核心亮点 & 3 条可落地改进建议**（具体到某个 Move/Break 的替代决策）
 
 ### Updating Card Data
