@@ -20,7 +20,7 @@ An open-source toolkit and AI Agent Skill for reviewing **Board Game Arena (BGA)
   - **四层防无限翻页 + 安全限速熔断**：实时侦测 `No more results` 提示、尾页不足 10 条早停、每批上限可调（默认 `20`）、`2.5s–4s` 随机抖动间隔、遇限流/登录失效自动熔断、失败局一键重试
 - **📊 零依赖本地解析与多人输局差距引擎（[`scripts/parse_bga_log.py`](./scripts/parse_bga_log.py)）**
   - 纯 Python 3.10+ 标准库，无需 `pip install`
-  - 内置 `Next-Ark-Nova-Cards` **292 张卡牌 + 25 张地图**（基础版 + 海洋世界扩展，中英双语名、费用、栏位、标签）
+  - 内置 `Next-Ark-Nova-Cards` **292 张卡牌 + 25 张地图**（基础版 + 海洋世界扩展，全术语中英双语 `中文 (English)` 展示：卡牌名、行动卡、标签、前置条件、能力关键词与特殊围栏）
   - **精确行动数统计**：准确区分 **X 行动（`x_actions`）** 与 **乘数标记（`multiplier_uses`）**，与 BGA 真实回合数 100% 对齐
   - **后验最大重合起手归属**：自动修正多人局后手 POV 时 BGA `You draw / You discard` 顺序错位，精准还原双方起手 8 留 4 与终局计分卡
   - **输局差距诊断（Loss Gap Analysis）**：自动生成 **你 vs 本局冠军** 差值对比表，并在多局汇总中输出**输局共性诊断**与**低胜率地图**
@@ -150,7 +150,7 @@ bga-ark-nova-review/
 │   └── cards_db.json            # 编译后的卡牌与地图数据库（292 卡 + 25 图）
 └── tests/
     ├── fixtures/                # 脱敏的 Solo 与 2P 多人测试日志样本
-    ├── test_parser.py           # Python 单元测试（12 项用例含零隐私泄露检查）
+    ├── test_parser.py           # Python 单元测试（14 项用例含零隐私泄露检查）
     └── test_bookmarklets.mjs    # Node.js 书签测试（8 项用例含真机 DOM 规则校验）
 ```
 
@@ -162,7 +162,7 @@ bga-ark-nova-review/
 # 重新编译 bookmarklets/install.html（自动用 Node.js 校验单行语法）
 python scripts/build_bookmarklets.py
 
-# 运行 Python 单元测试（12 项）
+# 运行 Python 单元测试（14 项）
 python -m unittest discover -s tests -v
 
 # 运行 Node.js 书签逻辑测试（8 项）

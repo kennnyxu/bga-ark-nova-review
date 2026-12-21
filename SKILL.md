@@ -50,7 +50,8 @@ Combine the parser's quantitative output with qualitative strategic coaching in 
 
 **Mandatory Card & Map Detail Rules**:
 - **Every card mentioned in the review** (animals, sponsors, endgame scoring cards, opening keeps/discards) MUST explicitly list its **费用/强度、占格子数（含岩/水/特殊围栏）、前置条件、最终效果** (read directly from the parser output so the user can trace how each animal/sponsor was playable).
-- **Explicitly flag requirement-ignoring maps & cards** (`⚡ 忽略前置条件能力`, e.g., `Map 6 / 6a 研究院` ignoring 1 non-terrain condition, `综合研究员` ignoring rock/water, `世界动物园协会大型动物计划` ignoring 1 condition for size ≥ 4 animals) whenever analyzing opening hand keeps, enclosure/terrain planning, or why an animal could be played early/late.
+- **Explicitly flag requirement-ignoring maps & cards** (`⚡ 忽略前置条件能力`, e.g., `Map 6 / 6a 研究院 (Research Institute)` ignoring 1 non-terrain condition, `综合研究员 (Diversity Researcher)` ignoring rock/water, `世界动物园协会大型动物计划 (WAZA Large Animal Program)` ignoring 1 condition for size ≥ 4 animals) whenever analyzing opening hand keeps, enclosure/terrain planning, or why an animal could be played early/late.
+- **Bilingual Game Terminology (`中文 (English)`)**: Every game term in the review report — including card names, action cards (`动物 (Animals)`, `协会 (Association)`, `建造 (Build)`, `抽牌 (Cards)`, `赞助 (Sponsors)`), tags/requirements (`鸟类 (Bird)`, `食肉动物 (Predator)`, `岩石 (Rock)`, `水域 (Water)`), animal abilities (`拾荒 (Scavenging)`, `狩猎 (Hunter)`, `群居 (Flocking)`), enclosures (`大鸟舍 (Large Bird Aviary)`), maps, and core resources (`魅力 (Appeal)`, `保育 (Conservation)`, `声望 (Reputation)`, `X 标记 (X-Token)`) — MUST be displayed in bilingual `中文 (English)` format.
 
 Organize the report into:
 1. **对局概览与核心指标**（地图及其特殊效果、是否具备忽略前置条件能力、模式、分数构成、总行动数、单动均分）

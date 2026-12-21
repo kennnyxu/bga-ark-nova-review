@@ -30,6 +30,176 @@ BGA_CARD_ALIASES: dict[str, str] = {
     "archaeologist": "archeologist",
 }
 
+ACTION_CARD_BILINGUAL: dict[str, str] = {
+    "Animals": "动物 (Animals)",
+    "Association": "协会 (Association)",
+    "Build": "建造 (Build)",
+    "Cards": "抽牌 (Cards)",
+    "Sponsors": "赞助 (Sponsors)",
+    "X-Action": "X 行动 (X-Action)",
+}
+
+TAG_REQ_BILINGUAL: dict[str, str] = {
+    "Africa": "非洲 (Africa)",
+    "Americas": "美洲 (Americas)",
+    "Asia": "亚洲 (Asia)",
+    "Australia": "澳洲 (Australia)",
+    "Europe": "欧洲 (Europe)",
+    "Bird": "鸟类 (Bird)",
+    "Predator": "食肉动物 (Predator)",
+    "Herbivore": "食草动物 (Herbivore)",
+    "Primate": "灵长类 (Primate)",
+    "Reptile": "爬行动物 (Reptile)",
+    "SeaAnimal": "海洋动物 (Sea Animal)",
+    "Pet": "宠物 (Pet)",
+    "Bear": "熊类 (Bear)",
+    "Science": "科研 (Science)",
+    "Rock": "岩石 (Rock)",
+    "Water": "水域 (Water)",
+    "AnimalsII": "动物 II (Animals II)",
+    "SponsorsII": "赞助 II (Sponsors II)",
+    "Partner_Zoo": "合作动物园 (Partner Zoo)",
+    "University": "大学 (University)",
+    "Reputation": "声望 (Reputation)",
+    "Reputation_3": "3 声望 (Reputation 3)",
+    "Kiosk": "售货亭 (Kiosk)",
+    "Appeal": "魅力 (Appeal)",
+    "ALL_ANIMALS": "全动物类 (All Animals)",
+}
+
+SPECIAL_ENCLOSURE_BILINGUAL: dict[str, str] = {
+    "LargeBirdAviary": "大鸟舍 (Large Bird Aviary)",
+    "ReptileHouse": "爬行动物馆 (Reptile House)",
+    "Aquarium": "水族馆 (Aquarium)",
+    "PettingZoo": "抚摸动物园 (Petting Zoo)",
+}
+
+ABILITY_BILINGUAL: dict[str, tuple[str, str]] = {
+    "ACTION_ASSOCIATION": ("额外协会行动", "Action: Association"),
+    "ACTION_BUILDING": ("额外建造行动", "Action: Build"),
+    "ACTION_CARDS": ("额外抽牌行动", "Action: Cards"),
+    "ACTION_SPONSORS": ("额外赞助行动", "Action: Sponsors"),
+    "ADAPT": ("适应", "Adapt"),
+    "APPEAL": ("魅力", "Appeal"),
+    "ASSERTION": ("宣示", "Assertion"),
+    "BOOST_ANIMAL": ("强化动物卡", "Boost: Animals"),
+    "BOOST_ASSOCIATION": ("强化协会卡", "Boost: Association"),
+    "BOOST_BUILDING": ("强化建造卡", "Boost: Build"),
+    "BOOST_CARD": ("强化抽牌卡", "Boost: Cards"),
+    "BOOST_SPONSORS": ("强化赞助卡", "Boost: Sponsors"),
+    "CAMOUFLAGE": ("伪装", "Camouflage"),
+    "CLEVER": ("机智", "Clever"),
+    "CONSERVATION_POINT": ("保育点", "Conservation"),
+    "CONSTRICTION": ("缠绕", "Constriction"),
+    "CUT_DOWN": ("削减", "Cut Down"),
+    "DETERMINATION": ("果断", "Determination"),
+    "DIGGING": ("挖掘", "Digging"),
+    "DOMINANCE": ("支配", "Dominance"),
+    "EXTRA_SHIFT": ("额外轮换", "Extra Shift"),
+    "FLOCK_ANIMAL": ("群居动物", "Flock Animal"),
+    "FULL_THROATED": ("高歌", "Full-Throated"),
+    "GLIDE": ("滑翔", "Glide"),
+    "HELPFUL": ("助益", "Helpful"),
+    "HUNTER": ("狩猎", "Hunter"),
+    "HYPNOSIS": ("催眠", "Hypnosis"),
+    "ICONIC_ANIMAL": ("标志性动物", "Iconic Animal"),
+    "INVENTIVE": ("创造力", "Inventive"),
+    "INVENTIVE_BEAR": ("熊类创造力", "Inventive: Bear"),
+    "INVENTIVE_PRIMARY": ("灵长创造力", "Inventive: Primate"),
+    "JUMPING": ("跳跃", "Jumping"),
+    "MARK": ("标记", "Mark"),
+    "MARKETING": ("营销", "Marketing"),
+    "MONKEY_GANG": ("猴群", "Monkey Gang"),
+    "MULTIPLIER_ASSOCIATION": ("协会乘数", "Multiplier: Association"),
+    "MULTIPLIER_BUILDING": ("建造乘数", "Multiplier: Build"),
+    "MULTIPLIER_CARD": ("抽牌乘数", "Multiplier: Cards"),
+    "MULTIPLIER_SPONSORS": ("赞助乘数", "Multiplier: Sponsors"),
+    "PACK": ("群猎", "Pack"),
+    "PEACOCKING": ("开屏", "Peacocking"),
+    "PERCEPTION_4": ("感知", "Perception"),
+    "PETTING_ZOO_ANIMAL": ("抚摸动物园动物", "Petting Zoo Animal"),
+    "PILFERING_1": ("窃取 1", "Pilfering 1"),
+    "PILFERING_2": ("窃取 2", "Pilfering 2"),
+    "POSTURING": ("炫耀", "Posturing"),
+    "POUCH": ("育儿袋", "Pouch"),
+    "REEF_MONEY": ("礁石金钱", "Reef Money"),
+    "REPUTATION": ("声望", "Reputation"),
+    "RESISTANCE": ("韧性", "Resistance"),
+    "SCAVENGING": ("拾荒", "Scavenging"),
+    "SCUBA_DIVE": ("深潜", "Scuba Dive"),
+    "SEA_ANIMAL_MAGNET": ("海洋磁铁", "Sea Animal Magnet"),
+    "SHARK_ATTACK": ("鲨鱼袭击", "Shark Attack"),
+    "SNAPPING_1": ("抢牌 1", "Snapping 1"),
+    "SNAPPING_2": ("抢牌 2", "Snapping 2"),
+    "SPONSOR_MAGNET": ("赞助磁铁", "Sponsor Magnet"),
+    "SPRINT": ("冲刺", "Sprint"),
+    "SUN_BATHING": ("日光浴", "Sun Bathing"),
+    "SYMBIOSIS": ("共生", "Symbiosis"),
+    "TAKE_CARD_IN_RANGE": ("声望范围拿牌", "Take Card in Range"),
+    "TRADE": ("交易", "Trade"),
+    "VENOM": ("毒液", "Venom"),
+    "WATER_AFFINITY": ("亲水", "Water Affinity"),
+}
+
+
+def format_action_card_bilingual(ac: str) -> str:
+    return ACTION_CARD_BILINGUAL.get(ac, ac)
+
+
+def format_tag_bilingual(tag: str) -> str:
+    return TAG_REQ_BILINGUAL.get(tag, tag)
+
+
+def format_ability_bilingual(raw: str) -> str:
+    m = re.match(r"^([A-Z0-9_]+)(?:\(([^)]*)\))?$", raw.strip())
+    if not m:
+        return raw
+    key, param = m.group(1), m.group(2)
+    pair = ABILITY_BILINGUAL.get(key)
+    if not pair:
+        return raw
+    zh, en = pair
+    if param is not None and param != "":
+        return f"{zh} ({en} {param})"
+    return f"{zh} ({en})"
+
+
+def format_special_enclosure_bilingual(raw: str) -> str:
+    m = re.match(r"^([A-Za-z0-9_]+)(?:\(([^)]*)\))?$", raw.strip())
+    if not m:
+        return raw
+    key, param = m.group(1), m.group(2)
+    label = SPECIAL_ENCLOSURE_BILINGUAL.get(key, key)
+    if param is not None and param != "":
+        return f"{label} ×{param}"
+    return label
+
+
+def format_enclosure_bilingual(enc: str) -> str:
+    s = (enc or "").strip()
+    if not s:
+        return "未知 (Unknown)"
+    m_sz = re.match(r"^a size-(\d+) enclosure$", s, re.I)
+    if m_sz:
+        n = m_sz.group(1)
+        return f"{n} 格围栏 (Size-{n} Enclosure)"
+    mapping = {
+        "the large bird aviary": "大鸟舍 (Large Bird Aviary)",
+        "the reptile house": "爬行动物馆 (Reptile House)",
+        "the petting zoo": "抚摸动物园 (Petting Zoo)",
+        "the small aquarium": "小水族馆 (Small Aquarium)",
+        "the large aquarium": "大水族馆 (Large Aquarium)",
+        "flocking ability": "群居能力 (Flocking)",
+        "an inverted enclosure": "翻转围栏 (Inverted Enclosure)",
+        "special/free": "特殊/免费 (Special/Free)",
+        "unknown": "未知 (Unknown)",
+    }
+    return mapping.get(s.lower(), s)
+
+
+def _fmt_num(val: Any) -> str:
+    return "?" if val is None else str(val)
+
 
 def normalize_name(name: str) -> str:
     s = name.strip().lower()
@@ -52,12 +222,12 @@ def clean_effect_text(text: str) -> str:
 
 
 def format_card_requirements(c: dict[str, Any]) -> str:
-    parts: list[str] = list(c.get("requirements", []))
+    parts: list[str] = [format_tag_bilingual(r) for r in c.get("requirements", [])]
     if c.get("rock"):
-        parts.append(f"岩{c['rock']}")
+        parts.append(f"岩石 (Rock) ×{c['rock']}")
     if c.get("water"):
-        parts.append(f"水{c['water']}")
-    return ", ".join(parts) if parts else "无"
+        parts.append(f"水域 (Water) ×{c['water']}")
+    return ", ".join(parts) if parts else "无 (None)"
 
 
 def format_card_effect(c: dict[str, Any]) -> str:
@@ -65,24 +235,24 @@ def format_card_effect(c: dict[str, Any]) -> str:
     if cat == "animal":
         bits: list[str] = []
         if c.get("appeal"):
-            bits.append(f"魅{c['appeal']}")
+            bits.append(f"魅力 (Appeal) +{c['appeal']}")
         if c.get("conservation"):
-            bits.append(f"保{c['conservation']}")
+            bits.append(f"保育 (Conservation) +{c['conservation']}")
         if c.get("reputation"):
-            bits.append(f"声{c['reputation']}")
+            bits.append(f"声望 (Reputation) +{c['reputation']}")
         if c.get("abilities"):
-            bits.append(" ".join(c["abilities"]))
+            bits.append(" ".join(format_ability_bilingual(a) for a in c["abilities"]))
         if c.get("reef_effects"):
-            bits.append("礁:" + " ".join(c["reef_effects"]))
+            bits.append("礁石效果 (Reef): " + " ".join(format_ability_bilingual(a) for a in c["reef_effects"]))
         return " | ".join(bits) if bits else "-"
     if cat == "sponsor":
         bits = []
         if c.get("appeal"):
-            bits.append(f"魅{c['appeal']}")
+            bits.append(f"魅力 (Appeal) +{c['appeal']}")
         if c.get("conservation"):
-            bits.append(f"保{c['conservation']}")
+            bits.append(f"保育 (Conservation) +{c['conservation']}")
         if c.get("reputation"):
-            bits.append(f"声{c['reputation']}")
+            bits.append(f"声望 (Reputation) +{c['reputation']}")
         effs = [clean_effect_text(e) for e in c.get("effects_zh", []) if e]
         if effs:
             bits.append("；".join(effs))
@@ -90,7 +260,8 @@ def format_card_effect(c: dict[str, Any]) -> str:
     if cat == "endgame":
         return clean_effect_text(c.get("desc_zh") or c.get("desc_en") or "-")
     if cat == "project":
-        return f"保育项目({c.get('tag') or '-'})"
+        tag = c.get("tag")
+        return f"保育项目 (Conservation Project): {format_tag_bilingual(tag) if tag else '-'}"
     return "-"
 
 
@@ -101,8 +272,8 @@ def detect_ignore_condition_sources(map_info: dict[str, Any] | None, sponsors_pl
         sources.append(
             {
                 "type": "map",
-                "name": f"{map_info.get('id')} {map_info.get('name_zh', '')}".strip(),
-                "rule": "连接研究院后，每次打出动物卡可忽略 1 个前置条件（不可忽略岩/水需求）",
+                "name": f"{map_info.get('id')} {map_info.get('name_zh', '')} (Research Institute)".strip(),
+                "rule": "连接研究院后，每次打出动物卡可忽略 1 个前置条件（不可忽略岩石 (Rock)/水域 (Water) 需求）",
                 "scope": "animal_non_terrain",
             }
         )
@@ -113,8 +284,8 @@ def detect_ignore_condition_sources(map_info: dict[str, Any] | None, sponsors_pl
             sources.append(
                 {
                     "type": "sponsor",
-                    "name": f"{sp.get('name_zh')} (B{sp.get('break')} M{sp.get('move')})",
-                    "rule": "忽略所有水域和岩石需求，并可覆盖岩/水格",
+                    "name": f"{sp.get('name_zh')} (Diversity Researcher) (B{sp.get('break')} M{sp.get('move')})",
+                    "rule": "忽略所有水域 (Water) 和岩石 (Rock) 需求，并可覆盖岩/水格",
                     "scope": "terrain",
                 }
             )
@@ -122,8 +293,8 @@ def detect_ignore_condition_sources(map_info: dict[str, Any] | None, sponsors_pl
             sources.append(
                 {
                     "type": "sponsor",
-                    "name": f"{sp.get('name_zh')} (B{sp.get('break')} M{sp.get('move')})",
-                    "rule": "打出大型动物（栏位≥4）时可忽略 1 个前置条件",
+                    "name": f"{sp.get('name_zh')} (WAZA Large Animal Program) (B{sp.get('break')} M{sp.get('move')})",
+                    "rule": "打出大型动物（栏位 ≥4）时可忽略 1 个前置条件",
                     "scope": "large_animal",
                 }
             )
@@ -166,16 +337,16 @@ class CardDB:
         reqs = format_card_requirements(c)
         eff = format_card_effect(c)
         if cat == "animal":
-            tags = ",".join(c.get("tags", []))
-            spec = f"({','.join(c['special_enclosures'])})" if c.get("special_enclosures") else ""
-            return f"{label} [动物 | 费{c.get('price',0)} | 栏{c.get('size',0)}{spec} | 前置:{reqs} | 效果:{eff} | {tags}]"
+            tags = ", ".join(format_tag_bilingual(t) for t in c.get("tags", []))
+            spec = f" ({', '.join(format_special_enclosure_bilingual(s) for s in c['special_enclosures'])})" if c.get("special_enclosures") else ""
+            return f"{label} [动物 (Animal) | 费 {_fmt_num(c.get('price'))} | 栏 {_fmt_num(c.get('size'))}{spec} | 前置条件: {reqs} | 最终效果: {eff} | 标签: {tags or '-'}]"
         if cat == "sponsor":
-            tags = ",".join(c.get("tags", []))
-            return f"{label} [赞助 | 强{c.get('strength',0)} | 前置:{reqs} | 效果:{eff} | {tags}]"
+            tags = ", ".join(format_tag_bilingual(t) for t in c.get("tags", []))
+            return f"{label} [赞助 (Sponsor) | 强度 {_fmt_num(c.get('strength'))} | 前置条件: {reqs} | 最终效果: {eff} | 标签: {tags or '-'}]"
         if cat == "project":
-            return f"{label} [保育项目 | {eff}]"
+            return f"{label} [保育项目 (Conservation Project) | {eff}]"
         if cat == "endgame":
-            return f"{label} [终局计分 | 效果:{eff}]"
+            return f"{label} [终局计分 (Final Scoring) | 最终效果: {eff}]"
         return label
 
     def lookup_map(self, map_str: str) -> dict[str, Any] | None:
@@ -1124,65 +1295,66 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             out.append("| 指标 | 你 | 冠军 | 差值（你 - 冠军） |")
             out.append("| :--- | :---: | :---: | :---: |")
             rows = [
-                ("总分", p.get("final_score"), win.get("final_score"), gap["score_diff"]),
-                ("魅力值", p.get("appeal_final"), win.get("appeal_final"), gap["appeal_diff"]),
-                ("保育点", p.get("conservation_final"), win.get("conservation_final"), gap["conservation_diff"]),
-                ("总行动数", p.get("total_actions"), win.get("total_actions"), gap["actions_diff"]),
-                ("其中 X 行动数", p.get("x_actions", 0), win.get("x_actions", 0), gap["x_actions_diff"]),
-                ("首次升级 Break", gap["first_upgrade_break_player"], gap["first_upgrade_break_winner"], gap["first_upgrade_break_diff"]),
-                ("升级卡总数", len(p.get("upgrades", [])), len(win.get("upgrades", [])), gap["total_upgrades_diff"]),
-                ("打出动物数", len(p.get("animals_played", [])), len(win.get("animals_played", [])), gap["animals_count_diff"]),
-                ("打出赞助数", len(p.get("sponsors_played", [])), len(win.get("sponsors_played", [])), gap["sponsors_count_diff"]),
-                ("支持保育项目数", len(p.get("projects_supported", [])), len(win.get("projects_supported", [])), gap["projects_count_diff"]),
-                ("捐款获得保育", p.get("donations_total_cp", 0), win.get("donations_total_cp", 0), gap["donations_cp_diff"]),
-                ("合作动物园", p.get("partner_zoos", 0), win.get("partner_zoos", 0), gap["partner_zoos_diff"]),
-                ("大学", p.get("universities", 0), win.get("universities", 0), gap["universities_diff"]),
-                ("休息累计现金收入", sum(b.get("total_money", 0) for b in p.get("break_incomes", [])), sum(b.get("total_money", 0) for b in win.get("break_incomes", [])), gap["total_break_money_diff"]),
-                ("X Token 获得", p.get("xtokens_gained", 0), win.get("xtokens_gained", 0), gap["xtokens_gained_diff"]),
-                ("X Token 消耗", p.get("xtokens_spent", 0), win.get("xtokens_spent", 0), gap["xtokens_spent_diff"]),
+                ("总分 (Score)", p.get("final_score"), win.get("final_score"), gap["score_diff"]),
+                ("魅力 (Appeal)", p.get("appeal_final"), win.get("appeal_final"), gap["appeal_diff"]),
+                ("保育 (Conservation)", p.get("conservation_final"), win.get("conservation_final"), gap["conservation_diff"]),
+                ("总行动数 (Actions)", p.get("total_actions"), win.get("total_actions"), gap["actions_diff"]),
+                ("其中 X 行动 (X-Actions)", p.get("x_actions", 0), win.get("x_actions", 0), gap["x_actions_diff"]),
+                ("首次升级 (First Upgrade Break)", gap["first_upgrade_break_player"], gap["first_upgrade_break_winner"], gap["first_upgrade_break_diff"]),
+                ("升级卡总数 (Upgrades)", len(p.get("upgrades", [])), len(win.get("upgrades", [])), gap["total_upgrades_diff"]),
+                ("打出动物数 (Animals)", len(p.get("animals_played", [])), len(win.get("animals_played", [])), gap["animals_count_diff"]),
+                ("打出赞助数 (Sponsors)", len(p.get("sponsors_played", [])), len(win.get("sponsors_played", [])), gap["sponsors_count_diff"]),
+                ("支持保育项目 (Projects)", len(p.get("projects_supported", [])), len(win.get("projects_supported", [])), gap["projects_count_diff"]),
+                ("捐款保育 (Donation CP)", p.get("donations_total_cp", 0), win.get("donations_total_cp", 0), gap["donations_cp_diff"]),
+                ("合作动物园 (Partner Zoos)", p.get("partner_zoos", 0), win.get("partner_zoos", 0), gap["partner_zoos_diff"]),
+                ("大学 (Universities)", p.get("universities", 0), win.get("universities", 0), gap["universities_diff"]),
+                ("休息累计现金 (Break Income)", sum(b.get("total_money", 0) for b in p.get("break_incomes", [])), sum(b.get("total_money", 0) for b in win.get("break_incomes", [])), gap["total_break_money_diff"]),
+                ("X 标记获得 (X-Tokens Gained)", p.get("xtokens_gained", 0), win.get("xtokens_gained", 0), gap["xtokens_gained_diff"]),
+                ("X 标记消耗 (X-Tokens Spent)", p.get("xtokens_spent", 0), win.get("xtokens_spent", 0), gap["xtokens_spent_diff"]),
             ]
             for label, mv, wv, dv in rows:
                 out.append(f"| {label} | {mv if mv is not None else 'N/A'} | {wv if wv is not None else 'N/A'} | {_fmt_diff(dv)} |")
             out.append("")
         out.append(f"## 玩家：`{pname}`")
-        map_disp = f"{p['map']} ({p['map_zh']})" if p.get("map_zh") else (p.get("map") or "未知")
-        out.append(f"- **地图**：{map_disp}")
+        map_disp = f"{p['map']} ({p['map_zh']})" if p.get("map_zh") else (p.get("map") or "未知 (Unknown)")
+        out.append(f"- **地图 (Map)**：{map_disp}")
         if p.get("map_desc_zh"):
-            out.append(f"- **地图效果**：{p['map_desc_zh'][0]}")
+            out.append(f"- **地图效果 (Map Effect)**：{p['map_desc_zh'][0]}")
         if p.get("ignore_condition_sources"):
             ign_str = "；".join(f"**{s['name']}**（{s['rule']}）" for s in p["ignore_condition_sources"])
-            out.append(f"- **⚡ 忽略前置条件能力**：{ign_str}")
+            out.append(f"- **⚡ 忽略前置条件能力 (Requirement-Ignoring)**：{ign_str}")
         if p.get("action_cards_setup"):
-            out.append(f"- **初始行动卡配置**：{p['action_cards_setup']}")
+            out.append(f"- **初始行动卡配置 (Opening Action Cards)**：{p['action_cards_setup']}")
         out.append(
-            f"- **最终得分**：**{p['final_score']}**（魅力 {p['appeal_final']} / 保育 {p['conservation_final']}）"
-            f" | **总行动数**：{p['total_actions']}（含 X 行动 {p.get('x_actions', 0)} 次 / 乘数 {p.get('multiplier_uses', 0)} 次）"
-            f" | **单动均分**：{p['score_per_action']}"
+            f"- **最终得分 (Final Score)**：**{_fmt_num(p['final_score'])}**"
+            f"（魅力 (Appeal) {_fmt_num(p['appeal_final'])} / 保育 (Conservation) {_fmt_num(p['conservation_final'])}）"
+            f" | **总行动数 (Actions)**：{p['total_actions']}（含 X 行动 (X-Action) {p.get('x_actions', 0)} 次 / 乘数 (Multiplier) {p.get('multiplier_uses', 0)} 次）"
+            f" | **单动均分 (Score/Action)**：{_fmt_num(p['score_per_action'])}"
         )
         out.append(
-            f"- **协会发育**：合作动物园 {p['partner_zoos']} | 大学 {p['universities']} | 新增工人 {p['workers_gained']} "
-            f"| 捐款 {len(p['donations'])} 次（共花 {p['donations_total_cost']} 钱换 {p['donations_total_cp']} 保育）"
+            f"- **协会发育 (Association)**：合作动物园 (Partner Zoo) {p['partner_zoos']} | 大学 (University) {p['universities']} | 新增工人 (Worker) {p['workers_gained']} "
+            f"| 捐款 (Donation) {len(p['donations'])} 次（共花 {p['donations_total_cost']} 钱换 {p['donations_total_cp']} 保育 (Conservation)）"
         )
         out.append(
-            f"- **X Token 经济**：获得 {p['xtokens_gained']} / 消耗 {p['xtokens_spent']}（来源：{p['xtokens_sources']}）"
+            f"- **X 标记经济 (X-Tokens)**：获得 {p['xtokens_gained']} / 消耗 {p['xtokens_spent']}（来源：{p['xtokens_sources']}）"
         )
         out.append("")
 
         # Upgrades
-        out.append("### 1. 行动卡升级顺序与行动分布")
+        out.append("### 1. 行动卡 (Action Cards) 升级顺序与行动分布")
         if p["upgrades"]:
-            upg_str = " → ".join(f"**{u['card']} II** (B{u['break']} M{u['move']})" for u in p["upgrades"])
+            upg_str = " → ".join(f"**{format_action_card_bilingual(u['card'])} II** (B{u['break']} M{u['move']})" for u in p["upgrades"])
         else:
             upg_str = "无升级记录"
-        out.append(f"- **升级顺序**：{upg_str}")
-        out.append(f"- **各阶段行动数（Break 1 → 终局）**：{p['actions_by_break']}")
+        out.append(f"- **升级顺序 (Upgrade Order)**：{upg_str}")
+        out.append(f"- **各阶段行动数（休息 Break 1 → 终局）**：{p['actions_by_break']}")
         out.append("")
-        out.append("| 行动卡 | 使用次数 | 平均强度 |")
+        out.append("| 行动卡 (Action Card) | 使用次数 | 平均强度 |")
         out.append("| :--- | :---: | :---: |")
         for ac in ("Animals", "Association", "Build", "Cards", "Sponsors"):
             cnt = p["action_counts"].get(ac, 0)
             avg = p["action_avg_strength"].get(ac, 0)
-            out.append(f"| {ac} | {cnt} | {avg} |")
+            out.append(f"| {format_action_card_bilingual(ac)} | {cnt} | {avg} |")
         out.append("")
 
         # Initial hand
@@ -1210,18 +1382,18 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             out.append("")
 
         # Sponsors played
-        out.append("### 4. 打出的赞助商卡")
+        out.append("### 4. 打出的赞助商卡 (Sponsors)")
         if p["sponsors_played"]:
             out.append("| 阶段 | Move | 卡牌 | 强度 | 前置条件 | 最终效果 | 标签 |")
             out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- |")
             for sp in p["sponsors_played"]:
-                tags = ", ".join(sp["tags"]) if sp["tags"] else "-"
-                req_parts = list(sp.get("requirements", []))
+                tags = ", ".join(format_tag_bilingual(t) for t in sp["tags"]) if sp["tags"] else "-"
+                req_parts = [format_tag_bilingual(r) for r in sp.get("requirements", [])]
                 if sp.get("rock"):
-                    req_parts.append(f"岩{sp['rock']}")
+                    req_parts.append(f"岩石 (Rock) ×{sp['rock']}")
                 if sp.get("water"):
-                    req_parts.append(f"水{sp['water']}")
-                reqs = ", ".join(req_parts) if req_parts else "无"
+                    req_parts.append(f"水域 (Water) ×{sp['water']}")
+                reqs = ", ".join(req_parts) if req_parts else "无 (None)"
                 eff = (sp.get("effect") or "-").replace("|", "/")
                 flag = ""
                 cid = str(sp.get("card_id") or "")
@@ -1229,13 +1401,13 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                     flag = " ⚡忽略岩水"
                 elif cid == "263":
                     flag = " ⚡大型动物忽略1条件"
-                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}){flag} | {sp['strength']} | {reqs} | {eff} | {tags} |")
+                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}){flag} | {_fmt_num(sp['strength'])} | {reqs} | {eff} | {tags} |")
         else:
             out.append("- 无")
         out.append("")
 
         # Animals played
-        out.append("### 5. 打出的动物卡")
+        out.append("### 5. 打出的动物卡 (Animals)")
         if p["animals_played"]:
             has_terrain_ign = any(s["scope"] == "terrain" for s in p.get("ignore_condition_sources", []))
             has_non_terrain_ign = any(s["scope"] == "animal_non_terrain" for s in p.get("ignore_condition_sources", []))
@@ -1244,19 +1416,19 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             out.append("| 阶段 | Move | 动物 | 实付/原价 | 占格/围栏 | 前置条件 | 最终效果 | 来源 | 标签 |")
             out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :---: | :--- |")
             for an in p["animals_played"]:
-                src = "展示区直买" if an["from_display"] else "手牌"
-                tags = ", ".join(an["tags"]) if an["tags"] else "-"
-                sz_str = f"栏{an.get('size', '?')}"
+                src = "展示区直买 (Display)" if an["from_display"] else "手牌 (Hand)"
+                tags = ", ".join(format_tag_bilingual(t) for t in an["tags"]) if an["tags"] else "-"
+                sz_str = f"栏 {_fmt_num(an.get('size'))}"
                 if an.get("special_enclosures"):
-                    sz_str += f"({','.join(an['special_enclosures'])})"
-                sz_str += f" → {an['enclosure']}"
+                    sz_str += f" ({', '.join(format_special_enclosure_bilingual(s) for s in an['special_enclosures'])})"
+                sz_str += f" → {format_enclosure_bilingual(an['enclosure'])}"
 
-                req_parts = list(an.get("requirements", []))
+                req_parts = [format_tag_bilingual(r) for r in an.get("requirements", [])]
                 if an.get("rock"):
-                    req_parts.append(f"岩{an['rock']}")
+                    req_parts.append(f"岩石 (Rock) ×{an['rock']}")
                 if an.get("water"):
-                    req_parts.append(f"水{an['water']}")
-                reqs = ", ".join(req_parts) if req_parts else "无"
+                    req_parts.append(f"水域 (Water) ×{an['water']}")
+                reqs = ", ".join(req_parts) if req_parts else "无 (None)"
 
                 notes: list[str] = []
                 if has_terrain_ign and (an.get("rock") or an.get("water")):
@@ -1268,24 +1440,24 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 eff = (an.get("effect") or "-").replace("|", "/")
                 out.append(
                     f"| B{an['break']} | M{an['move']} | {an['name_zh']} ({an['card']}) | "
-                    f"{an['cost_paid']} / {an['base_price']} | {sz_str} | {reqs}{note_str} | {eff} | {src} | {tags} |"
+                    f"{_fmt_num(an['cost_paid'])} / {_fmt_num(an['base_price'])} | {sz_str} | {reqs}{note_str} | {eff} | {src} | {tags} |"
                 )
         else:
             out.append("- 无")
         out.append("")
 
         # Conservation & Projects
-        out.append("### 6. 保育项目与分数来源拆解")
+        out.append("### 6. 保育项目 (Conservation Projects) 与分数来源拆解")
         if p["projects_supported"]:
             for pr in p["projects_supported"]:
                 out.append(f"- B{pr['break']} M{pr['move']}: 支持 **{pr['name_zh']} ({pr['project']})**（{pr['slot']} 槽位）")
-        out.append(f"- **保育点来源**：{p['conservation_sources']}")
-        out.append(f"- **魅力值来源**：{p['appeal_sources']}")
-        out.append(f"- **声望来源**：{p['reputation_sources']}")
-        out.append(f"- **现金支出分布**：{p['money_spent_by_category']}")
+        out.append(f"- **保育 (Conservation) 来源**：{p['conservation_sources']}")
+        out.append(f"- **魅力 (Appeal) 来源**：{p['appeal_sources']}")
+        out.append(f"- **声望 (Reputation) 来源**：{p['reputation_sources']}")
+        out.append(f"- **现金支出分布 (Spending)**：{p['money_spent_by_category']}")
         if p["snaps"]:
-            snap_str = ", ".join(f"{s['name_zh']}(B{s['break']})" for s in p["snaps"])
-            out.append(f"- **抢牌（Snap）记录**：{snap_str}")
+            snap_str = ", ".join(f"{s['name_zh']} ({s['card']}, B{s['break']})" for s in p["snaps"])
+            out.append(f"- **抢牌 (Snap) 记录**：{snap_str}")
         out.append("")
 
     return "\n".join(out)
@@ -1355,13 +1527,15 @@ def render_batch_summary(games: list[dict[str, Any]], target_player: str | None 
             if p["upgrades"]:
                 upgrade_first[p["upgrades"][0]["card"]] += 1
             for sp in p["sponsors_played"]:
-                sponsor_freq[sp["name_zh"]] += 1
+                sp_label = f"{sp['name_zh']} ({sp['card']})" if sp["name_zh"] != sp["card"] else sp["card"]
+                sponsor_freq[sp_label] += 1
             for an in p["animals_played"]:
-                animal_freq[an["name_zh"]] += 1
-            upgs = "→".join(u["card"] for u in p["upgrades"])
+                an_label = f"{an['name_zh']} ({an['card']})" if an["name_zh"] != an["card"] else an["card"]
+                animal_freq[an_label] += 1
+            upgs = " → ".join(format_action_card_bilingual(u["card"]) for u in p["upgrades"])
             out.append(
                 f"| #{g.get('table_id') or '?'} | {g['mode']} | {pname} | {p.get('map') or '?'} | "
-                f"{p['final_score']} | {p['appeal_final']}/{p['conservation_final']} | "
+                f"{_fmt_num(p['final_score'])} | {_fmt_num(p['appeal_final'])}/{_fmt_num(p['conservation_final'])} | "
                 f"{p['total_actions']} | {g['total_breaks']} | {upgs} |"
             )
 
@@ -1371,9 +1545,11 @@ def render_batch_summary(games: list[dict[str, Any]], target_player: str | None 
     if scores:
         out.append(f"- **平均得分**：{round(sum(scores)/len(scores), 1)}（最高 {max(scores)} / 最低 {min(scores)}）")
     if upgrade_first:
-        out.append(f"- **首升行动卡偏好**：{dict(upgrade_first)}")
+        upg_first_bi = {format_action_card_bilingual(k): v for k, v in upgrade_first.items()}
+        out.append(f"- **首升行动卡偏好**：{upg_first_bi}")
     if action_totals:
-        out.append(f"- **累计行动分布**：{dict(action_totals)}")
+        act_totals_bi = {format_action_card_bilingual(k): v for k, v in action_totals.items()}
+        out.append(f"- **累计行动分布**：{act_totals_bi}")
     if sponsor_freq:
         out.append(f"- **高频赞助卡 Top 10**：{sponsor_freq.most_common(10)}")
     if animal_freq:
@@ -1460,9 +1636,9 @@ def main() -> None:
             if not files:
                 print(f"ERROR: No .txt files found in {p}", file=sys.stderr)
                 sys.exit(1)
-            parsed_list = [parse_single_log(f.read_text(encoding="utf-8", errors="replace"), db, str(f)) for f in files]
+            parsed_list = [parse_single_log(f.read_text(encoding="utf-8-sig", errors="replace"), db, str(f)) for f in files]
         else:
-            parsed_list = [parse_single_log(p.read_text(encoding="utf-8", errors="replace"), db, str(p))]
+            parsed_list = [parse_single_log(p.read_text(encoding="utf-8-sig", errors="replace"), db, str(p))]
 
     if args.format == "json":
         if args.player:

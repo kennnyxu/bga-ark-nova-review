@@ -302,7 +302,7 @@ End of game
         self.assertEqual(condor["size"], 5)
         self.assertEqual(condor["rock"], 1)
         self.assertEqual(condor["requirements"], ["Bird"])
-        self.assertIn("SCAVENGING(4)", condor["effect"])
+        self.assertIn("拾荒 (Scavenging 4)", condor["effect"])
 
         md = parser.render_markdown(res)
         self.assertIn("忽略前置条件能力", md)
@@ -310,6 +310,40 @@ End of game
         self.assertIn("⚡可忽略1前置", md)
         self.assertIn("前置条件", md)
         self.assertIn("最终效果", md)
+
+    def test_bilingual_terminology_utf8_bom_and_none_safety(self) -> None:
+        log = """Replay Ark Nova #900000031
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 6a
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays Andean Condor for 17 and places it in the Large Bird Aviary
+DemoPlayer plays Mystery Beast for 9 and places it in a size-2 enclosure
+DemoPlayer plays Mystery Sponsor
+DemoPlayer places action card Animals at position 1 (finishing action)
+End of game
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            bom_file = pathlib.Path(tmp) / "arknova_900000031.txt"
+            bom_file.write_text(log, encoding="utf-8-sig")
+            text = bom_file.read_text(encoding="utf-8-sig")
+            res = parser.parse_single_log(text, self.db, str(bom_file))
+            self.assertEqual(res["table_id"], "900000031")
+            md = parser.render_markdown(res)
+
+            # Bilingual terminology checks
+            self.assertIn("动物 (Animals)", md)
+            self.assertIn("鸟类 (Bird)", md)
+            self.assertIn("岩石 (Rock)", md)
+            self.assertIn("拾荒 (Scavenging 4)", md)
+            self.assertIn("大鸟舍 (Large Bird Aviary)", md)
+            self.assertIn("2 格围栏 (Size-2 Enclosure)", md)
+
+            # None-safety checks (never emit raw "None" for unknown card attributes)
+            self.assertNotIn("/ None", md)
+            self.assertNotIn("| None |", md)
+            self.assertIn("9 / ?", md)
 
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name

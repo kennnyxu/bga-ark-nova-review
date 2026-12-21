@@ -11,7 +11,7 @@
   /* Load persistent user preferences from localStorage */
   var PREF_KEY = 'an_prefs_v2';
   var savedPrefs = {};
-  try { savedPrefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch (e) { savedPrefs = {}; }
+  try { savedPrefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}') || {}; } catch (e) { console.warn('[ArkNova] Failed to load prefs:', e); savedPrefs = {}; }
 
   function savePrefs() {
     try {
@@ -21,7 +21,7 @@
         stopOnExisting: stopOnExisting,
         batchLimit: batchLimit
       }));
-    } catch (e) {}
+    } catch (e) { console.warn('[ArkNova] Failed to save prefs:', e); }
   }
 
   /* Detect player name: saved preference -> DOM auto-detect -> prompt only if empty */
@@ -339,9 +339,10 @@
 
   /* Scan local folder and validate file integrity (flags empty 870B shells for auto re-download) */
   async function scanLocalFolder() {
-    if (!dirHandle) return;
+    if (!dirHandle) return 0;
     var valid = new Set();
     var corrupt = new Set();
+    var readErrors = 0;
     for await (var entry of dirHandle.values()) {
       if (entry.kind !== 'file' || !entry.name.toLowerCase().endsWith('.txt')) continue;
       try {
@@ -362,10 +363,14 @@
         } else if (!valid.has(tid)) {
           corrupt.add(tid);
         }
-      } catch (e) {}
+      } catch (e) {
+        readErrors++;
+        console.warn('[ArkNova] Failed to read file:', entry.name, e);
+      }
     }
     existingIds = valid;
     corruptedIds = corrupt;
+    return readErrors;
   }
 
   async function saveToFolderOrDownload(tid, text) {
@@ -468,11 +473,11 @@
     var prevOutline = el.style.outline;
     el.style.outline = '2px dashed #ef4444';
     el.scrollIntoView({ behavior: 'instant', block: 'center' });
-    try { el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, view: window })); } catch (e) {}
+    try { el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, view: window })); } catch (e) { console.warn('[ArkNova] PointerEvent fallback:', e); }
     el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
     el.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window }));
     el.click();
-    setTimeout(function () { try { el.style.outline = prevOutline; } catch (e) {} }, 1200);
+    setTimeout(function () { try { el.style.outline = prevOutline; } catch (e) { console.warn('[ArkNova] Outline restore fallback:', e); } }, 1200);
   }
 
   function copyDomDiagnostic() {
@@ -557,7 +562,9 @@
             }
           }
         }
-      } catch (e) {}
+      } catch (e) {
+        if (e && e.name !== 'SecurityError') console.warn('[ArkNova] waitForLog poll error:', e);
+      }
       await sleep(500);
     }
     try {
@@ -565,7 +572,9 @@
       if (isCompleteLogText(last, prevText) || (/Move\s+\d+\s*:/i.test(last) && last.length >= 1800 && last !== prevText)) {
         return { status: 'ok', text: last };
       }
-    } catch (e) {}
+    } catch (e) {
+      if (e && e.name !== 'SecurityError') console.warn('[ArkNova] waitForLog final check error:', e);
+    }
     return { status: 'timeout' };
   }
 
@@ -586,10 +595,11 @@
       dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
       statusMsg = '正在扫描本地文件夹并校验日志完整性...';
       render();
-      await scanLocalFolder();
+      var readErrors = await scanLocalFolder();
       var hit = findExistingHitOnPage(items, existingIds);
       var msg = '✅ 已绑定「' + dirHandle.name + '」：有效日志 ' + existingIds.size + ' 局';
       if (corruptedIds.size > 0) msg += '，发现残缺/空壳 ' + corruptedIds.size + ' 局（导出时将自动重下修复）';
+      if (readErrors > 0) msg += '（⚠️ ' + readErrors + ' 个文件读取失败）';
       msg += '。';
       if (hit && stopOnExisting) msg += ' 当前页已含本地记录 #' + hit + '，增量模式可直接跳过翻页！';
       statusMsg = msg;
@@ -789,7 +799,7 @@
       }
     }
 
-    try { if (!win.closed) win.close(); } catch (e) {}
+    try { if (!win.closed) win.close(); } catch (e) { console.warn('[ArkNova] Could not close export window:', e); }
     running = false;
     progress = { cur: 0, total: 0, startTs: 0 };
     if (rateLimited) {
