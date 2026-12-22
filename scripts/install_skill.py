@@ -18,6 +18,7 @@ def install_skill(repo_root: Path, dest_root: Path) -> list[str]:
         ("scripts/build_cards_db.py", "scripts/build_cards_db.py"),
         ("data/cards_db.json", "data/cards_db.json"),
         ("references/review-framework.md", "references/review-framework.md"),
+        ("references/wanghouxiong-guide.md", "references/wanghouxiong-guide.md"),
         ("bookmarklets/install.html", "resources/install_bookmarklets.html"),
     ]
     for src_rel, dst_rel in mapping:

@@ -187,6 +187,9 @@ def format_enclosure_bilingual(enc: str) -> str:
         n = m_sz.group(1)
         return f"{n} 格围栏 (Size-{n} Enclosure)"
     mapping = {
+        "a kiosk": "售货亭 (Kiosk)",
+        "a pavilion": "休憩亭 (Pavilion)",
+        "a unique building": "特殊建筑 (Unique Building)",
         "the large bird aviary": "大鸟舍 (Large Bird Aviary)",
         "the reptile house": "爬行动物馆 (Reptile House)",
         "the petting zoo": "抚摸动物园 (Petting Zoo)",
@@ -409,6 +412,11 @@ def new_player_state(name: str) -> dict[str, Any]:
         "display_takes": [],
         "break_discards": [],
         "break_triggers": 0,
+        "cards_blind_draws": 0,
+        "clever_uses": 0,
+        "boost_uses": 0,
+        "low_strength_actions": 0,
+        "map_effects": [],
         "xtokens_gained": 0,
         "xtokens_spent": 0,
         "xtokens_sources": Counter(),
@@ -419,6 +427,8 @@ def new_player_state(name: str) -> dict[str, Any]:
         "money_spent_by_category": Counter(),
         "break_incomes": [],
         "_turn_has_chosen": False,
+        "_current_action": None,
+        "_last_building_idx": None,
         "_card_evidence": set(),
     }
 
@@ -458,6 +468,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
     pending_you_draws: list[dict[str, Any]] = []
     pending_you_discards: list[dict[str, Any]] = []
     pending_you_evidence: list[dict[str, Any]] = []
+    pending_you_map11_store: list[dict[str, Any]] = []
+    pending_you_map11_take: list[dict[str, Any]] = []
     initial_draw_pools: list[list[str]] = []
     initial_discard_pools: list[list[str]] = []
     initial_scoring_pools: list[list[str]] = []
@@ -581,6 +593,18 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             pending_you_evidence.append({"move": current_move, "cards": split_card_list(m_you_pouch.group(1))})
             continue
 
+        m_you_map11_store = re.match(r"^You store (.+?) from your hand \(Map 11 Effect\)$", ln, re.I)
+        if m_you_map11_store:
+            cname = m_you_map11_store.group(1).strip()
+            pending_you_map11_store.append({"move": current_move, "card": cname})
+            pending_you_evidence.append({"move": current_move, "cards": [cname]})
+            continue
+
+        m_you_map11_take = re.match(r"^You takes? (.+?) back into your hand \(Map 11 Effect\)$", ln, re.I)
+        if m_you_map11_take:
+            pending_you_map11_take.append({"move": current_move, "card": m_you_map11_take.group(1).strip()})
+            continue
+
         m_you_adapt_draw = re.match(r"^You draw (.+) for adapt effect$", ln)
         if m_you_adapt_draw:
             pending_you_draws.append({"type": "adapt_scoring", "cards": split_card_list(m_you_adapt_draw.group(1)), "move": current_move})
@@ -633,6 +657,79 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             )
             if ev and cnt == 8 and not p["initial_hand_drawn"]:
                 p["initial_hand_drawn"] = ev["cards"]
+            elif p["_current_action"] == "Cards":
+                p["cards_blind_draws"] += cnt
+            elif p["_current_action"] == "Build" and p["_last_building_idx"] is not None:
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(f"抽牌 ×{cnt} (Draw)")
+            continue
+
+        # Map 8 Hollywood Hills sponsor draw
+        m_map8 = re.match(r"^(.+?) draws (.+?) sponsor card\(s\) from the deck \(Map 8 effect\)$", ln, re.I)
+        if m_map8:
+            pname, cname = m_map8.group(1), m_map8.group(2).strip()
+            p = get_p(pname)
+            if cname.isdigit():
+                label = f"Map 8 免费抽赞助 ×{cname}"
+            else:
+                cmeta = db.lookup(cname)
+                label = f"Map 8 免费抽赞助: {cmeta['name_zh']} ({cname})" if cmeta else f"Map 8 免费抽赞助: {cname}"
+            p["map_effects"].append({"move": current_move, "break": current_break, "effect": label})
+            if p["_last_building_idx"] is not None:
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(label)
+            continue
+
+        # Map 14 card draw effect
+        m_map14 = re.match(r"^(.+?) draws \d+ cards?:\s*(.+?) \(Map 14 effect\)$", ln, re.I)
+        if m_map14:
+            pname, cname = m_map14.group(1), m_map14.group(2).strip()
+            p = get_p(pname)
+            cmeta = db.lookup(cname)
+            label = f"Map 14 免费抽牌: {cmeta['name_zh']} ({cname})" if cmeta else f"Map 14 免费抽牌: {cname}"
+            p["map_effects"].append({"move": current_move, "break": current_break, "effect": label})
+            if p["_last_building_idx"] is not None:
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(label)
+            continue
+
+        # Map 11 Cave store / retrieve card
+        m_map11 = re.match(r"^(.+?) stores (\d+) cards? from their hand \(Map 11 Effect\)$", ln, re.I)
+        if m_map11:
+            pname, cnt = m_map11.group(1), int(m_map11.group(2))
+            p = get_p(pname)
+            while pending_you_map11_store and pending_you_map11_store[0]["move"] < current_move:
+                pending_you_map11_store.pop(0)
+            stored_card = None
+            if pending_you_map11_store and pending_you_map11_store[0]["move"] == current_move:
+                if pov_player is None or pname == pov_player:
+                    stored_card = pending_you_map11_store.pop(0)["card"]
+                    p["_card_evidence"].add(normalize_name(stored_card))
+            if stored_card:
+                cmeta = db.lookup(stored_card)
+                clabel = f"{cmeta['name_zh']} ({stored_card})" if cmeta else stored_card
+                label = f"Map 11 存牌: {clabel} (+{2 * cnt} 钱/休息)"
+            else:
+                label = f"Map 11 存牌 ×{cnt} (+{2 * cnt} 钱/休息)"
+            p["map_effects"].append({"move": current_move, "break": current_break, "effect": label})
+            if p["_last_building_idx"] is not None:
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(label)
+            continue
+
+        m_map11_take = re.match(r"^(.+?) takes (\d+) stored cards? back into their hand \(Map 11 Effect\)$", ln, re.I)
+        if m_map11_take:
+            pname, cnt = m_map11_take.group(1), int(m_map11_take.group(2))
+            p = get_p(pname)
+            while pending_you_map11_take and pending_you_map11_take[0]["move"] < current_move:
+                pending_you_map11_take.pop(0)
+            taken_card = None
+            if pending_you_map11_take and pending_you_map11_take[0]["move"] == current_move:
+                if pov_player is None or pname == pov_player:
+                    taken_card = pending_you_map11_take.pop(0)["card"]
+            if taken_card:
+                cmeta = db.lookup(taken_card)
+                clabel = f"{cmeta['name_zh']} ({taken_card})" if cmeta else taken_card
+                label = f"Map 11 取回存牌: {clabel}"
+            else:
+                label = f"Map 11 取回存牌 ×{cnt}"
+            p["map_effects"].append({"move": current_move, "break": current_break, "effect": label})
             continue
 
         m_draw_sc = re.match(r"^(.+?) draws (\d+) scoring cards? from the deck$", ln)
@@ -704,6 +801,10 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p = get_p(pname)
             p["action_counts"][ac] += 1
             p["action_strength_sum"][ac] += strength
+            p["_current_action"] = ac
+            p["_last_building_idx"] = None
+            if strength <= 2:
+                p["low_strength_actions"] += 1
             entry: dict[str, Any] = {
                 "move": current_move,
                 "break": current_break,
@@ -718,6 +819,17 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             else:
                 entry["multiplier_repeat"] = True
             p["action_log"].append(entry)
+            continue
+
+        # Clever / Boost rotation effects
+        m_clever = re.match(r"^(.+?) places (Animals|Association|Build|Cards|Sponsors) at position 1 \(Clever effect\)$", ln)
+        if m_clever:
+            get_p(m_clever.group(1))["clever_uses"] += 1
+            continue
+
+        m_boost = re.match(r"^(.+?) places (Animals|Association|Build|Cards|Sponsors) at position 5 \(Boost effect\)$", ln)
+        if m_boost:
+            get_p(m_boost.group(1))["boost_uses"] += 1
             continue
 
         # Multiplier token usage
@@ -746,6 +858,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     }
                 )
             p["_turn_has_chosen"] = False
+            p["_current_action"] = None
+            p["_last_building_idx"] = None
             continue
 
         # Upgrade action card
@@ -786,9 +900,15 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             continue
 
         # Release animal into the wild
-        m_rel = re.match(r"^(.+?) releases (.+?) into the wild", ln, re.I)
+        m_rel = re.match(
+            r"^(.+?) releases (.+?) into the wild(?: and loses (\d+) appeal)?(?: and frees (.+))?$",
+            ln,
+            re.I,
+        )
         if m_rel:
             pname, card_name = m_rel.group(1), m_rel.group(2).strip()
+            appeal_lost = int(m_rel.group(3)) if m_rel.group(3) else 0
+            freed_enc = m_rel.group(4).strip() if m_rel.group(4) else None
             cmeta = db.lookup(card_name)
             get_p(pname)["animals_released"].append(
                 {
@@ -796,6 +916,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "break": current_break,
                     "card": card_name,
                     "name_zh": cmeta["name_zh"] if cmeta else card_name,
+                    "appeal_lost": appeal_lost,
+                    "freed_enclosure": freed_enc,
                 }
             )
             continue
@@ -945,7 +1067,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         if m_take_disp:
             pname, card_name = m_take_disp.group(1), m_take_disp.group(2).strip()
             cmeta = db.lookup(card_name)
-            get_p(pname)["display_takes"].append(
+            p = get_p(pname)
+            p["display_takes"].append(
                 {
                     "move": current_move,
                     "break": current_break,
@@ -953,6 +1076,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "name_zh": cmeta["name_zh"] if cmeta else card_name,
                 }
             )
+            if p["_current_action"] == "Build" and p["_last_building_idx"] is not None:
+                lbl = f"拿展示区牌: {cmeta['name_zh']} ({card_name})" if cmeta else f"拿展示区牌: {card_name}"
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(lbl)
             continue
 
         # Sell cards / Pouch cards / Venom / Extra action
@@ -1013,7 +1139,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         if m_bld:
             pname, cost, what = m_bld.group(1), int(m_bld.group(2)), m_bld.group(3).strip()
             p = get_p(pname)
-            p["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": cost})
+            p["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": cost, "bonuses": []})
+            p["_last_building_idx"] = len(p["buildings"]) - 1
             p["money_spent_by_category"]["build"] += cost
             continue
 
@@ -1021,7 +1148,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         m_fbld = re.match(r"^(.+?) adds (.+?) (?:for free|\((.+)\))$", ln)
         if m_fbld:
             pname, what, src = m_fbld.group(1), m_fbld.group(2).strip(), (m_fbld.group(3) or "free").strip()
-            get_p(pname)["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": 0, "source": src})
+            p = get_p(pname)
+            p["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": 0, "source": src, "bonuses": []})
+            p["_last_building_idx"] = len(p["buildings"]) - 1
             continue
 
         # X-token spent
@@ -1056,6 +1185,14 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     current_break_income[pname][f"{src}_cp"] += amt
             elif res == "reputation":
                 p["reputation_sources"][src] += amt
+            # Attach placement / map quarter / full-map bonuses to the most recent building in this turn
+            if p["_last_building_idx"] is not None and not in_break and any(
+                k in src.lower() for k in ("placement bonus", "quarter bonus", "map ", "filling the map")
+            ):
+                res_zh = {"money": "钱", "appeal": "魅力", "conservation": "保育", "reputation": "声望"}.get(
+                    res, "X 标记" if res.startswith("xtoken") else res
+                )
+                p["buildings"][p["_last_building_idx"]]["bonuses"].append(f"+{amt} {res_zh} ({src})")
             continue
 
         # Final score line: "<player> has 66 and scores 51 for having 25. <player> scores 117."
@@ -1186,6 +1323,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             "display_takes": p["display_takes"],
             "break_discards": p["break_discards"],
             "break_triggers": p["break_triggers"],
+            "cards_blind_draws": p["cards_blind_draws"],
+            "clever_uses": p["clever_uses"],
+            "boost_uses": p["boost_uses"],
+            "low_strength_actions": p["low_strength_actions"],
+            "map_effects": p["map_effects"],
             "xtokens_gained": p["xtokens_gained"],
             "xtokens_spent": p["xtokens_spent"],
             "xtokens_sources": dict(p["xtokens_sources"]),
@@ -1463,14 +1605,49 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         if p["projects_supported"]:
             for pr in p["projects_supported"]:
                 out.append(f"- B{pr['break']} M{pr['move']}: 支持 **{pr['name_zh']} ({pr['project']})**（{pr['slot']} 槽位）")
+        if p["animals_released"]:
+            rel_parts = []
+            for r in p["animals_released"]:
+                freed_s = f", 腾出 {format_enclosure_bilingual(r['freed_enclosure'])}" if r.get("freed_enclosure") else ""
+                rel_parts.append(
+                    f"{r['name_zh']} ({r['card']}, B{r['break']} M{r['move']}, -{r.get('appeal_lost', 0)} 魅力{freed_s})"
+                )
+            out.append(f"- **放生记录 (Releases)**：{', '.join(rel_parts)}")
         out.append(f"- **保育 (Conservation) 来源**：{p['conservation_sources']}")
         out.append(f"- **魅力 (Appeal) 来源**：{p['appeal_sources']}")
         out.append(f"- **声望 (Reputation) 来源**：{p['reputation_sources']}")
         out.append(f"- **现金支出分布 (Spending)**：{p['money_spent_by_category']}")
+        spon_acts = p["action_counts"].get("Sponsors", 0)
+        spon_conv = f"{len(p['sponsors_played'])}/{spon_acts} ({round(len(p['sponsors_played'])/spon_acts, 2)})" if spon_acts else "0/0"
+        total_brk_disc = sum(d.get("count", len(d.get("cards", []))) for d in p.get("break_discards", []))
+        out.append(
+            f"- **牌效与轮转指标 (Card Access & Rotation)**：赞助转化率 {spon_conv} | "
+            f"抢牌 (Snap) {len(p['snaps'])} 次 / 展示区拿牌 {len(p['display_takes'])} 次 / 盲抽牌库 {p.get('cards_blind_draws', 0)} 张 | "
+            f"休息弃牌 (Break Discards) {total_brk_disc} 张 | "
+            f"机智 (Clever) {p.get('clever_uses', 0)} / 强化 (Boost) {p.get('boost_uses', 0)} / 低强行动 (Str≤2) {p.get('low_strength_actions', 0)} 次"
+        )
         if p["snaps"]:
             snap_str = ", ".join(f"{s['name_zh']} ({s['card']}, B{s['break']})" for s in p["snaps"])
             out.append(f"- **抢牌 (Snap) 记录**：{snap_str}")
+        if p.get("break_discards"):
+            bd_parts = []
+            for d in p["break_discards"]:
+                cstr = f" [{', '.join(d['cards'])}]" if d.get("cards") else ""
+                bd_parts.append(f"B{d['break']} M{d['move']} 弃{d.get('count', len(d.get('cards', [])))}张{cstr}")
+            out.append(f"- **休息弃牌明细 (Break Discards)**：{'; '.join(bd_parts)}")
         out.append("")
+
+        # Buildings & Placement / Map Bonuses
+        if p["buildings"]:
+            out.append("### 7. 建造与地图/放置奖励明细 (Buildings & Placement/Map Bonuses)")
+            out.append("| 阶段 | Move | 建筑 (Building) | 费用 | 触发的放置奖励 / 地图特效 (Placement & Map Bonuses) |")
+            out.append("| :---: | :---: | :--- | :---: | :--- |")
+            for b in p["buildings"]:
+                bname = format_enclosure_bilingual(b["what"])
+                cost_s = f"{b['cost']}" if b.get("cost", 0) > 0 else f"免费 ({b.get('source', 'free')})"
+                bonuses_s = "；".join(b.get("bonuses") or []) or "-"
+                out.append(f"| B{b['break']} | M{b['move']} | {bname} | {cost_s} | {bonuses_s} |")
+            out.append("")
 
     return "\n".join(out)
 

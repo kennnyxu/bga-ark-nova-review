@@ -361,6 +361,100 @@ End of game
                 f"Unresolved HTML/token in card {card.get('id')} ({card.get('name_en')}): {eff}",
             )
 
+    def test_building_bonuses_map_effects_and_bilingual_buildings(self) -> None:
+        log = """Replay Ark Nova #900000040
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 11
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card BuildI with strength 5
+DemoPlayer pays 10 for building a size-5 enclosure
+DemoPlayer gains 5 money (placement bonus)
+You store Secretary Bird from your hand (Map 11 Effect)
+DemoPlayer stores 1 card from their hand (Map 11 Effect)
+DemoPlayer places action card Build at position 1 (finishing action)
+Move 3 :10:00:30 AM
+DemoPlayer chooses action card BuildII with strength 4
+DemoPlayer pays 2 for building a Kiosk
+DemoPlayer gains 1 xtoken (placement bonus)
+DemoPlayer draws 1 card(s) from the deck
+DemoPlayer takes White Rhinoceros in reputation range from the display
+DemoPlayer pays 2 for building a pavilion
+DemoPlayer draws Aquarium sponsor card(s) from the deck (Map 8 effect)
+DemoPlayer draws 1 card: Explorer (Map 14 effect)
+DemoPlayer gains 2 appeal (Map 13 quarter bonus)
+DemoPlayer adds a unique building (Adventure Playground)
+DemoPlayer gains 7 appeal (filling the map)
+DemoPlayer places action card Build at position 1 (finishing action)
+Move 4 :10:01:00 AM
+You takes Secretary Bird back into your hand (Map 11 Effect)
+DemoPlayer takes 1 stored card back into their hand (Map 11 Effect)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "build_bonuses.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(len(p["buildings"]), 4)
+        self.assertIn("+5 钱 (placement bonus)", p["buildings"][0]["bonuses"])
+        self.assertIn("Map 11 存牌: 蛇鹫 (Secretary Bird) (+2 钱/休息)", p["buildings"][0]["bonuses"])
+        self.assertIn("+1 X 标记 (placement bonus)", p["buildings"][1]["bonuses"])
+        self.assertIn("抽牌 ×1 (Draw)", p["buildings"][1]["bonuses"])
+        self.assertIn("拿展示区牌: 白犀牛 (White Rhinoceros)", p["buildings"][1]["bonuses"])
+        self.assertIn("Map 8 免费抽赞助: 水族馆 (Aquarium)", p["buildings"][2]["bonuses"])
+        self.assertIn("Map 14 免费抽牌: 探险家 (Explorer)", p["buildings"][2]["bonuses"])
+        self.assertIn("+2 魅力 (Map 13 quarter bonus)", p["buildings"][2]["bonuses"])
+        self.assertIn("+7 魅力 (filling the map)", p["buildings"][3]["bonuses"])
+        self.assertTrue(any("Map 11 取回存牌: 蛇鹫 (Secretary Bird)" in e["effect"] for e in p["map_effects"]))
+
+        md = parser.render_markdown(res)
+        self.assertIn("### 7. 建造与地图/放置奖励明细 (Buildings & Placement/Map Bonuses)", md)
+        self.assertIn("5 格围栏 (Size-5 Enclosure)", md)
+        self.assertIn("售货亭 (Kiosk)", md)
+        self.assertIn("休憩亭 (Pavilion)", md)
+        self.assertIn("特殊建筑 (Unique Building)", md)
+
+    def test_releases_appeal_lost_and_card_access_rotation_metrics(self) -> None:
+        log = """Replay Ark Nova #900000041
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 1
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card CardsI with strength 5
+DemoPlayer draws 3 card(s) from the deck
+DemoPlayer places Cards at position 1 (Clever effect)
+DemoPlayer places action card Cards at position 1 (finishing action)
+Move 3 :10:00:20 AM
+DemoPlayer chooses action card CardsII with strength 2
+DemoPlayer draws 1 card(s) from the deck
+DemoPlayer places Sponsors at position 5 (Boost effect)
+DemoPlayer places action card Cards at position 1 (finishing action)
+Move 4 :10:00:30 AM
+DemoPlayer chooses action card AssociationI with strength 5
+DemoPlayer supports a conservation project on the 5 conservation, -1 slot : Africa
+DemoPlayer releases African Ostrich into the wild and loses 8 appeal and frees a size-5 enclosure
+DemoPlayer places action card Association at position 1 (finishing action)
+Move 5 :10:00:40 AM
+Starting a new break
+You discard Barn Owl, Slow Worm
+DemoPlayer discards 2 cards during break
+End of the break
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "rotation_release.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(p["cards_blind_draws"], 4)
+        self.assertEqual(p["clever_uses"], 1)
+        self.assertEqual(p["boost_uses"], 1)
+        self.assertEqual(p["low_strength_actions"], 1)
+        self.assertEqual(len(p["animals_released"]), 1)
+        self.assertEqual(p["animals_released"][0]["appeal_lost"], 8)
+        self.assertEqual(p["animals_released"][0]["freed_enclosure"], "a size-5 enclosure")
+
+        md = parser.render_markdown(res)
+        self.assertIn("非洲鸵鸟 (African Ostrich, B1 M4, -8 魅力, 腾出 5 格围栏 (Size-5 Enclosure))", md)
+        self.assertIn("盲抽牌库 4 张", md)
+        self.assertIn("机智 (Clever) 1 / 强化 (Boost) 1 / 低强行动 (Str≤2) 1 次", md)
+        self.assertIn("休息弃牌明细 (Break Discards)", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

@@ -21,10 +21,11 @@ An open-source toolkit and AI Agent Skill for reviewing **Board Game Arena (BGA)
 - **📊 零依赖本地解析与多人输局差距引擎（[`scripts/parse_bga_log.py`](./scripts/parse_bga_log.py)）**
   - 纯 Python 3.10+ 标准库，无需 `pip install`
   - 内置 `Next-Ark-Nova-Cards` **292 张卡牌 + 25 张地图**（基础版 + 海洋世界扩展，全术语中英双语 `中文 (English)` 展示：卡牌名、行动卡、标签、前置条件、能力关键词与特殊围栏）
-  - **精确行动数统计**：准确区分 **X 行动（`x_actions`）** 与 **乘数标记（`multiplier_uses`）**，与 BGA 真实回合数 100% 对齐
+  - **精确行动数与牌效轮转诊断**：准确区分 **X 行动（`x_actions`）** 与 **乘数标记（`multiplier_uses`）**（与 BGA 真实回合数 100% 对齐），并自动追踪每次建造触发的**放置奖励与地图特效**（如 `Map 11 洞穴` 存牌、`Map 8 好莱坞山` 抽赞助、`Map 13` 区域奖）、**放生退魅与腾出围栏**，以及**抢牌/展示区拿牌 vs 盲抽牌库**与**机智/强化轮转**指标
   - **后验最大重合起手归属**：自动修正多人局后手 POV 时 BGA `You draw / You discard` 顺序错位，精准还原双方起手 8 留 4 与终局计分卡
   - **输局差距诊断（Loss Gap Analysis）**：自动生成 **你 vs 本局冠军** 差值对比表，并在多局汇总中输出**输局共性诊断**与**低胜率地图**
-- **🤖 开箱即用的 Agent Skill（[`SKILL.md`](./SKILL.md) + [`references/review-framework.md`](./references/review-framework.md)）**
+- **🤖 开箱即用的冠军级 Agent Skill（[`SKILL.md`](./SKILL.md) + [`references/review-framework.md`](./references/review-framework.md) + [`references/wanghouxiong-guide.md`](./references/wanghouxiong-guide.md)）**
+  - 内置冠军教学知识库（BGA 前十升级率基准、曹大师价值模型、海洋扩 20 张变体行动卡与 81 张赞助商全卡评级、5/8 盾轨奖励梯度）
   - 支持一键安装到 Antigravity（`~/.gemini/config/skills/bga-ark-nova-review`）或任何兼容 `SKILL.md` 的 AI Agent，直接对话贴入日志或指定文件夹即可输出教练级复盘报告
 
 ---
@@ -134,7 +135,8 @@ bga-ark-nova-review/
 ├── LICENSE                      # MIT License
 ├── SKILL.md                     # AI Agent Skill 定义入口
 ├── references/
-│   └── review-framework.md      # 战略复盘与多人输局差距评估框架
+│   ├── review-framework.md      # 战略复盘与多人输局差距评估框架
+│   └── wanghouxiong-guide.md    # 冠军教学核心知识库（价值模型/变体评级/81 张赞助全评级）
 ├── bookmarklets/
 │   ├── src/
 │   │   ├── archive_losses.js    # 输局归档书签源码（v2.5）
@@ -150,7 +152,7 @@ bga-ark-nova-review/
 │   └── cards_db.json            # 编译后的卡牌与地图数据库（292 卡 + 25 图）
 └── tests/
     ├── fixtures/                # 脱敏的 Solo 与 2P 多人测试日志样本
-    ├── test_parser.py           # Python 单元测试（15 项用例含零隐私泄露检查）
+    ├── test_parser.py           # Python 单元测试（17 项用例含零隐私泄露检查）
     └── test_bookmarklets.mjs    # Node.js 书签测试（8 项用例含真机 DOM 规则校验）
 ```
 
@@ -162,7 +164,7 @@ bga-ark-nova-review/
 # 重新编译 bookmarklets/install.html（自动用 Node.js 校验单行语法）
 python scripts/build_bookmarklets.py
 
-# 运行 Python 单元测试（15 项）
+# 运行 Python 单元测试（17 项）
 python -m unittest discover -s tests -v
 
 # 运行 Node.js 书签逻辑测试（8 项）

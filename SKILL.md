@@ -22,6 +22,7 @@ and produces a structured coaching/review report.
 - Card DB builder (refresh from GitHub): [build_cards_db.py](./scripts/build_cards_db.py)
 - Compiled card database: [cards_db.json](./data/cards_db.json) (292 cards + 25 maps, Base + Marine Worlds)
 - Strategic review rubric: [review-framework.md](./references/review-framework.md)
+- Championship coaching knowledge base (Wang Houxiong 9-episode distilled guide, incl. 81-card Marine Worlds Sponsor Tier List): [wanghouxiong-guide.md](./references/wanghouxiong-guide.md)
 - One-click browser bookmarklets installer: [install_bookmarklets.html](./resources/install_bookmarklets.html) (supports both `/gamestats` table & `/player` feed; local folder dedup, auto-pagination, throttled export with rate-limit circuit breaker)
 
 ## Workflow
@@ -42,7 +43,7 @@ and produces a structured coaching/review report.
 
 ### Step 2: Load the Strategic Rubric
 
-Read [review-framework.md](./references/review-framework.md) before writing the qualitative analysis so your coaching covers all core Ark Nova dimensions, including multiplayer **Loss Gap Diagnosis** when the player did not finish 1st.
+Read [review-framework.md](./references/review-framework.md) and [wanghouxiong-guide.md](./references/wanghouxiong-guide.md) before writing the qualitative analysis so your coaching covers all core Ark Nova dimensions (value model, Marine Worlds variant tiering, 5/8 shield bonuses, action rotation, and multiplayer **Loss Gap Diagnosis** when the player did not finish 1st).
 
 ### Step 3: Deliver the Structured Review Report
 
@@ -55,6 +56,8 @@ Combine the parser's quantitative output with qualitative strategic coaching in 
   - **Endgame Scoring / Project**: `中文名 (English Name)｜效果/条件：...`
 - **Custom Aggregation Scripts**: If you write a quick script over `parse_bga_log.py --format json` for multi-game statistics or habit analysis, you MUST enrich every referenced card via `data/cards_db.json` (or `CardDB.format_card(..., with_meta=True)`) instead of printing bare card names.
 - **Explicitly flag requirement-ignoring maps & cards** (`⚡ 忽略前置条件能力`, e.g., `Map 6 / 6a 研究院 (Research Institute)` ignoring 1 non-terrain condition, `综合研究员 (Diversity Researcher)` ignoring rock/water, `世界动物园协会大型动物计划 (WAZA Large Animal Program)` ignoring 1 condition for size ≥ 4 animals) whenever analyzing opening hand keeps, enclosure/terrain planning, or why an animal could be played early/late.
+- **Mandatory Build Net Cost & Placement/Map Bonus Verification**: Before critiquing any enclosure build or cash spend, ALWAYS inspect `### 7. 建造与地图/放置奖励明细 (Buildings & Placement/Map Bonuses)` from the parser output so you account for immediate placement bonuses (`+5 钱`, `+1 声望`, `+1 X 标记`) and recurring map triggers (e.g., `Map 11 洞穴 (Cave)` storing cards for `+2 钱/休息`, `Map 8a 好莱坞山 (Hollywood Hills)` free sponsor draws).
+- **Mandatory Card Access, Release & Endgame Crossing Verification**: Always check `牌效与轮转指标` (`赞助转化率`, `抢牌 (Snap)` vs `盲抽牌库`, `休息弃牌`, `低强行动 (Str≤2)`), `放生记录 (Releases)` (including appeal loss & opponent spillover), and verify exact crossing math (`Appeal + score_from_CP >= 100`) before claiming an earlier endgame trigger would have blocked an opponent.
 - **Bilingual Game Terminology (`中文 (English)`)**: Every game term in the review report — including card names, action cards (`动物 (Animals)`, `协会 (Association)`, `建造 (Build)`, `抽牌 (Cards)`, `赞助 (Sponsors)`), tags/requirements (`鸟类 (Bird)`, `食肉动物 (Predator)`, `岩石 (Rock)`, `水域 (Water)`), animal abilities (`拾荒 (Scavenging)`, `狩猎 (Hunter)`, `群居 (Flocking)`), enclosures (`大鸟舍 (Large Bird Aviary)`), maps, and core resources (`魅力 (Appeal)`, `保育 (Conservation)`, `声望 (Reputation)`, `X 标记 (X-Token)`) — MUST be displayed in bilingual `中文 (English)` format.
 
 Organize the report into:
