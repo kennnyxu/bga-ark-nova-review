@@ -28,6 +28,9 @@ BGA_CARD_ALIASES: dict[str, str] = {
     "northern giraffe": "giraffe",
     "short snouted seahorse": "lined seahorse",
     "archaeologist": "archeologist",
+    "llama": "lama",
+    "coquerel s sifaka": "coquerels sifaka",
+    "mediterranean rainbow wrasse": "mediterranean rainbow",
 }
 
 ACTION_CARD_BILINGUAL: dict[str, str] = {
@@ -789,7 +792,13 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         if m_sc_disc:
             pname = m_sc_disc.group(1)
             p = get_p(pname)
-            ev = pop_matching_you(pending_you_discards, ("scoring_10cp", "adapt_scoring"), pname)
+            ev = pop_matching_you(
+                pending_you_discards,
+                ("scoring_10cp", "adapt_scoring"),
+                pname,
+                allow_multi_player=True,
+                drawn_cards=p["scoring_cards_drawn"] or None,
+            )
             if ev:
                 p["scoring_cards_discarded"].extend(ev["cards"])
             continue
@@ -1084,9 +1093,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         # Sell cards / Pouch cards / Venom / Extra action
         m_sell = re.match(r"^(.+?) sells (\d+) card\(s\) for (\d+) money$", ln)
         if m_sell:
-            pname, amt = m_sell.group(1), int(m_sell.group(3))
+            pname, cnt, amt = m_sell.group(1), int(m_sell.group(2)), int(m_sell.group(3))
             p = get_p(pname)
             p["money_gained_by_source"]["sell_cards"] += amt
+            if p["map"] is None and cnt == 1 and amt == 3:
+                p["map"] = "Map 4a"
             while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
                 pending_you_evidence.pop(0)
             if pending_you_evidence and pending_you_evidence[0]["move"] == current_move:

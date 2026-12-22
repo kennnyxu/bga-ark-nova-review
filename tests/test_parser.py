@@ -455,6 +455,40 @@ End of game
         self.assertIn("机智 (Clever) 1 / 强化 (Boost) 1 / 低强行动 (Str≤2) 1 次", md)
         self.assertIn("休息弃牌明细 (Break Discards)", md)
 
+    def test_extra_card_aliases_symmetric_map4a_and_10cp_scoring_discard(self) -> None:
+        log = """Replay Ark Nova #900000042
+Game log
+Move 1 :10:00:00 AM
+You draw Architectural Zoo, Designer Zoo from the deck (scoring cards)
+You draw Research Zoo, International Zoo from the deck (scoring cards)
+PlayerA draws 2 scoring cards from the deck
+PlayerB draws 2 scoring cards from the deck
+Move 2 :10:00:10 AM
+PlayerA plays Llama for 10 and places it using Flocking ability
+PlayerA plays Coquerel's Sifaka for 14 and places it in a size-3 enclosure
+PlayerB plays Mediterranean Rainbow Wrasse for 5 and places it in the small aquarium
+PlayerB sells 1 card(s) for 3 money
+Move 3 :10:00:20 AM
+You discard International Zoo (scoring card)
+PlayerB discards 1 scoring card
+You discard Designer Zoo (scoring card)
+PlayerA discards 1 scoring card
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "aliases_map4a.txt")
+        pa = res["players"]["PlayerA"]
+        pb = res["players"]["PlayerB"]
+        self.assertEqual(pa["animals_played"][0]["name_zh"], "大羊驼")
+        self.assertEqual(pa["animals_played"][1]["name_zh"], "克氏冕狐猴")
+        self.assertEqual(pb["animals_played"][0]["name_zh"], "杂斑盔鱼")
+        self.assertEqual(pb["map"], "Map 4a")
+        self.assertEqual(pb["map_zh"], "商业港口")
+        self.assertIn("International Zoo", " ".join(pb["scoring_cards_discarded"]))
+        self.assertIn("Research Zoo", " ".join(pb["scoring_cards_kept"]))
+        self.assertNotIn("International Zoo", " ".join(pb["scoring_cards_kept"]))
+        self.assertIn("Designer Zoo", " ".join(pa["scoring_cards_discarded"]))
+        self.assertIn("Architectural Zoo", " ".join(pa["scoring_cards_kept"]))
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

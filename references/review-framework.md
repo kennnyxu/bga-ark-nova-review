@@ -23,26 +23,31 @@ Use this checklist when turning parsed metrics from `parse_bga_log.py` into high
 - **Card Detail & Requirement-Ignoring Check**:
   - For every card referenced in the review, explicitly state its cost/strength, enclosure size (+ rock/water/special enclosure), prerequisites, and final effect in bilingual `中文 (English)` format.
   - Explicitly flag `⚡ 忽略前置条件能力` (`Map 6 / 6a 研究院 (Research Institute)` ignoring 1 non-terrain condition, `综合研究员 (Diversity Researcher)` ignoring rock/water, `世界动物园协会大型动物计划 (WAZA Large Animal Program)` ignoring 1 condition for size ≥ 4 animals).
+  - **Symmetric Fixed-Map Detection**: On BGA fixed-map tables, the log may omit `<player> will play Map ...`; always infer the map from recurring triggers (e.g., `sells 1 card(s) for 3 money` = `Map 4a 商业港口 (Commercial Harbor)`).
 
 ## 3. Action Card Upgrade Order, Variants & Rotation Efficiency (行动效率与轮转)
 - **Conditional `建造 II (Build II)` Rule (No Dogmatic Extremes!)**:
   - **Do NOT reflexively 1st-upgrade `建造 II (Build II)`** when standard 1–3 size enclosures suffice; prioritize `动物 II (Animals II)` (reliable +1 `声望 (Reputation)` at strength 5 + double-animal plays) or `协会 II (Association II)` / `赞助 II (Sponsors II)` (ONLY if you actually hold `赞助 II` cards!).
   - **DO upgrade `建造 II (Build II)` 2nd/3rd** when playing a small-animal swarm (needing 10+ builds), filling maps (`Map 5a 主题餐厅`, `Map 13 测绘板`), or holding ≥2 animals for special enclosures. **Never skip `建造 II` while still clicking `建造 I (Build I)` 11–12 times at strength ≤3!**
-- **Rotation & Strength Audit**:
-  - Flag excessive **`低强行动 (Str ≤ 2)`**, low **`赞助转化率`** (`sponsors_played / sponsors_actions < 0.50` = chronic Sponsors-for-money stalling), and underuse of `机智 (Clever)` / `强化 (Boost)` rotation.
-  - Evaluate **Conservation Shield Track (盾轨 2/5/8 CP)** and **Reputation Track (声望 5/8)** reward timing (extra worker vs upgrade vs +5 cash/Break vs +3 X-tokens vs Snapping/Break).
+- **Rotation, Action Ordering & Rules-Exact Alternative Checks (CRITICAL)**:
+  - Flag excessive **`低强行动 (Str ≤ 2)`**, low **`赞助转化率`** (`sponsors_played / sponsors_actions < 0.50` = chronic Sponsors-for-money stalling), repeated `协会 2 (Association 2)` strength-5 worker hires that delay 1st upgrade to Break 3, and underuse of `机智 (Clever)` / `强化 (Boost)` rotation.
+  - **Extra Action Timing Rule (`Action: Sponsors / Association / Cards / Build` & `果断 (Determination)`)**: An animal-triggered extra action ALWAYS resolves **after the entire `动物 (Animals)` action finishes** — NEVER between the 1st and 2nd animal of `动物 II (Animals II)`! Before recommending a `≤ 25 魅力` sponsor (`发布专利 (Release Of Patents)` Str 5, no `赞助 II` req; `基础研究 (Basic Research)` Str 4, requires `赞助 II`), ALWAYS verify: (a) the exact `魅力 (Appeal)` before each animal, (b) `赞助 (Sponsors)` slot position and `X 标记 (X-Token)` count before the `动物` turn (playing Sponsors first with X is lossless), or (c) explicitly account for forfeiting the 2nd animal if playing `动物` first.
+  - **`协会 II (Association II)` Donation & `兽医 (Veterinarian)` Rule**: The bonus donation on `协会 II` costs **0 extra action strength**. With `兽医 (Veterinarian)` in play, `Support Conservation Project + Donate` requires only **strength 4** (flag overpaying an extra X-token to reach strength 5).
+  - **Discard Pile & Sponsor Preconditions**: Flag playing `驯马师 (Horse Whisperer)` when the discard pile contains 0 Petting Zoo animals, and evaluate Conservation Shield Track (2/5/8 CP) & Reputation Track (5/8) reward timing.
 
 ## 4. Card Access Quality: Snapping & Display Takes vs Blind Drawing (牌效与控牌)
 - **Check `牌效与轮转指标` in parser output**:
   - Flag **chronic blind-drawing** (`盲抽牌库` high while `抢牌 (Snap)` = 0–1 and `展示区拿牌` low): drawing blind from a 200+ card deck is pure RNG and causes **`休息弃牌 (Break Discards)`** waste.
   - Coach players to use `抽牌 I (Cards I)` strength 5 for **targeted `抢牌 (Snapping)`** of synergistic cards, rush `声望 (Reputation)` to 6+, and use `抽牌 II (Cards II)` to pick known cards from the display.
+  - **Display Snap Priority (Universal vs Exclusive)**: When the display holds both a **universal high-value card** (e.g., `导游学校参观 (Guided School Tours)` Str 3, no req, 7 pts) and a **self-only card** (e.g., a management plan the opponent cannot support), prioritize snapping the universal card first.
+  - **Hypothetical Swap Honesty**: Never present a counterfactual earlier-Snap branch as if the player missed a legal play with their actual later hand; clearly label it as a **conditional earlier-Snap swap** and deduct the displaced card's points plus wave-discard risk.
 
 ## 5. Animal/Project Value Model, Release Timing & Endgame Crossing Math
 - **Animal & Discount Efficiency**: Check `合作动物园 (Partner Zoo)` discount rate (target ≥65% on hand animals) vs expensive display surcharges, and flag "3-Appeal small-animal traps" that starve midgame Appeal income.
-- **Release Timing (`放生记录`)**: Evaluate **early vs late releases**! Releasing a 5–6 Appeal animal in Break 2–3 costs immediate Appeal + multi-break cash income, AND **placing a release project on the shared board can hand an opponent an easy 1st-slot (5 CP) swing** (especially in 3P!).
-- **Exact Endgame Crossing Math (CRITICAL)**:
-  - Crossing occurs when `Appeal + score_from_CP >= 100` (where `score_from_CP(10) = 6`, and every CP above 10 adds `+3` points).
-  - **Before claiming "you should have crossed 1 turn earlier to block opponent's combo"**, verify the exact crossing math AND remember that the opponent still gets 1 final turn (plus any `果断 (Determination)` extra turn!). Only recommend an earlier cross when it actually denies 2+ opponent turns or saves a concrete point swing.
+- **Release Timing & Capacity Check (`放生记录`)**: Evaluate **early vs late releases** AND **freed enclosure/aquarium capacity**! Check Wang Houxiong's net-gain thresholds (5-CP release ≤9 Appeal, 4-CP ≤6 Appeal, 3-CP ≤3 Appeal) AND whether freeing an aquarium/size-4 enclosure directly enabled a follow-up bomb (e.g., freeing 2 aquarium spaces for 4-space `锥齿鲨`, or freeing a size-4 enclosure for `白头海雕`), while watching for early-break income loss and 1st-slot spillover.
+- **Exact Endgame Crossing Math & Buzzer-Beater Chains (CRITICAL)**:
+  - Crossing occurs when `Appeal + score_from_CP >= 100` (where `score_from_CP(10) = 6`, each CP below 10 is `-2`, and each CP above 10 is `+3`).
+  - **Before claiming "you should have crossed 1 turn earlier to block opponent's combo"**, verify the exact crossing math AND account for the opponent's final turn, any visible `果断 (Determination)` (`白头海雕`/`金雕`), `Map 3a 银湖` Conservation-track extra action, `乘数标记 (Multiplier)` chains, and endgame sponsor/scoring-card bursts (which can swing 40–60 pts in a single final turn).
 
 ## 6. Actionable Takeaways
 Always end with **3 concrete, specific improvements** tied to actual Move numbers / Breaks from the log (not generic Ark Nova platitudes), keeping all game terms in bilingual `中文 (English)` format.
