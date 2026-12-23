@@ -552,6 +552,46 @@ End of game
         self.assertIn("终局撞线验算轨迹", md)
         self.assertIn("🏁撞线", md)
 
+    def test_opponent_feed_tracker_and_sponsor_realized_yield(self) -> None:
+        log = """Replay Ark Nova #900000052
+Game log
+Move 1 :10:00:00 AM
+You draw Horse Whisperer, Cougar, Donkey, Guinea Pig, Slow Worm, Barn Owl, Emu, Kangaroo from the deck
+You draw Moose, Cheetah, Jaguar, Polar Bear, Reindeer, Platypus, Llama, Sheep from the deck
+PlayerA draws 8 card(s) from the deck
+PlayerB draws 8 card(s) from the deck
+Move 3 :10:00:10 AM
+You discard Horse Whisperer, Donkey, Guinea Pig, Slow Worm
+You discard Reindeer, Platypus, Llama, Sheep
+PlayerA discards 4 cards (initial selection)
+PlayerB discards 4 cards (initial selection)
+Move 20 :10:01:00 AM
+PlayerA plays Cougar for 10 and places it in a size-3 enclosure
+PlayerA snaps Aquarium from the display
+The display is replenished with Giant Panda
+Move 25 :10:01:20 AM
+PlayerB plays Horse Whisperer
+PlayerB gains 2 money (Horse Whisperer)
+PlayerB gains 2 money (Horse Whisperer)
+Move 28 :10:01:40 AM
+PlayerB buys Giant Panda from display for 27 and places it in a size-3 enclosure
+PlayerB gains 10 appeal (Giant Panda)
+PlayerB gains 2 conservation (Giant Panda)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "feed_tracker.txt")
+        pa = res["players"]["PlayerA"]
+        pb = res["players"]["PlayerB"]
+        self.assertEqual(pb["sponsors_played"][0]["realized_yield"], "+4 钱 (Money)")
+        feed_types = {(f["type"], f["card"]) for f in pa["opponent_feeds"]}
+        self.assertIn(("discard_feed", "Horse Whisperer"), feed_types)
+        self.assertIn(("display_feed", "Giant Panda"), feed_types)
+        md = parser.render_markdown(res)
+        self.assertIn("实得收益 (Realized Yield)", md)
+        self.assertIn("资敌追踪 (Opponent-Feed Events)", md)
+        self.assertIn("弃牌资敌", md)
+        self.assertIn("翻牌资敌", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

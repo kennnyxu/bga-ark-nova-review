@@ -215,6 +215,26 @@ def score_from_cp(cp: int) -> int:
     return (2 * cp - 14) if cp <= 10 else (6 + 3 * (cp - 10))
 
 
+def compute_card_realized_yield(p: dict[str, Any], card_name: str) -> str:
+    """Aggregate direct logged resource gains attributed to a specific card name."""
+    target = normalize_name(card_name)
+    if not target:
+        return "-"
+    buckets = (
+        ("money_gained_by_source", "钱 (Money)"),
+        ("appeal_sources", "魅力 (Appeal)"),
+        ("conservation_sources", "保育 (Conservation)"),
+        ("reputation_sources", "声望 (Reputation)"),
+        ("xtokens_sources", "X 标记 (X-Token)"),
+    )
+    parts: list[str] = []
+    for field, label in buckets:
+        total = sum(v for k, v in p.get(field, {}).items() if normalize_name(k) == target)
+        if total:
+            parts.append(f"+{total} {label}")
+    return " / ".join(parts) if parts else "-"
+
+
 def normalize_name(name: str) -> str:
     s = name.strip().lower()
     s = s.replace("\u2019", "'").replace("\u2018", "'").replace("-", " ")
@@ -496,6 +516,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
     final_score_lines: list[str] = []
     endgame_triggered = False
     observed_tournament_map: str | None = None
+    last_display_actor: tuple[str, int, int] | None = None
 
     def get_p(pname: str) -> dict[str, Any]:
         if pname not in players:
@@ -575,6 +596,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
 
         if ln == "Starting a new break":
             in_break = True
+            last_display_actor = None
             current_break_income = defaultdict(lambda: defaultdict(int))
             continue
 
@@ -610,9 +632,18 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         # Display replenishment
         m_disp = re.match(r"^The display is replenished with (.+)$", ln)
         if m_disp:
+            caused_by = None
+            if not in_break and last_display_actor is not None and current_move <= last_display_actor[1] + 10:
+                caused_by = last_display_actor[0]
             display_events.append(
-                {"move": current_move, "break": current_break, "cards": split_card_list(m_disp.group(1))}
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "cards": split_card_list(m_disp.group(1)),
+                    "caused_by": caused_by,
+                }
             )
+            last_display_actor = None
             continue
 
         # POV "You ..." lines (always paired with the next player line in BGA logs)
@@ -985,6 +1016,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p["money_spent_by_category"]["animals"] += cost
             p["_run_money"] -= cost
             p["_card_evidence"].add(normalize_name(card_name))
+            if verb == "buys" or "from display" in ln:
+                last_display_actor = (pname, current_move, current_break)
             continue
 
         # Release animal into the wild
@@ -1036,6 +1069,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "from_display": True,
                 }
             )
+            last_display_actor = (pname, current_move, current_break)
             continue
 
         # Coffee token / break trigger
@@ -1130,6 +1164,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "category": cmeta["category"] if cmeta else "unknown",
                 }
             )
+            last_display_actor = (pname, current_move, current_break)
             continue
 
         # Conservation project supported
@@ -1181,6 +1216,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if p["_current_action"] == "Build" and p["_last_building_idx"] is not None:
                 lbl = f"拿展示区牌: {cmeta['name_zh']} ({card_name})" if cmeta else f"拿展示区牌: {card_name}"
                 p["buildings"][p["_last_building_idx"]]["bonuses"].append(lbl)
+            last_display_actor = (pname, current_move, current_break)
             continue
 
         # Sell cards / Pouch cards / Venom / Extra action
@@ -1436,6 +1472,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if nk and nk not in already_detailed and nk not in seen_other:
                 seen_other.add(nk)
                 other_names.append(cname)
+        for sp in p["sponsors_played"]:
+            sp["realized_yield"] = compute_card_realized_yield(p, sp["card"])
         other_mentioned_cards = [db.format_card(c, with_meta=True) for c in other_names]
         result_players[pname] = {
             "name": pname,
@@ -1493,8 +1531,96 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             "break_snapshots": p["break_snapshots"],
             "crossing_events": p["crossing_events"],
             "other_mentioned_cards": other_mentioned_cards,
+            "opponent_feeds": [],
             "action_log": p["action_log"],
         }
+
+    # Compute deterministic Opponent-Feed events (discard-feed & display-reveal-feed) in multiplayer games
+    if len(players) >= 2:
+        for pname, p in players.items():
+            feeds: list[dict[str, Any]] = []
+            seen_feeds: set[tuple[str, str, str, int]] = set()
+            my_discards: list[tuple[str, int, int, str]] = (
+                [(c, 1, initial_discard_move or 0, "起手弃牌 (Initial)") for c in p["initial_hand_discarded"]]
+                + [(c, bd["break"], bd["move"], "休息弃牌 (Break)") for bd in p["break_discards"] for c in bd.get("cards", [])]
+                + [(c, me["break"], me["move"], me["effect"]) for me in p["map_effects"] for c in me.get("cards", [])]
+            )
+            for cname, db_brk, db_mv, d_src in my_discards:
+                ck = normalize_name(cname)
+                if not ck:
+                    continue
+                for opp, op in players.items():
+                    if opp == pname:
+                        continue
+                    for kind_list, key_card in (
+                        (op["animals_played"], "card"),
+                        (op["sponsors_played"], "card"),
+                        (op["projects_supported"], "project"),
+                    ):
+                        for ev in kind_list:
+                            if ev["move"] > db_mv and normalize_name(ev[key_card]) == ck:
+                                sig = ("discard_feed", ck, opp, ev["move"])
+                                if sig in seen_feeds:
+                                    continue
+                                seen_feeds.add(sig)
+                                feeds.append(
+                                    {
+                                        "type": "discard_feed",
+                                        "card": cname,
+                                        "card_label": db.format_card(cname),
+                                        "my_break": db_brk,
+                                        "my_move": db_mv,
+                                        "my_source": d_src,
+                                        "opponent": opp,
+                                        "opp_break": ev["break"],
+                                        "opp_move": ev["move"],
+                                        "opp_yield": compute_card_realized_yield(op, ev[key_card]),
+                                    }
+                                )
+            for de in display_events:
+                if de.get("caused_by") != pname:
+                    continue
+                for rc in de["cards"]:
+                    rk = normalize_name(rc)
+                    if not rk:
+                        continue
+                    for opp, op in players.items():
+                        if opp == pname:
+                            continue
+                        opp_acts: list[tuple[int, int, str]] = []
+                        for ev in op["snaps"]:
+                            if normalize_name(ev["card"]) == rk:
+                                opp_acts.append((ev["break"], ev["move"], "抢牌 (Snap)"))
+                        for ev in op["display_takes"]:
+                            if normalize_name(ev["card"]) == rk:
+                                opp_acts.append((ev["break"], ev["move"], "展示区拿牌 (Take)"))
+                        for ev in op["animals_played"]:
+                            if ev.get("from_display") and normalize_name(ev["card"]) == rk:
+                                opp_acts.append((ev["break"], ev["move"], "展示区直买 (Buy)"))
+                        for ev in op["sponsors_played"]:
+                            if ev.get("from_display") and normalize_name(ev["card"]) == rk:
+                                opp_acts.append((ev["break"], ev["move"], "展示区直买赞助 (Buy)"))
+                        for ob, om, olbl in opp_acts:
+                            if de["move"] < om <= de["move"] + 15:
+                                sig = ("display_feed", rk, opp, om)
+                                if sig in seen_feeds:
+                                    continue
+                                seen_feeds.add(sig)
+                                feeds.append(
+                                    {
+                                        "type": "display_feed",
+                                        "card": rc,
+                                        "card_label": db.format_card(rc),
+                                        "my_break": de["break"],
+                                        "my_move": de["move"],
+                                        "opponent": opp,
+                                        "opp_break": ob,
+                                        "opp_move": om,
+                                        "opp_action": olbl,
+                                        "opp_yield": compute_card_realized_yield(op, rc),
+                                    }
+                                )
+            result_players[pname]["opponent_feeds"] = feeds
 
     # Compute player ranks by final_score descending
     ranked = sorted(
@@ -1718,8 +1844,8 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         # Sponsors played
         out.append("### 4. 打出的赞助商卡 (Sponsors)")
         if p["sponsors_played"]:
-            out.append("| 阶段 | Move | 卡牌 | 强度 | 前置条件 | 最终效果 | 标签 |")
-            out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- |")
+            out.append("| 阶段 | Move | 卡牌 | 强度 | 前置条件 | 最终效果 | 实得收益 (Realized Yield) | 标签 |")
+            out.append("| :---: | :---: | :--- | :---: | :--- | :--- | :--- | :--- |")
             for sp in p["sponsors_played"]:
                 tags = ", ".join(format_tag_bilingual(t) for t in sp["tags"]) if sp["tags"] else "-"
                 req_parts = [format_tag_bilingual(r) for r in sp.get("requirements", [])]
@@ -1729,13 +1855,14 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                     req_parts.append(f"水域 (Water) ×{sp['water']}")
                 reqs = ", ".join(req_parts) if req_parts else "无 (None)"
                 eff = (sp.get("effect") or "-").replace("|", "/")
+                ry = (sp.get("realized_yield") or "-").replace("|", "/")
                 flag = ""
                 cid = str(sp.get("card_id") or "")
                 if cid == "219":
                     flag = " ⚡忽略岩水"
                 elif cid == "263":
                     flag = " ⚡大型动物忽略1条件"
-                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}){flag} | {_fmt_num(sp['strength'])} | {reqs} | {eff} | {tags} |")
+                out.append(f"| B{sp['break']} | M{sp['move']} | {sp['name_zh']} ({sp['card']}){flag} | {_fmt_num(sp['strength'])} | {reqs} | {eff} | {ry} | {tags} |")
         else:
             out.append("- 无")
         out.append("")
@@ -1815,6 +1942,19 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 cstr = f" [{', '.join(d['cards'])}]" if d.get("cards") else ""
                 bd_parts.append(f"B{d['break']} M{d['move']} 弃{d.get('count', len(d.get('cards', [])))}张{cstr}")
             out.append(f"- **休息弃牌明细 (Break Discards)**：{'; '.join(bd_parts)}")
+        if p.get("opponent_feeds"):
+            out.append("- **资敌追踪 (Opponent-Feed Events)**：")
+            for fe in p["opponent_feeds"]:
+                if fe["type"] == "discard_feed":
+                    out.append(
+                        f"  - 弃牌资敌 (Discard → Opponent)：B{fe['my_break']} M{fe['my_move']} {fe['my_source']}弃 **{fe['card_label']}**"
+                        f" → 对手 `{fe['opponent']}` B{fe['opp_break']} M{fe['opp_move']} 打出（直接产出：{fe['opp_yield']}）"
+                    )
+                else:
+                    out.append(
+                        f"  - 翻牌资敌 (Display Reveal → Opponent)：B{fe['my_break']} M{fe['my_move']} 翻出 **{fe['card_label']}**"
+                        f" → 对手 `{fe['opponent']}` B{fe['opp_break']} M{fe['opp_move']} {fe['opp_action']}（直接产出：{fe['opp_yield']}）"
+                    )
         out.append("")
 
         # Buildings & Placement / Map Bonuses

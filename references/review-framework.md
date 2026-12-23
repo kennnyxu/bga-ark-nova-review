@@ -56,4 +56,5 @@ Always end with **3 concrete, specific improvements** tied to actual Move number
 When reviewing a lost multiplayer game using `### 输局差距诊断`:
 - **Appeal deficit vs Conservation deficit**: Remember 1 CP ≈ 3 Appeal above 10 CP.
 - **Tempo & Engine deficit**: Compare `首次升级 Break`, `赞助转化率`, `休息累计现金`, `抢牌次数`, `终局计分卡得分`, and `X 标记利用率`.
+- **Impact Magnitude Gate & Opponent-Feed Attribution**: Inspect `实得收益 (Realized Yield)` in the Sponsors table and `资敌追踪 (Opponent-Feed Events)` (discard-to-opponent and display-reveal-to-opponent) to separate **high-impact early feeds / engine misses** from low-swing endgame micro-plays. Always compare a move's realistic swing `|Δ|` against `loss_gap.score_diff` before calling it a primary cause of loss.
 - **Batch loss patterns**: Across 5+ losses, prioritize fixing the single largest recurring negative delta shown in `## 输局共性诊断` before optimizing rare edge cases, always enriching cited cards from `data/cards_db.json`.
