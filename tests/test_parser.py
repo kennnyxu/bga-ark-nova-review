@@ -489,6 +489,69 @@ End of game
         self.assertIn("Designer Zoo", " ".join(pa["scoring_cards_discarded"]))
         self.assertIn("Architectural Zoo", " ".join(pa["scoring_cards_kept"]))
 
+    def test_tournament_map_t1_and_other_mentioned_cards(self) -> None:
+        log = """Replay Ark Nova #900000050
+Game log
+Move 1 :10:00:00 AM
+PlayerA snaps Aquarium from the display
+PlayerA takes Guineafowl Puffer in reputation range from the display
+Move 2 :10:00:10 AM
+You discard Cougar
+PlayerA discards 1 card during break
+Move 3 :10:00:20 AM
+You discard Medical Breakthrough for Map T1 effect
+PlayerA discards 1 card for Map T1 effect
+PlayerB discards 1 card for Map T1 effect
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "map_t1.txt")
+        pa = res["players"]["PlayerA"]
+        pb = res["players"]["PlayerB"]
+        self.assertEqual(pa["map"], "Map T1")
+        self.assertEqual(pa["map_zh"], "锦标赛地图1")
+        self.assertEqual(pb["map"], "Map T1")
+        other_joined = "\n".join(pa["other_mentioned_cards"])
+        self.assertIn("美洲狮 (Cougar)", other_joined)
+        self.assertIn("水族馆 (Aquarium)", other_joined)
+        self.assertIn("白点叉鼻鲀 (Guineafowl Puffer)", other_joined)
+        self.assertIn("医学突破 (Medical Breakthrough)", other_joined)
+        md = parser.render_markdown(res, target_player="PlayerA")
+        self.assertIn("### 8. 本局其他提及卡牌元数据速查 (Other Mentioned Cards)", md)
+
+    def test_crossing_math_and_break_snapshots(self) -> None:
+        self.assertEqual(parser.score_from_cp(0), -14)
+        self.assertEqual(parser.score_from_cp(10), 6)
+        self.assertEqual(parser.score_from_cp(24), 48)
+        self.assertEqual(parser.score_from_cp(25), 51)
+        log = """Replay Ark Nova #900000051
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 1
+DemoPlayer gains 70 appeal (Demo)
+DemoPlayer gains 12 conservation (Demo)
+Starting a new break
+DemoPlayer gains 10 money (appeal income)
+End of the break
+Move 2 :10:01:00 AM
+DemoPlayer gains 6 appeal (Demo)
+DemoPlayer gains 5 conservation (Demo)
+DemoPlayer has 76 and scores 27 for having 17. DemoPlayer scores 103.
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "crossing.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(len(p["break_snapshots"]), 1)
+        snap = p["break_snapshots"][0]
+        self.assertEqual(snap["money"], 35)
+        self.assertEqual(snap["appeal"], 70)
+        self.assertEqual(snap["cp"], 12)
+        self.assertEqual(snap["score"], 82)
+        self.assertTrue(any(ev["crossed"] and ev["score"] == 103 for ev in p["crossing_events"]))
+        md = parser.render_markdown(res)
+        self.assertIn("阶段资源与撞线轨迹表", md)
+        self.assertIn("终局撞线验算轨迹", md)
+        self.assertIn("🏁撞线", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

@@ -76,6 +76,9 @@ python scripts/parse_bga_log.py path/to/BGA_logs --sync-downloads --player YourB
 
 # 4. 导出机器可读 JSON（含完整 loss_gap 字段，方便二次统计/画图）
 python scripts/parse_bga_log.py path/to/arknova_900000002.txt --player YourBGAName --format json --out report.json
+
+# 5. 按需查询任意卡牌的完整双语四要素（无需手写脚本）
+python scripts/parse_bga_log.py --lookup "Cougar,Science Museum"
 ```
 
 #### 方式 B：作为 AI Agent Skill 使用（强烈推荐）
@@ -100,18 +103,18 @@ python scripts/install_skill.py
 ### 输局差距诊断（你：`DemoPlayer` 第 2 名 vs 本局冠军：`ChampPlayer`）
 | 指标 | 你 | 冠军 | 差值（你 - 冠军） |
 | :--- | :---: | :---: | :---: |
-| 总分 | 70 | 108 | -38 |
-| 魅力值 | 48 | 72 | -24 |
-| 保育点 | 14 | 20 | -6 |
-| 总行动数 | 7 | 7 | 0 |
-| 其中 X 行动数 | 1 | 0 | +1 |
-| 首次升级 Break | 2 | 1 | +1 |
-| 升级卡总数 | 1 | 2 | -1 |
-| 打出动物数 | 2 | 2 | 0 |
-| 打出赞助数 | 1 | 2 | -1 |
-| 支持保育项目数 | 1 | 2 | -1 |
-| 捐款获得保育 | 0 | 1 | -1 |
-| 休息累计现金收入 | 48 | 72 | -24 |
+| 总分 (Score) | 70 | 108 | -38 |
+| 魅力 (Appeal) | 48 | 72 | -24 |
+| 保育 (Conservation) | 14 | 20 | -6 |
+| 总行动数 (Actions) | 7 | 7 | 0 |
+| 其中 X 行动 (X-Actions) | 1 | 0 | +1 |
+| 首次升级 (First Upgrade Break) | 2 | 1 | +1 |
+| 升级卡总数 (Upgrades) | 1 | 2 | -1 |
+| 打出动物数 (Animals) | 2 | 2 | 0 |
+| 打出赞助数 (Sponsors) | 1 | 2 | -1 |
+| 支持保育项目 (Projects) | 1 | 2 | -1 |
+| 捐款保育 (Donation CP) | 0 | 1 | -1 |
+| 休息累计现金 (Break Income) | 48 | 72 | -24 |
 ```
 
 多局汇总会自动输出 **「输局共性诊断」** 与 **低胜率地图**：
@@ -152,7 +155,7 @@ bga-ark-nova-review/
 │   └── cards_db.json            # 编译后的卡牌与地图数据库（292 卡 + 25 图）
 └── tests/
     ├── fixtures/                # 脱敏的 Solo 与 2P 多人测试日志样本
-    ├── test_parser.py           # Python 单元测试（18 项用例含零隐私泄露检查）
+    ├── test_parser.py           # Python 单元测试（20 项用例含零隐私泄露检查）
     └── test_bookmarklets.mjs    # Node.js 书签测试（8 项用例含真机 DOM 规则校验）
 ```
 
@@ -164,7 +167,7 @@ bga-ark-nova-review/
 # 重新编译 bookmarklets/install.html（自动用 Node.js 校验单行语法）
 python scripts/build_bookmarklets.py
 
-# 运行 Python 单元测试（18 项）
+# 运行 Python 单元测试（20 项）
 python -m unittest discover -s tests -v
 
 # 运行 Node.js 书签逻辑测试（8 项）

@@ -210,6 +210,11 @@ def _fmt_num(val: Any) -> str:
     return "?" if val is None else str(val)
 
 
+def score_from_cp(cp: int) -> int:
+    """Exact Ark Nova BGA conservation-point score contribution (crossing threshold = 100)."""
+    return (2 * cp - 14) if cp <= 10 else (6 + 3 * (cp - 10))
+
+
 def normalize_name(name: str) -> str:
     s = name.strip().lower()
     s = s.replace("\u2019", "'").replace("\u2018", "'").replace("-", " ")
@@ -368,8 +373,8 @@ class CardDB:
         return label
 
     def lookup_map(self, map_str: str) -> dict[str, Any] | None:
-        # e.g. "Map 2a" -> "m2a", "Map 5" -> "m5", "Map 0" -> "m0"
-        m = re.search(r"map\s*(\d+[a-z]?)", map_str, re.I)
+        # e.g. "Map 2a" -> "m2a", "Map 5" -> "m5", "Map 0" -> "m0", "Map T1" -> "mt1"
+        m = re.search(r"map\s*(t\d+|\d+[a-z]?)", map_str, re.I)
         if not m:
             return None
         key = "m" + m.group(1).lower()
@@ -429,6 +434,13 @@ def new_player_state(name: str) -> dict[str, Any]:
         "money_gained_by_source": Counter(),
         "money_spent_by_category": Counter(),
         "break_incomes": [],
+        "break_snapshots": [],
+        "crossing_events": [],
+        "_run_money": 25,
+        "_run_rep": 1,
+        "_run_x": 0,
+        "_run_appeal": 0,
+        "_run_cp": 0,
         "_turn_has_chosen": False,
         "_current_action": None,
         "_last_building_idx": None,
@@ -482,11 +494,33 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
     display_events: list[dict[str, Any]] = []
     is_solo = False
     final_score_lines: list[str] = []
+    endgame_triggered = False
+    observed_tournament_map: str | None = None
 
     def get_p(pname: str) -> dict[str, Any]:
         if pname not in players:
             players[pname] = new_player_state(pname)
         return players[pname]
+
+    def record_crossing_if_near(pname: str, event_desc: str) -> None:
+        nonlocal endgame_triggered
+        p = get_p(pname)
+        sc = p["_run_appeal"] + score_from_cp(p["_run_cp"])
+        if sc >= 85 or endgame_triggered:
+            crossed = sc >= 100
+            if crossed and not endgame_triggered:
+                endgame_triggered = True
+            p["crossing_events"].append(
+                {
+                    "move": current_move,
+                    "break": current_break,
+                    "event": event_desc,
+                    "appeal": p["_run_appeal"],
+                    "cp": p["_run_cp"],
+                    "score": sc,
+                    "crossed": crossed,
+                }
+            )
 
     def pop_matching_you(
         queue: list[dict[str, Any]],
@@ -555,6 +589,20 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                         "total_money": sum(v for k, v in inc.items() if k.endswith("_money")),
                     }
                 )
+            for pname, ps in players.items():
+                sc = ps["_run_appeal"] + score_from_cp(ps["_run_cp"])
+                ps["break_snapshots"].append(
+                    {
+                        "break": current_break,
+                        "move": current_move,
+                        "money": ps["_run_money"],
+                        "rep": ps["_run_rep"],
+                        "x": ps["_run_x"],
+                        "appeal": ps["_run_appeal"],
+                        "cp": ps["_run_cp"],
+                        "score": sc,
+                    }
+                )
             breaks_timeline.append({"break": current_break, "end_move": current_move, "time": current_time})
             current_break += 1
             continue
@@ -621,6 +669,20 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         m_you_adapt_disc = re.match(r"^You discard (.+) for adapt effect$", ln)
         if m_you_adapt_disc:
             pending_you_discards.append({"type": "adapt_scoring", "cards": split_card_list(m_you_adapt_disc.group(1)), "move": current_move})
+            continue
+
+        m_you_map_t_disc = re.match(r"^You discard (.+?) for (Map T\d+) effect$", ln, re.I)
+        if m_you_map_t_disc:
+            map_tag = "Map " + m_you_map_t_disc.group(2).split()[-1].upper()
+            observed_tournament_map = observed_tournament_map or map_tag
+            pending_you_discards.append(
+                {
+                    "type": "map_t_disc",
+                    "cards": split_card_list(m_you_map_t_disc.group(1)),
+                    "map_tag": map_tag,
+                    "move": current_move,
+                }
+            )
             continue
 
         m_you_disc = re.match(r"^You discard (.+)$", ln)
@@ -787,6 +849,22 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p["break_discards"].append({"move": current_move, "break": current_break, "count": int(m_brk_disc.group(2)), "cards": cards})
             continue
 
+        # Tournament map discard effect (e.g. Map T1)
+        m_map_t_disc = re.match(r"^(.+?) discards (\d+) cards? for (Map T\d+) effect$", ln, re.I)
+        if m_map_t_disc:
+            pname = m_map_t_disc.group(1)
+            map_tag = "Map " + m_map_t_disc.group(3).split()[-1].upper()
+            observed_tournament_map = observed_tournament_map or map_tag
+            p = get_p(pname)
+            if p["map"] is None:
+                p["map"] = map_tag
+            ev = pop_matching_you(pending_you_discards, ("map_t_disc",), pname)
+            cards = ev["cards"] if ev else []
+            p["map_effects"].append(
+                {"move": current_move, "break": current_break, "effect": f"{map_tag} 弃牌触发特效", "cards": cards}
+            )
+            continue
+
         # Scoring card discard
         m_sc_disc = re.match(r"^(.+?) discards (\d+) scoring card(?:\(s\) for adapt effect)?$", ln)
         if m_sc_disc:
@@ -905,6 +983,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 }
             )
             p["money_spent_by_category"]["animals"] += cost
+            p["_run_money"] -= cost
             p["_card_evidence"].add(normalize_name(card_name))
             continue
 
@@ -919,7 +998,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             appeal_lost = int(m_rel.group(3)) if m_rel.group(3) else 0
             freed_enc = m_rel.group(4).strip() if m_rel.group(4) else None
             cmeta = db.lookup(card_name)
-            get_p(pname)["animals_released"].append(
+            p = get_p(pname)
+            p["animals_released"].append(
                 {
                     "move": current_move,
                     "break": current_break,
@@ -929,6 +1009,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "freed_enclosure": freed_enc,
                 }
             )
+            if appeal_lost:
+                p["_run_appeal"] -= appeal_lost
+                record_crossing_if_near(pname, f"-{appeal_lost} 魅力 (放生 {card_name})")
             continue
 
         # Buy sponsor from display (without "and places it in" or "conservation project")
@@ -1016,11 +1099,21 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 )
             continue
 
-        # Pay money for buying sponsor card (e.g. Build/effect or display)
-        m_pay_spon = re.match(r"^(.+?) pays (\d+) money for buying sponsor card$", ln)
+        # Pay money for buying sponsor card (e.g. Build/effect or display/reputation range)
+        m_pay_spon = re.match(r"^(.+?) pays (\d+) money for (?:buying sponsor card|playing sponsor from reputation range)$", ln)
         if m_pay_spon:
             p = get_p(m_pay_spon.group(1))
-            p["money_spent_by_category"]["sponsor_buy"] += int(m_pay_spon.group(2))
+            amt = int(m_pay_spon.group(2))
+            p["money_spent_by_category"]["sponsor_buy"] += amt
+            p["_run_money"] -= amt
+            continue
+
+        # Direct money transfer between players (e.g. Pilfering / Shark Attack / donation compensation)
+        m_give = re.match(r"^(.+?) gives (\d+) money to (.+)$", ln)
+        if m_give and m_give.group(1) in players and m_give.group(3).strip() in players:
+            amt = int(m_give.group(2))
+            players[m_give.group(1)]["_run_money"] -= amt
+            players[m_give.group(3).strip()]["_run_money"] += amt
             continue
 
         # Snap card
@@ -1096,6 +1189,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             pname, cnt, amt = m_sell.group(1), int(m_sell.group(2)), int(m_sell.group(3))
             p = get_p(pname)
             p["money_gained_by_source"]["sell_cards"] += amt
+            p["_run_money"] += amt
             if p["map"] is None and cnt == 1 and amt == 3:
                 p["map"] = "Map 4a"
             while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
@@ -1110,6 +1204,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             pname, amt = m_pouch.group(1), int(m_pouch.group(3))
             p = get_p(pname)
             p["appeal_sources"]["pouch"] += amt
+            p["_run_appeal"] += amt
+            record_crossing_if_near(pname, f"+{amt} 魅力 (育儿袋 Pouch)")
             while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
                 pending_you_evidence.pop(0)
             if pending_you_evidence and pending_you_evidence[0]["move"] == current_move:
@@ -1119,7 +1215,10 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
 
         m_venom = re.match(r"^(.+?) pays (\d+) money for Venom$", ln, re.I)
         if m_venom:
-            get_p(m_venom.group(1))["money_spent_by_category"]["venom"] += int(m_venom.group(2))
+            p = get_p(m_venom.group(1))
+            amt = int(m_venom.group(2))
+            p["money_spent_by_category"]["venom"] += amt
+            p["_run_money"] -= amt
             continue
 
         m_extra = re.match(r"^(.+?) gets an extra action(?:\s*\((.+)\))?$", ln, re.I)
@@ -1134,6 +1233,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p = get_p(pname)
             p["donations"].append({"move": current_move, "break": current_break, "cost": 0, "cp": cp})
             p["conservation_sources"]["donation"] += cp
+            p["_run_cp"] += cp
+            record_crossing_if_near(pname, f"+{cp} 保育 (免费捐款)")
             continue
 
         m_don = re.match(r"^(.+?) donates (\d+) money to get (\d+) conservation$", ln)
@@ -1142,7 +1243,10 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p = get_p(pname)
             p["donations"].append({"move": current_move, "break": current_break, "cost": cost, "cp": cp})
             p["money_spent_by_category"]["donations"] += cost
+            p["_run_money"] -= cost
             p["conservation_sources"]["donation"] += cp
+            p["_run_cp"] += cp
+            record_crossing_if_near(pname, f"+{cp} 保育 (捐款)")
             continue
 
         # Building (paid)
@@ -1153,6 +1257,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p["buildings"].append({"move": current_move, "break": current_break, "what": what, "cost": cost, "bonuses": []})
             p["_last_building_idx"] = len(p["buildings"]) - 1
             p["money_spent_by_category"]["build"] += cost
+            p["_run_money"] -= cost
             continue
 
         # Free building
@@ -1168,7 +1273,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         m_xspend = re.match(r"^(.+?) pays (\d+) xtokens? for increasing card strength$", ln)
         if m_xspend:
             p = get_p(m_xspend.group(1))
-            p["xtokens_spent"] += int(m_xspend.group(2))
+            amt = int(m_xspend.group(2))
+            p["xtokens_spent"] += amt
+            p["_run_x"] -= amt
             continue
 
         # Gains (money, xtoken, appeal, conservation, reputation)
@@ -1178,6 +1285,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p = get_p(pname)
             if res == "money":
                 p["money_gained_by_source"][src] += amt
+                p["_run_money"] += amt
                 if src.lower() == "break":
                     p["break_triggers"] += 1
                 if in_break:
@@ -1185,17 +1293,23 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             elif res.startswith("xtoken"):
                 p["xtokens_gained"] += amt
                 p["xtokens_sources"][src] += amt
+                p["_run_x"] += amt
                 if in_break:
                     current_break_income[pname][f"{src}_xtoken"] += amt
             elif res == "appeal":
                 p["appeal_sources"][src] += amt
+                p["_run_appeal"] += amt
+                record_crossing_if_near(pname, f"+{amt} 魅力 ({src})")
             elif res == "conservation":
                 p["conservation_sources"][src] += amt
+                p["_run_cp"] += amt
                 p["_card_evidence"].add(normalize_name(src))
+                record_crossing_if_near(pname, f"+{amt} 保育 ({src})")
                 if in_break:
                     current_break_income[pname][f"{src}_cp"] += amt
             elif res == "reputation":
                 p["reputation_sources"][src] += amt
+                p["_run_rep"] += amt
             # Attach placement / map quarter / full-map bonuses to the most recent building in this turn
             if p["_last_building_idx"] is not None and not in_break and any(
                 k in src.lower() for k in ("placement bonus", "quarter bonus", "map ", "filling the map")
@@ -1284,6 +1398,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 later_draws = p["scoring_cards_drawn"][2:]
                 p["scoring_cards_drawn"] = list(initial_scoring_pools[s_idx]) + later_draws
 
+    if observed_tournament_map:
+        for ps in players.values():
+            if ps["map"] is None:
+                ps["map"] = observed_tournament_map
+
     # Convert Counters / defaultdicts for JSON serialization
     result_players: dict[str, Any] = {}
     for pname, p in players.items():
@@ -1295,6 +1414,29 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         map_info = db.lookup_map(p["map"]) if p["map"] else None
         ignore_sources = detect_ignore_condition_sources(map_info, p["sponsors_played"])
         kept_scoring = [c for c in p["scoring_cards_drawn"] if c not in p["scoring_cards_discarded"]]
+        already_detailed = {
+            normalize_name(c)
+            for c in (
+                list(p["initial_hand_drawn"])
+                + list(p["scoring_cards_drawn"])
+                + [a["card"] for a in p["animals_played"]]
+                + [s["card"] for s in p["sponsors_played"]]
+            )
+        }
+        other_names: list[str] = []
+        seen_other: set[str] = set()
+        raw_other_candidates: list[str] = (
+            [s["card"] for s in p["snaps"]]
+            + [d["card"] for d in p["display_takes"]]
+            + [c for bd in p["break_discards"] for c in bd.get("cards", [])]
+            + [c for me in p["map_effects"] for c in me.get("cards", [])]
+        )
+        for cname in raw_other_candidates:
+            nk = normalize_name(cname)
+            if nk and nk not in already_detailed and nk not in seen_other:
+                seen_other.add(nk)
+                other_names.append(cname)
+        other_mentioned_cards = [db.format_card(c, with_meta=True) for c in other_names]
         result_players[pname] = {
             "name": pname,
             "map": p["map"],
@@ -1348,6 +1490,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             "money_gained_by_source": dict(p["money_gained_by_source"]),
             "money_spent_by_category": dict(p["money_spent_by_category"]),
             "break_incomes": p["break_incomes"],
+            "break_snapshots": p["break_snapshots"],
+            "crossing_events": p["crossing_events"],
+            "other_mentioned_cards": other_mentioned_cards,
             "action_log": p["action_log"],
         }
 
@@ -1537,14 +1682,38 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             out.append("")
 
         # Economy per break
-        if p["break_incomes"]:
+        if p["break_incomes"] or p.get("break_snapshots"):
             out.append("### 3. 每次休息（Break）经济产出")
-            out.append("| Break | Move | 总现金收入 | 收入明细 |")
-            out.append("| :---: | :---: | :---: | :--- |")
-            for bi in p["break_incomes"]:
-                detail = ", ".join(f"{k}:{v}" for k, v in bi["income"].items())
-                out.append(f"| Break {bi['break']} | M{bi['move']} | {bi['total_money']} | {detail} |")
-            out.append("")
+            if p["break_incomes"]:
+                out.append("| Break | Move | 总现金收入 | 收入明细 |")
+                out.append("| :---: | :---: | :---: | :--- |")
+                for bi in p["break_incomes"]:
+                    detail = ", ".join(f"{k}:{v}" for k, v in bi["income"].items())
+                    out.append(f"| Break {bi['break']} | M{bi['move']} | {bi['total_money']} | {detail} |")
+                out.append("")
+            if p.get("break_snapshots"):
+                out.append("**阶段资源与撞线轨迹表 (Break Resource & Crossing Snapshots)**")
+                out.append("| 节点 | Move | 现金 (Money) | 声望 (Rep) | X 标记 | 魅力 (Appeal) | 保育 (CP) | 实时总分 (Score) |")
+                out.append("| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+                for bs in p["break_snapshots"]:
+                    out.append(
+                        f"| Break {bs['break']} | M{bs['move']} | {bs['money']} | {bs['rep']} | {bs['x']} | "
+                        f"{bs['appeal']} | {bs['cp']} | {bs['score']} |"
+                    )
+                if p.get("final_score") is not None:
+                    out.append(
+                        f"| 终局 (Final) | End | - | - | - | "
+                        f"{_fmt_num(p['appeal_final'])} | {_fmt_num(p['conservation_final'])} | {_fmt_num(p['final_score'])} |"
+                    )
+                out.append("")
+            if p.get("crossing_events"):
+                out.append("**终局撞线验算轨迹 (Endgame Crossing Math, 撞线线 = 100)**")
+                for ce in p["crossing_events"][-12:]:
+                    flag = " 🏁撞线" if ce["crossed"] else ""
+                    out.append(
+                        f"- B{ce['break']} M{ce['move']}: {ce['event']} → 魅力 {ce['appeal']} / 保育 {ce['cp']} / 总分 {ce['score']}{flag}"
+                    )
+                out.append("")
 
         # Sponsors played
         out.append("### 4. 打出的赞助商卡 (Sponsors)")
@@ -1658,6 +1827,12 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 cost_s = f"{b['cost']}" if b.get("cost", 0) > 0 else f"免费 ({b.get('source', 'free')})"
                 bonuses_s = "；".join(b.get("bonuses") or []) or "-"
                 out.append(f"| B{b['break']} | M{b['move']} | {bname} | {cost_s} | {bonuses_s} |")
+            out.append("")
+
+        if p.get("other_mentioned_cards"):
+            out.append("### 8. 本局其他提及卡牌元数据速查 (Other Mentioned Cards)")
+            for card_line in p["other_mentioned_cards"]:
+                out.append(f"- {card_line}")
             out.append("")
 
     return "\n".join(out)
@@ -1802,11 +1977,15 @@ def sync_from_downloads(dest_dir: Path, downloads_dir: Path | None = None) -> li
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Parse BGA Ark Nova replay text logs.")
-    parser.add_argument("input_path", help="Path to a .txt log file, directory of .txt files, or '-' for stdin")
+    parser.add_argument("input_path", nargs="?", help="Path to a .txt log file, directory of .txt files, or '-' for stdin")
     parser.add_argument("--player", help="Filter output to a specific player name")
     parser.add_argument("--format", choices=["md", "json"], default="md", help="Output format")
     parser.add_argument("--db", help="Path to cards_db.json")
     parser.add_argument("--out", help="Optional output file path")
+    parser.add_argument(
+        "--lookup",
+        help="Comma-separated card names to look up in cards_db.json with full bilingual metadata",
+    )
     parser.add_argument(
         "--sync-downloads",
         action="store_true",
@@ -1821,6 +2000,15 @@ def main() -> None:
         sys.exit(1)
 
     db = CardDB(db_path)
+
+    if args.lookup:
+        sys.stdout.reconfigure(encoding="utf-8")
+        for cname in split_card_list(args.lookup):
+            print(db.format_card(cname, with_meta=True))
+        if not args.input_path:
+            return
+    elif not args.input_path:
+        parser.error("Provide input_path or --lookup.")
 
     if args.input_path == "-":
         text = sys.stdin.read()
