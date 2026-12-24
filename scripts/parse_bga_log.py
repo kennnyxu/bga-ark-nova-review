@@ -393,12 +393,17 @@ class CardDB:
         return label
 
     def lookup_map(self, map_str: str) -> dict[str, Any] | None:
-        # e.g. "Map 2a" -> "m2a", "Map 5" -> "m5", "Map 0" -> "m0", "Map T1" -> "mt1"
-        m = re.search(r"map\s*(t\d+|\d+[a-z]?)", map_str, re.I)
+        # e.g. "Map 2a" -> "m2a", "Map 5" -> "m5", "Map 0" -> "m0", "Map A" -> "mA", "Map T1" -> "mt1"
+        m = re.search(r"map\s*(t\d+|\d+[a-z]?|[a-z])\b", map_str, re.I)
         if not m:
             return None
         key = "m" + m.group(1).lower()
-        return self.maps.get(key)
+        if key in self.maps:
+            return self.maps[key]
+        for k, v in self.maps.items():
+            if k.lower() == key:
+                return v
+        return None
 
 
 def split_card_list(raw: str) -> list[str]:
@@ -1228,6 +1233,12 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p["_run_money"] += amt
             if p["map"] is None and cnt == 1 and amt == 3:
                 p["map"] = "Map 4a"
+            if (
+                p["_current_action"] == "Sponsors"
+                and p["sponsors_played"]
+                and 0 <= current_move - p["sponsors_played"][-1]["move"] <= 6
+            ):
+                p["sponsors_played"][-1].setdefault("extra_yields", []).append(f"卖牌 +{amt} 钱 (Money)")
             while pending_you_evidence and pending_you_evidence[0]["move"] < current_move:
                 pending_you_evidence.pop(0)
             if pending_you_evidence and pending_you_evidence[0]["move"] == current_move:
@@ -1472,8 +1483,30 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if nk and nk not in already_detailed and nk not in seen_other:
                 seen_other.add(nk)
                 other_names.append(cname)
-        for sp in p["sponsors_played"]:
-            sp["realized_yield"] = compute_card_realized_yield(p, sp["card"])
+        for idx, sp in enumerate(p["sponsors_played"]):
+            base_yield = compute_card_realized_yield(p, sp["card"])
+            parts = [] if base_yield == "-" else [base_yield]
+            for ey in sp.get("extra_yields", []):
+                if ey not in parts:
+                    parts.append(ey)
+            next_sp_move = (
+                p["sponsors_played"][idx + 1]["move"]
+                if idx + 1 < len(p["sponsors_played"])
+                else sp["move"] + 6
+            )
+            upper_mv = min(sp["move"] + 5, next_sp_move - 1)
+            for b in p["buildings"]:
+                if (
+                    sp["move"] <= b["move"] <= upper_mv
+                    and b.get("cost") == 0
+                    and b.get("bonuses")
+                    and (b.get("source") in ("free", None) or "unique" in (b.get("building") or "").lower())
+                ):
+                    for bn in b["bonuses"]:
+                        lbl = f"放置: {bn}"
+                        if lbl not in parts:
+                            parts.append(lbl)
+            sp["realized_yield"] = " / ".join(parts) if parts else "-"
         other_mentioned_cards = [db.format_card(c, with_meta=True) for c in other_names]
         result_players[pname] = {
             "name": pname,
