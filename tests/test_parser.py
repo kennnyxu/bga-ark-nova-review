@@ -542,6 +542,7 @@ End of game
         p = res["players"]["DemoPlayer"]
         self.assertEqual(len(p["break_snapshots"]), 1)
         snap = p["break_snapshots"][0]
+        self.assertEqual(snap["pre_break_money"], 25)
         self.assertEqual(snap["money"], 35)
         self.assertEqual(snap["appeal"], 70)
         self.assertEqual(snap["cp"], 12)
@@ -549,8 +550,16 @@ End of game
         self.assertTrue(any(ev["crossed"] and ev["score"] == 103 for ev in p["crossing_events"]))
         md = parser.render_markdown(res)
         self.assertIn("阶段资源与撞线轨迹表", md)
+        self.assertIn("25 → 35", md)
         self.assertIn("终局撞线验算轨迹", md)
         self.assertIn("🏁撞线", md)
+        # Verify Breeding Program exact CP rule + Squirrel Monkey / Victory Column aliases
+        primate_fmt = self.db.format_card("Primate breeding program", with_meta=True)
+        self.assertIn("每槽固定 2 保育 (CP)", primate_fmt)
+        self.assertIsNotNone(self.db.lookup("Ecuadorian Squirrel Monkey"))
+        self.assertEqual(self.db.lookup("Ecuadorian Squirrel Monkey")["name_zh"], "厄瓜多尔松鼠猴")
+        self.assertIsNotNone(self.db.lookup("Victory Column"))
+        self.assertEqual(self.db.lookup("Victory Column")["name_zh"], "吉祥物雕塑")
 
     def test_opponent_feed_tracker_and_sponsor_realized_yield(self) -> None:
         log = """Replay Ark Nova #900000052

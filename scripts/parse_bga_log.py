@@ -31,6 +31,8 @@ BGA_CARD_ALIASES: dict[str, str] = {
     "llama": "lama",
     "coquerel s sifaka": "coquerels sifaka",
     "mediterranean rainbow wrasse": "mediterranean rainbow",
+    "ecuadorian squirrel monkey": "ecuadorian squirell monkey",
+    "victory column": "mascot statue",
 }
 
 ACTION_CARD_BILINGUAL: dict[str, str] = {
@@ -304,7 +306,17 @@ def format_card_effect(c: dict[str, Any]) -> str:
         return clean_effect_text(c.get("desc_zh") or c.get("desc_en") or "-")
     if cat == "project":
         tag = c.get("tag")
-        return f"保育项目 (Conservation Project): {format_tag_bilingual(tag) if tag else '-'}"
+        tag_lbl = format_tag_bilingual(tag) if tag else "-"
+        ptype = (c.get("project_type") or "").upper()
+        if ptype == "BREED":
+            return f"繁育计划 (Breeding): {tag_lbl}｜每槽固定 2 保育 (CP) + 2/1/0 声望 (Rep)（需 1 只对应物种动物 + 同大洲合作园）"
+        if ptype == "RELEASE":
+            return f"放生项目 (Release): {tag_lbl}｜放生 4-5/3/1-2 格动物得 5/4/3 保育 (CP)"
+        if ptype == "BASE":
+            return f"基础保育项目 (Base): {tag_lbl}｜1/2/3 号槽 5/4/2 或 5/3/2 保育 (CP)"
+        if ptype == "NORMAL":
+            return f"手牌保育项目 (Normal): {tag_lbl}｜1/2/3 号槽 4/3/2 保育 (CP)"
+        return f"保育项目 (Conservation Project): {tag_lbl}"
     return "-"
 
 
@@ -603,6 +615,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             in_break = True
             last_display_actor = None
             current_break_income = defaultdict(lambda: defaultdict(int))
+            for ps in players.values():
+                ps["_pre_break_money"] = ps["_run_money"]
             continue
 
         if ln == "End of the break":
@@ -622,6 +636,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     {
                         "break": current_break,
                         "move": current_move,
+                        "pre_break_money": ps.get("_pre_break_money", ps["_run_money"]),
                         "money": ps["_run_money"],
                         "rep": ps["_run_rep"],
                         "x": ps["_run_x"],
@@ -1852,11 +1867,12 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 out.append("")
             if p.get("break_snapshots"):
                 out.append("**阶段资源与撞线轨迹表 (Break Resource & Crossing Snapshots)**")
-                out.append("| 节点 | Move | 现金 (Money) | 声望 (Rep) | X 标记 | 魅力 (Appeal) | 保育 (CP) | 实时总分 (Score) |")
+                out.append("| 节点 | Move | 现金 休息前→后 (Money) | 声望 (Rep) | X 标记 | 魅力 (Appeal) | 保育 (CP) | 实时总分 (Score) |")
                 out.append("| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
                 for bs in p["break_snapshots"]:
+                    pre_m = bs.get("pre_break_money", bs["money"])
                     out.append(
-                        f"| Break {bs['break']} | M{bs['move']} | {bs['money']} | {bs['rep']} | {bs['x']} | "
+                        f"| Break {bs['break']} | M{bs['move']} | {pre_m} → {bs['money']} | {bs['rep']} | {bs['x']} | "
                         f"{bs['appeal']} | {bs['cp']} | {bs['score']} |"
                     )
                 if p.get("final_score") is not None:
