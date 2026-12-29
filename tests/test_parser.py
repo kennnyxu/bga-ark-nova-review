@@ -601,6 +601,280 @@ End of game
         self.assertIn("弃牌资敌", md)
         self.assertIn("翻牌资敌", md)
 
+    def test_map_coverage_remaining_hexes_and_empty_enclosures(self) -> None:
+        # Map A starts with 4 covered hexes (size-3 enclosure + kiosk)
+        log_ma = """Replay Ark Nova #900000060
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map A
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card BuildI with strength 5
+DemoPlayer pays 4 for building a size-2 enclosure
+DemoPlayer places action card Build at position 1 (finishing action)
+Move 3 :10:00:20 AM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays Cougar for 10 and places it in a size-3 enclosure
+DemoPlayer places action card Animals at position 1 (finishing action)
+Move 4 :10:00:30 AM
+DemoPlayer plays Underwater Tunnel
+DemoPlayer adds the underwater tunnel for free
+DemoPlayer plays Conference On Australia
+DemoPlayer increase the size of a a size-2 enclosure
+DemoPlayer releases Cougar into the wild and loses 5 appeal and frees a size-3 enclosure
+End of game
+"""
+        res_ma = parser.parse_single_log(log_ma, self.db, "ma_cov.txt")
+        p_ma = res_ma["players"]["DemoPlayer"]
+        mc_ma = p_ma["map_coverage"]
+        self.assertEqual(mc_ma["total_buildable_hexes"], 42)
+        self.assertEqual(mc_ma["starting_covered_hexes"], 4)
+        # size-2 (2) + underwater tunnel (0) + Conference On Australia enlargement (1) = 3 built
+        self.assertEqual(mc_ma["built_hexes"], 3)
+        self.assertEqual(mc_ma["total_covered_hexes"], 7)
+        self.assertEqual(mc_ma["remaining_hexes"], 35)
+        self.assertFalse(mc_ma["is_lower_bound"])
+        # Started with size-3 (1), built size-2 (1), enlarged size-2 -> size-3 (now size-3 x2, occupied 0 after release)
+        self.assertEqual(p_ma["empty_standard_enclosures"], {"3": 2})
+
+        # Build 4 / Diversity Researcher lower-bound handling & filling the map -> 0
+        log_b4 = """Replay Ark Nova #900000061
+Game log
+Move 1 :10:00:00 AM
+PlayerA will play Map 5a
+PlayerB will play Map 5a
+PlayerA will play with action cards: Build 4, Cards, Animals, Association and Sponsors
+Move 2 :10:00:10 AM
+PlayerA pays 10 for building the Large Bird Aviary
+PlayerA pays 4 for building a size-2 enclosure
+PlayerA pays 6 for building a size-3 enclosure
+PlayerA plays Excavation Site
+PlayerA adds a unique building for free
+PlayerB pays 8 for building a size-4 enclosure
+PlayerB gains 7 appeal (filling the map)
+End of game
+"""
+        res_b4 = parser.parse_single_log(log_b4, self.db, "b4_cov.txt")
+        pa = res_b4["players"]["PlayerA"]
+        pb = res_b4["players"]["PlayerB"]
+        self.assertEqual(pa["map_coverage"]["total_buildable_hexes"], 43)
+        # 5 + 2 + 3 + 5 (Excavation Site) = 15
+        self.assertEqual(pa["map_coverage"]["built_hexes"], 15)
+        self.assertEqual(pa["map_coverage"]["remaining_hexes"], 28)
+        self.assertTrue(pa["map_coverage"]["is_lower_bound"])
+        self.assertTrue(pb["map_coverage"]["map_filled"])
+        self.assertEqual(pb["map_coverage"]["remaining_hexes"], 0)
+        md_b4 = parser.render_markdown(res_b4)
+        self.assertIn("≥ 28 格", md_b4)
+        self.assertIn("✅ 已铺满地图", md_b4)
+        self.assertIn("发掘现场 (Excavation Site)", md_b4)
+
+        # Build 4 overbuilding terrain > total_buildable_hexes clamps remaining to 0 (non-negative)
+        log_over = """Replay Ark Nova #900000062
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 5a
+DemoPlayer will play with action cards: Build 4, Cards, Animals, Association and Sponsors
+Move 2 :10:00:10 AM
+""" + "\n".join("DemoPlayer pays 10 for building a size-5 enclosure" for _ in range(9)) + "\nEnd of game\n"
+        res_over = parser.parse_single_log(log_over, self.db, "over.txt")
+        mc_over = res_over["players"]["DemoPlayer"]["map_coverage"]
+        self.assertEqual(mc_over["built_hexes"], 45)
+        self.assertEqual(mc_over["remaining_hexes"], 0)
+        self.assertTrue(mc_over["is_lower_bound"])
+
+    def test_break_triggerer_and_last_2_breaks_timeline(self) -> None:
+        log = """Replay Ark Nova #900000063
+Game log
+Move 1 :10:00:00 AM
+Alice will play Map 2a
+Bob will play Map 5a
+Move 2 :10:00:10 AM
+Alice chooses action card SponsorsI with strength 5
+Alice advances break token of 9 space(s) and reaches the last space of the Break track. At the end of the turn, all players must take a break
+Alice gains 1 xtoken (triggering break)
+Alice gains 10 money
+Alice places action card Sponsors at position 1 (finishing action)
+Starting a new break
+Alice gains 10 money (appeal income)
+Bob gains 10 money (appeal income)
+End of the break
+Move 5 :10:00:20 AM
+Alice upgrades AssociationII
+Alice pays 1 xtoken for increasing card strength
+Alice chooses action card AssociationII with strength 5
+Alice takes a new university
+Alice places action card Association at position 1 (finishing action)
+Move 6 :10:00:30 AM
+Alice gains 1 xtoken
+Alice places action card Build at position 1 (finishing action)
+Move 7 :10:00:40 AM
+Alice chooses action card SponsorsI with strength 4
+Alice gains 8 money
+Alice chooses action card SponsorsI with strength 4
+Alice uses a multiplier token
+Alice gains 8 money
+Alice places action card Sponsors at position 1 (finishing action)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "timeline.txt")
+        pa = res["players"]["Alice"]
+        self.assertEqual(pa["break_incomes"][0]["triggered_by"], "Alice")
+        self.assertEqual(res["breaks_timeline"][0]["triggered_by"], "Alice")
+
+        md = parser.render_markdown(res, target_player="Alice")
+        self.assertIn("触发者 (Triggered By)", md)
+        self.assertIn("| Break 1 | M2 | Alice |", md)
+        self.assertIn("### 9. 终局前 2 阶段逐动事实流水 (Last 2 Breaks Action Timeline)", md)
+        self.assertIn("5 (X×1)", md)
+        self.assertIn("未捐款", md)
+        self.assertIn("X 行动 (建造 (Build))", md)
+        self.assertIn("[乘数第2动]", md)
+
+        # Solo mode break triggerer should render "-"
+        solo_txt = (FIXTURES / "solo_win_sample.txt").read_text(encoding="utf-8")
+        solo_res = parser.parse_single_log(solo_txt, self.db, "solo.txt")
+        self.assertIsNone(solo_res["breaks_timeline"][0]["triggered_by"])
+        solo_md = parser.render_markdown(solo_res)
+        self.assertIn("| Break 1 |", solo_md)
+        self.assertIn("| - |", solo_md)
+
+    def test_management_plans_and_fixed_map_inference(self) -> None:
+        plans = {
+            "Predator Management Plan": "食肉动物管理计划",
+            "Herbivore Management Plan": "食草动物管理计划",
+            "Bird Management Plan": "鸟类管理计划",
+            "Reptile Management Plan": "爬行动物管理计划",
+            "Primate Management Plan": "灵长类管理计划",
+            "Sea Animal Management Plan": "海洋动物管理计划",
+        }
+        for en, zh in plans.items():
+            c = self.db.lookup(en)
+            self.assertIsNotNone(c, f"Missing management plan: {en}")
+            assert c is not None
+            self.assertEqual(c["name_zh"], zh)
+            self.assertEqual(c["category"], "project")
+            self.assertIn("管理计划 (Management Plan)", parser.format_card_effect(c))
+
+        # Fixed-map inference without "will play Map ..."
+        for snippet, expected_map in [
+            ("DemoPlayer draws Okapi Stable sponsor card(s) from the deck (Map 8 effect)", "Map 8a"),
+            ("DemoPlayer stores 1 card from their hand (Map 11 Effect)", "Map 11"),
+            ("DemoPlayer gains 2 appeal (Map 13 quarter bonus)", "Map 13"),
+            ("DemoPlayer draws 1 card: Explorer (Map 14 effect)", "Map 14"),
+        ]:
+            log = f"Replay Ark Nova #900000064\nGame log\nMove 1 :10:00:00 AM\n{snippet}\nEnd of game\n"
+            res = parser.parse_single_log(log, self.db, "infer.txt")
+            self.assertEqual(res["players"]["DemoPlayer"]["map"], expected_map)
+
+    def test_project_source_multiplier_attribution_and_size5_unique_buildings(self) -> None:
+        log = """Replay Ark Nova #900000065
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 4a
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card AssociationI with strength 5
+DemoPlayer supports a conservation project on the second slot : Africa
+DemoPlayer places action card Association at position 1 (finishing action)
+Move 3 :10:00:20 AM
+DemoPlayer chooses action card AssociationI with strength 5
+DemoPlayer supports a conservation project on the first slot : Sea Cave
+DemoPlayer plays a new conservation project: Sea Cave
+DemoPlayer places action card Association at position 1 (finishing action)
+Move 4 :10:00:30 AM
+DemoPlayer chooses action card AssociationI with strength 5
+DemoPlayer supports a conservation project on the first slot : Savanna
+DemoPlayer buys a new conservation project from display: Savanna
+DemoPlayer places action card Association at position 1 (finishing action)
+Move 5 :10:00:40 AM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer adds a pavilion (Greater Flamingo)
+Move 6 :10:00:45 AM
+DemoPlayer adds a multiplier token on action card AssociationII
+DemoPlayer places action card Animals at position 1 (finishing action)
+Move 7 :10:00:50 AM
+DemoPlayer chooses action card BuildI with strength 4
+DemoPlayer pays 4 for building a size-2 enclosure
+DemoPlayer gets 1 x Multiplier (conservation track bonus)
+Move 8 :10:00:55 AM
+DemoPlayer adds a multiplier token on action card BuildI
+DemoPlayer places action card Build at position 1 (finishing action)
+Move 9 :10:01:00 AM
+DemoPlayer chooses action card AnimalsI with strength 5
+DemoPlayer plays Red Panda for 10 and places it in a size-2 enclosure
+DemoPlayer adds a pavilion (bonus)
+Move 10 :10:01:05 AM
+DemoPlayer adds a multiplier token on action card SponsorsII
+DemoPlayer places action card Animals at position 1 (finishing action)
+Move 11 :10:01:10 AM
+DemoPlayer chooses action card SponsorsI with strength 5
+DemoPlayer plays Excavation Site
+Move 12 :10:01:15 AM
+DemoPlayer adds a size-5 enclosure for free
+DemoPlayer places action card Sponsors at position 1 (finishing action)
+Move 13 :10:01:20 AM
+DemoPlayer chooses action card SponsorsI with strength 5
+DemoPlayer plays Amazon House
+Move 14 :10:01:25 AM
+DemoPlayer adds a size-5 enclosure for free
+DemoPlayer places action card Sponsors at position 1 (finishing action)
+Move 15 :10:01:30 AM
+DemoPlayer chooses action card SponsorsI with strength 5
+DemoPlayer plays WAZA Large Animal Program
+Move 16 :10:01:35 AM
+DemoPlayer adds a size-5 enclosure for free
+DemoPlayer places action card Sponsors at position 1 (finishing action)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "batch2.txt")
+        p = res["players"]["DemoPlayer"]
+
+        # 1. Project source labels
+        srcs = [(pr["project"], pr["source"]) for pr in p["projects_supported"]]
+        self.assertEqual(
+            srcs,
+            [
+                ("Africa", "场上已有 (Board)"),
+                ("Sea Cave", "手牌新打 (From Hand)"),
+                ("Savanna", "展示区直买 (From Display)"),
+            ],
+        )
+
+        # 2. Multiplier attribution: only M5 pavilion gets placement bonus
+        mult_bonuses = [
+            (b["move"], b["what"], [x for x in b["bonuses"] if "乘数标记" in x])
+            for b in p["buildings"]
+            if any("乘数标记" in x for x in b["bonuses"])
+        ]
+        self.assertEqual(len(mult_bonuses), 1)
+        self.assertEqual(mult_bonuses[0][0], 5)
+        self.assertIn("乘数标记→协会 (Association) II (placement bonus)", mult_bonuses[0][2])
+
+        # 3. Excavation Site & Amazon House = unique buildings (excluded from empty size-5 enclosures);
+        #    WAZA Large Animal Program = genuine standard size-5 enclosure (counted as empty).
+        b_by_move = {b["move"]: b for b in p["buildings"]}
+        self.assertTrue(b_by_move[12].get("is_unique_building"))
+        self.assertEqual(b_by_move[12].get("sponsor_card"), "Excavation Site")
+        self.assertEqual(b_by_move[12].get("hexes"), 5)
+        self.assertTrue(b_by_move[14].get("is_unique_building"))
+        self.assertEqual(b_by_move[14].get("sponsor_card"), "Amazon House")
+        self.assertEqual(b_by_move[14].get("hexes"), 5)
+        self.assertFalse(b_by_move[16].get("is_unique_building"))
+        self.assertIsNone(b_by_move[16].get("sponsor_card"))
+        self.assertEqual(b_by_move[16].get("hexes"), 5)
+        self.assertEqual(p["empty_standard_enclosures"], {"5": 1})
+
+        md = parser.render_markdown(res)
+        self.assertIn("（second 槽位｜场上已有 (Board)）", md)
+        self.assertIn("（first 槽位｜手牌新打 (From Hand)）", md)
+        self.assertIn("（first 槽位｜展示区直买 (From Display)）", md)
+        self.assertIn("特殊建筑 (Unique Building): 发掘现场 (Excavation Site)", md)
+        self.assertIn("特殊建筑 (Unique Building): 亚马逊馆 (Amazon House)", md)
+        self.assertIn("[手牌]", md)
+        self.assertIn("[展示区]", md)
+        self.assertIn("贴乘数→协会II", md)
+        self.assertIn("贴乘数→建造I", md)
+        self.assertIn("贴乘数→赞助II", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]
