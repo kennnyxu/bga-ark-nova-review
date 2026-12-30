@@ -875,6 +875,132 @@ End of game
         self.assertIn("贴乘数→建造I", md)
         self.assertIn("贴乘数→赞助II", md)
 
+    def test_exact_resource_tracking_appeal_cash_cutdown_trade_and_caps(self) -> None:
+        # 1. Solo mode starting appeal = 20
+        solo_txt = (FIXTURES / "solo_win_sample.txt").read_text(encoding="utf-8")
+        solo_res = parser.parse_single_log(solo_txt, self.db, "solo.txt")
+        self.assertEqual(solo_res["players"]["DemoPlayer"]["starting_appeal"], 20)
+
+        # 2. MP Seat 1 = 0 appeal, Seat 2 = 1 appeal; Pilfering, Mark, Cards4, Animals3, Cut Down, Trade, X/Rep caps
+        log = """Replay Ark Nova #900000066
+Game log
+Move 1 :10:00:00 AM
+PlayerA will play Map 3a
+PlayerB will play Map 11
+Move 2 :10:00:10 AM
+PlayerA chooses action card AnimalsI with strength 5
+PlayerA pays to gain (Animals3 ability)
+PlayerA places action card Animals at position 1 (finishing action)
+Move 3 :10:00:20 AM
+PlayerB chooses action card BuildI with strength 5
+PlayerB pays 6 for building a size-3 enclosure
+PlayerB gains 2 money for their mark on Cougar
+PlayerB pays 2 money for Cards4 effect
+PlayerB gives 5 money to PlayerA for Pilfering effect
+PlayerB removes a size-3 empty standard enclosure and gains 6 money (Cut Down effect)
+PlayerB gains 10 xtoken (demo)
+PlayerB gains 12 reputation (demo)
+PlayerB places action card Build at position 1 (finishing action)
+Move 4 :10:00:30 AM
+PlayerB chooses action card SponsorsI with strength 4
+PlayerB trades 1 for (Trade effect)
+PlayerB places action card Sponsors at position 1 (finishing action)
+Starting a new break
+PlayerA gains 10 money (appeal income)
+PlayerB gains 10 money (appeal income)
+End of the break
+Move 5 :10:00:40 AM
+PlayerA has 1 and scores -14 for having 0. PlayerA scores -13.
+PlayerB has 1 and scores -14 for having 0. PlayerB scores -13.
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "exact_res.txt")
+        pa = res["players"]["PlayerA"]
+        pb = res["players"]["PlayerB"]
+
+        # Starting appeal: Seat 1 = 0 (+1 Animals3 = 1), Seat 2 = 1
+        self.assertEqual(pa["starting_appeal"], 0)
+        self.assertEqual(pb["starting_appeal"], 1)
+        self.assertEqual(pa["action_log"][0]["appeal_after"], 1)
+        self.assertEqual(pb["action_log"][0]["appeal_after"], 1)
+
+        # Cash exactness:
+        # PlayerA: 25 - 2 (Animals3) + 5 (Pilfering) = 28 before break -> 38 after break
+        self.assertEqual(pa["break_snapshots"][0]["pre_break_money"], 28)
+        self.assertEqual(pa["break_snapshots"][0]["money"], 38)
+        self.assertFalse(pa["has_opaque_trade"])
+        # PlayerB: 25 - 6 (size-3) + 2 (mark) - 2 (Cards4) - 5 (Pilfering) + 6 (Cut Down) = 20 before break -> 30 after
+        self.assertEqual(pb["break_snapshots"][0]["pre_break_money"], 20)
+        self.assertEqual(pb["break_snapshots"][0]["money"], 30)
+        self.assertTrue(pb["has_opaque_trade"])
+        # Cut Down removed the size-3 enclosure -> 0 built hexes & 0 empty enclosures
+        self.assertEqual(pb["map_coverage"]["built_hexes"], 0)
+        self.assertEqual(pb["empty_standard_enclosures"], {})
+        # X-token capped at 5; Rep capped at 9 before Cards II
+        self.assertEqual(pb["break_snapshots"][0]["x"], 5)
+        self.assertEqual(pb["break_snapshots"][0]["rep"], 9)
+
+        md = parser.render_markdown(res)
+        self.assertIn("~20 → ~30", md)
+        self.assertIn("交易(Trade)", md)
+
+    def test_worker_tracking_and_all_25_map_unlock_profiles(self) -> None:
+        # Verify all 25 official maps have verified unlock profiles
+        self.assertEqual(set(parser.MAP_UNLOCK_PROFILES.keys()), set(parser.MAP_BUILDABLE_HEXES.keys()))
+        self.assertIn("1合作园+1大学=升级(II)", parser.MAP_UNLOCK_PROFILES["m11"])
+        self.assertIn("1合作园+1大学=升级(II)", parser.MAP_UNLOCK_PROFILES["m12"])
+        self.assertIn("1合作园+1大学=升级(II)", parser.MAP_UNLOCK_PROFILES["mt1"])
+
+        log = """Replay Ark Nova #900000067
+Game log
+Move 1 :10:00:00 AM
+DemoPlayer will play Map 11
+Move 2 :10:00:10 AM
+DemoPlayer chooses action card AssociationI with strength 3
+DemoPlayer takes a new Partner zoo
+DemoPlayer places action card Association at position 1 (finishing action)
+Move 3 :10:00:20 AM
+DemoPlayer gains 1 xtoken
+DemoPlayer places action card Association at position 1 (finishing action)
+Starting a new break
+All workers go back to each player's reserve
+DemoPlayer gains 10 money (appeal income)
+End of the break
+Move 4 :10:00:30 AM
+DemoPlayer chooses action card AssociationII with strength 5
+DemoPlayer hires a new worker (Association2 effect)
+DemoPlayer takes a new university
+DemoPlayer takes 1 worker(s) back from the university zone to their notepad (Extra Shift effect)
+DemoPlayer gets 1 x Fac
+DemoPlayer takes a new university
+DemoPlayer uses Association2 effect to reduce the strength of the task
+DemoPlayer supports a conservation project on the first slot : Africa
+DemoPlayer places action card Association at position 1 (finishing action)
+End of game
+"""
+        res = parser.parse_single_log(log, self.db, "workers.txt")
+        p = res["players"]["DemoPlayer"]
+        self.assertEqual(p["workers_total"], 2)
+        self.assertEqual(p["workers_gained"], 1)
+        self.assertIn("1合作园+1大学=升级(II)", p["map_unlocks"])
+
+        # B1 M2: Partner Zoo spends 1 -> 0/1
+        # B1 M3: Association X-Action with 0/1 available workers -> explicitly annotated 无可用工人
+        # Break returns 1/1 -> B2 M4: hire +1 (2/2), uni (-1 -> 1/2), Extra Shift (+1 -> 2/2),
+        # free gets 1 x Fac uni (0 cost -> 2/2), Assoc2 boost (-1 -> 1/2), Project (-1 -> 0/2)
+        at = p["association_timeline"]
+        self.assertEqual(len(at), 3)
+        self.assertEqual((at[0]["workers_before"], at[0]["workers_after"], at[0]["workers_total"]), (1, 0, 1))
+        self.assertEqual((at[1]["workers_before"], at[1]["workers_after"], at[1]["workers_total"]), (0, 0, 1))
+        self.assertIn("无可用工人", at[1]["details"][0])
+        self.assertEqual((at[2]["workers_before"], at[2]["workers_after"], at[2]["workers_total"]), (1, 0, 2))
+
+        md = parser.render_markdown(res)
+        self.assertIn("地图解锁结构 (Map Unlocks)", md)
+        self.assertIn("协会行动与工人明细 (Association & Worker Timeline)", md)
+        self.assertIn("协会换X(无可用工人)(工0/1)", md)
+        self.assertIn("工人 (前→后/总)", md)
+
     def test_zero_personal_leaks_in_repo(self) -> None:
         home_user = pathlib.Path.home().name
         patterns = [r"[A-Za-z]:\\Users\\", re.escape("awesome" + "-" + "llama")]

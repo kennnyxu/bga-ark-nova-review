@@ -117,6 +117,38 @@ MAP_BUILDABLE_HEXES: dict[str, int] = {
 MAP_STARTING_COVERED: dict[str, int] = {"ma": 4}
 MAP_STARTING_STD_ENCLOSURES: dict[str, dict[int, int]] = {"ma": {3: 1}}
 
+_STD_RIGHT_UNLOCK = "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园/第3学/第3额外工人各+1保育"
+_STD_LEFT_UNLOCK = "左侧：上排(抢牌/免费2格/每休+5钱)；下排(升级/+1工人/+12钱/+3X)"
+
+# Pixel-verified right-side Association & left-side Conservation track unlock profiles for all 25 official maps
+MAP_UNLOCK_PROFILES: dict[str, str] = {
+    "ma": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m0": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m1": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m1a": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m2": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m2a": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m3": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学=+2保育（工人栏无奖励）｜左侧：下排第1格=额外行动(非升级)",
+    "m3a": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学=+2保育（工人栏无奖励）｜左侧：下排第1格=额外行动(非升级)",
+    "m4": f"{_STD_RIGHT_UNLOCK}｜左侧：下排第1格=免费拿大学(非升级)",
+    "m4a": f"{_STD_RIGHT_UNLOCK}｜左侧：下排第1格=免费拿大学(非升级)",
+    "m5": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m5a": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m6": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学无奖励，第3额外工人=+2保育｜左侧：上排多1格(2×拿牌)，下排无升级(+1工人/+12钱/+3X)",
+    "m6a": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学无奖励，第3额外工人=+2保育｜左侧：上排多1格(2×拿牌)，下排无升级(+1工人/+12钱/+3X)",
+    "m7": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园无奖励，第3学=+1保育，第3额外工人=+2保育｜左侧：上排多1格(免费2格/黑亭)，下排无升级(+1工人/+12钱/+3X)",
+    "m7a": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园无奖励，第3学=+1保育，第3额外工人=+2保育｜左侧：上排多1格(免费2格/黑亭)，下排无升级(+1工人/+12钱/+3X)",
+    "m8": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m8a": f"{_STD_RIGHT_UNLOCK}｜{_STD_LEFT_UNLOCK}",
+    "m9": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+2保育，第3学=+1保育（工人栏无奖励）｜左侧：下排第1格=移除大洲标记(非升级)",
+    "m10": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学无奖励，第3额外工人=+2保育｜左侧：下排第1格=+2声望(非升级)",
+    "m11": "右侧（⚡横向配对）：1合作园+1大学=升级(II)、2园+2学=加班(Extra Shift)、3园+3学=+1保育；单列第3园=+1工人、第4园=+1保育、第2额外工人=升级(II)、第3额外工人=+1保育｜左侧：标准",
+    "m12": "右侧（⚡横向配对）：1合作园+1大学=升级(II)、2园+2学=升级(II)；第2学另给1遮罩标记；第3园=+1工人、第4园=+2保育、第3额外工人=+1保育｜左侧：下排第1格=特殊捕获(非升级)",
+    "m13": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学=+2保育（工人栏无奖励）｜左侧：上排第2格=亭(非2格)、下排第1格=3×亭(非升级)",
+    "m14": "右侧：第2合作园/第2大学=升级(II)，第3园=+1工人，第4园=+1保育，第3学=+1保育，第1/2/3额外工人各抓1张人物赞助(第3工人另+1保育)｜左侧：上排多1格(抓人物赞助)，下排无升级",
+    "mt1": "右侧（⚡横向配对）：1合作园+1大学=升级(II)、2园+2学=升级(II)；第3园=+1工人、第4园=+1保育、第3学=+1保育；第1/2额外工人各+1声望、第3额外工人=+1保育｜左侧：上排第1格解锁弃牌+1强、下排第1格=+3声望(非升级)",
+}
+
 STANDARD_BUILDING_HEXES: dict[str, int] = {
     "a size-1 enclosure": 1,
     "a size-2 enclosure": 2,
@@ -601,11 +633,22 @@ def new_player_state(name: str) -> dict[str, Any]:
         "map_filled_move": None,
         "map_filled_break": None,
         "enclosure_expansions": [],
+        "enclosure_removals": [],
+        "enclosure_moves": [],
+        "association_timeline": [],
+        "starting_appeal": 0,
         "_run_money": 25,
         "_run_rep": 1,
         "_run_x": 0,
         "_run_appeal": 0,
         "_run_cp": 0,
+        "_has_opaque_trade": False,
+        "_cards_upgraded": False,
+        "_workers_total": 1,
+        "_workers_avail": 1,
+        "_assoc_zones": {"rep": 0, "pz": 0, "uni": 0, "proj": 0},
+        "_pending_free_pz_move": None,
+        "_pending_free_uni_move": None,
         "_pending_x_spent": 0,
         "_last_expansion_idx": None,
         "_turn_has_chosen": False,
@@ -661,7 +704,23 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
     initial_discard_move: int | None = None
     breaks_timeline: list[dict[str, Any]] = []
     display_events: list[dict[str, Any]] = []
-    is_solo = False
+    is_solo = any("solo mode" in ln.lower() for ln in lines) or (
+        "Choose your point of view:" in lines[:40]
+        and any(ln in ("Winner", "Loser") for ln in lines[:40])
+    )
+    # Pre-scan actual turn order for exact starting Appeal (Solo=20; MP Seat 1..4 = 0..3)
+    turn_order: list[str] = []
+    for _ln in log_lines:
+        _m_to = re.match(r"^(.+?) (?:chooses action card|gains 1 xtoken$)", _ln)
+        if _m_to:
+            _pn = _m_to.group(1)
+            if not _pn.startswith("You ") and _pn not in turn_order:
+                turn_order.append(_pn)
+    if len(turn_order) < 2:
+        for _ln in log_lines:
+            _m_mp = re.match(r"^(.+?) will play Map ", _ln)
+            if _m_mp and _m_mp.group(1) not in turn_order:
+                turn_order.append(_m_mp.group(1))
     final_score_lines: list[str] = []
     endgame_triggered = False
     observed_tournament_map: str | None = None
@@ -670,8 +729,17 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
 
     def get_p(pname: str) -> dict[str, Any]:
         if pname not in players:
-            players[pname] = new_player_state(pname)
+            ps = new_player_state(pname)
+            start_ap = 20 if is_solo else (turn_order.index(pname) if len(turn_order) >= 2 and pname in turn_order else 0)
+            ps["starting_appeal"] = start_ap
+            ps["_run_appeal"] = start_ap
+            players[pname] = ps
         return players[pname]
+
+    def spend_assoc_worker(ps: dict[str, Any], zone_key: str) -> None:
+        cost = 2 if ps["_assoc_zones"][zone_key] > 0 else 1
+        ps["_workers_avail"] = max(0, ps["_workers_avail"] - cost)
+        ps["_assoc_zones"][zone_key] += cost
 
     def stamp_last_action(ps: dict[str, Any]) -> None:
         if ps["action_log"]:
@@ -681,6 +749,25 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             last["appeal_after"] = ps["_run_appeal"]
             last["cp_after"] = ps["_run_cp"]
             last["score_after"] = ps["_run_appeal"] + score_from_cp(ps["_run_cp"])
+            last["workers_avail_after"] = ps["_workers_avail"]
+            last["workers_total_after"] = ps["_workers_total"]
+            last["approx_res"] = ps["_has_opaque_trade"]
+            if last.get("action") == "Association" and not last.get("_assoc_recorded"):
+                last["_assoc_recorded"] = True
+                ps["association_timeline"].append(
+                    {
+                        "break": last["break"],
+                        "move": last["move"],
+                        "kind": "Association",
+                        "level": last.get("level"),
+                        "strength": last.get("strength"),
+                        "workers_before": last.get("workers_avail_before", ps["_workers_avail"]),
+                        "workers_after": ps["_workers_avail"],
+                        "workers_total": ps["_workers_total"],
+                        "details": list(last.get("details") or []),
+                        "donated": bool(last.get("donated")),
+                    }
+                )
 
     def add_action_detail(ps: dict[str, Any], text: str) -> None:
         if ps["_turn_has_chosen"] and ps["action_log"]:
@@ -765,6 +852,12 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 ps["_pre_break_money"] = ps["_run_money"]
             continue
 
+        if ln == "All workers go back to each player's reserve":
+            for ps in players.values():
+                ps["_workers_avail"] = ps["_workers_total"]
+                ps["_assoc_zones"] = {"rep": 0, "pz": 0, "uni": 0, "proj": 0}
+            continue
+
         if ln == "End of the break":
             in_break = False
             for pname, inc in current_break_income.items():
@@ -787,9 +880,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                         "money": ps["_run_money"],
                         "rep": ps["_run_rep"],
                         "x": ps["_run_x"],
+                        "workers_total": ps["_workers_total"],
                         "appeal": ps["_run_appeal"],
                         "cp": ps["_run_cp"],
                         "score": sc,
+                        "approx_res": ps["_has_opaque_trade"],
                     }
                 )
             breaks_timeline.append(
@@ -1113,6 +1208,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 "level": lvl,
                 "strength": strength,
                 "x_spent": p["_pending_x_spent"],
+                "workers_avail_before": p["_workers_avail"],
+                "workers_total_before": p["_workers_total"],
                 "details": [],
                 "donated": False,
             }
@@ -1190,6 +1287,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 p["x_actions"] += 1
                 p["total_actions"] += 1
                 p["actions_by_break"][current_break] += 1
+                x_details = ["X行动 (+1 X标记)"]
+                if ac == "Association" and p["_workers_avail"] == 0:
+                    x_details = [f"X行动 (+1 X标记, 无可用工人 0/{p['_workers_total']})"]
                 p["action_log"].append(
                     {
                         "move": current_move,
@@ -1199,10 +1299,27 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                         "level": None,
                         "strength": 0,
                         "x_spent": 0,
-                        "details": ["X行动 (+1 X标记)"],
+                        "workers_avail_before": p["_workers_avail"],
+                        "workers_total_before": p["_workers_total"],
+                        "details": x_details,
                         "donated": False,
                     }
                 )
+                if ac == "Association":
+                    p["association_timeline"].append(
+                        {
+                            "break": current_break,
+                            "move": current_move,
+                            "kind": "X-Action",
+                            "level": None,
+                            "strength": 0,
+                            "workers_before": p["_workers_avail"],
+                            "workers_after": p["_workers_avail"],
+                            "workers_total": p["_workers_total"],
+                            "details": ["协会换X(无可用工人)" if p["_workers_avail"] == 0 else "协会换X"],
+                            "donated": False,
+                        }
+                    )
             stamp_last_action(p)
             p["_pending_x_spent"] = 0
             p["_turn_has_chosen"] = False
@@ -1214,7 +1331,10 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         m_upg = re.match(r"^(.+?) upgrades (Animals|Association|Build|Cards|Sponsors)II$", ln)
         if m_upg:
             pname, ac = m_upg.group(1), m_upg.group(2)
-            get_p(pname)["upgrades"].append({"move": current_move, "break": current_break, "card": ac})
+            p_u = get_p(pname)
+            p_u["upgrades"].append({"move": current_move, "break": current_break, "card": ac})
+            if ac == "Cards":
+                p_u["_cards_upgraded"] = True
             continue
 
         # Play / buy animal (including special placements such as "using Flocking ability")
@@ -1396,17 +1516,90 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                 add_action_detail(p, f"赞助: {cmeta['name_zh'] if cmeta else card_name}")
             continue
 
-        # Pay money for buying sponsor card (e.g. Build/effect or display/reputation range)
-        m_pay_spon = re.match(r"^(.+?) pays (\d+) money for (?:buying sponsor card|playing sponsor from reputation range)$", ln)
+        # Pay money for buying sponsor card, display project, or Cards variant effect
+        m_pay_spon = re.match(
+            r"^(.+?) pays (\d+) money for (buying sponsor card|playing sponsor from reputation range|supporting conservation project from reputation range|Cards\d+ effect)$",
+            ln,
+        )
         if m_pay_spon:
             p = get_p(m_pay_spon.group(1))
             amt = int(m_pay_spon.group(2))
-            p["money_spent_by_category"]["sponsor_buy"] += amt
+            reason = m_pay_spon.group(3)
+            if "project" in reason:
+                p["money_spent_by_category"]["project_display"] += amt
+            elif reason.startswith("Cards"):
+                p["money_spent_by_category"]["cards_variant"] += amt
+            else:
+                p["money_spent_by_category"]["sponsor_buy"] += amt
             p["_run_money"] -= amt
             continue
 
+        # Animals 3 ability: pay 2 money to gain 1 appeal (BGA strips icons from log text)
+        m_ani3 = re.match(r"^(.+?) pays to gain \(Animals3 ability\)$", ln)
+        if m_ani3:
+            p = get_p(m_ani3.group(1))
+            p["_run_money"] -= 2
+            p["money_spent_by_category"]["animals3_appeal"] += 2
+            p["_run_appeal"] += 1
+            p["appeal_sources"]["Animals3 ability"] += 1
+            record_crossing_if_near(m_ani3.group(1), "+1 魅力 (Animals3 ability)")
+            continue
+
+        # Mark bonus money (Marine Worlds Mark ability)
+        m_mark_money = re.match(r"^(.+?) gains (\d+) money for their mark on .+$", ln)
+        if m_mark_money:
+            p = get_p(m_mark_money.group(1))
+            amt = int(m_mark_money.group(2))
+            p["money_gained_by_source"]["mark"] += amt
+            p["_run_money"] += amt
+            continue
+
+        # Cut Down empty standard enclosure (gains 2 * size money and removes enclosure)
+        m_cutdown = re.match(
+            r"^(.+?) removes a size-(\d+) empty standard enclosure and gains (\d+) money \(Cut Down effect\)$",
+            ln,
+            re.I,
+        )
+        if m_cutdown:
+            p = get_p(m_cutdown.group(1))
+            sz, amt = int(m_cutdown.group(2)), int(m_cutdown.group(3))
+            p["money_gained_by_source"]["Cut Down"] += amt
+            p["_run_money"] += amt
+            p["enclosure_removals"].append({"move": current_move, "break": current_break, "size": sz})
+            continue
+
+        # Move animal into Large Bird Aviary / Reptile House freeing a standard enclosure
+        m_move_enc = re.match(
+            r"^(.+?) moves .+? into (?:the\s+)+(?:Large Bird Aviary|Reptile House) and frees? a size-(\d+) enclosure$",
+            ln,
+            re.I,
+        )
+        if m_move_enc:
+            p = get_p(m_move_enc.group(1))
+            p["enclosure_moves"].append({"move": current_move, "break": current_break, "freed_size": int(m_move_enc.group(2))})
+            continue
+
+        # Marine Worlds Trade effect (BGA strips resource icons; mark running Cash/X/Rep approximate)
+        m_trade = re.match(r"^(.+?) trades .*?\(Trade effect\)$", ln)
+        if m_trade:
+            p = get_p(m_trade.group(1))
+            p["_has_opaque_trade"] = True
+            add_action_detail(p, "交易(Trade)")
+            continue
+
+        # X-token / Reputation cap notices
+        m_xcap = re.match(r"^(.+?) cannot have more than 5 x-tokens$", ln, re.I)
+        if m_xcap:
+            get_p(m_xcap.group(1))["_run_x"] = 5
+            continue
+
+        m_repcap = re.match(r"^(.+?) cannot exceed 9 reputation$", ln, re.I)
+        if m_repcap:
+            get_p(m_repcap.group(1))["_run_rep"] = 9
+            continue
+
         # Direct money transfer between players (e.g. Pilfering / Shark Attack / donation compensation)
-        m_give = re.match(r"^(.+?) gives (\d+) money to (.+)$", ln)
+        m_give = re.match(r"^(.+?) gives (\d+) money to (.+?)(?:\s+for .+)?$", ln)
         if m_give and m_give.group(1) in players and m_give.group(3).strip() in players:
             amt = int(m_give.group(2))
             players[m_give.group(1)]["_run_money"] -= amt
@@ -1448,6 +1641,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     "source": "场上已有 (Board)",
                 }
             )
+            if p["_current_action"] == "Association":
+                spend_assoc_worker(p, "proj")
             add_action_detail(p, f"项目: {cmeta['name_zh'] if cmeta else proj_name}({slot})")
             continue
 
@@ -1489,11 +1684,51 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             last_display_actor = (pname, current_move, current_break)
             continue
 
+        # Free Partner Zoo / University bonus tokens (do not spend an Association worker)
+        m_free_pz = re.match(r"^(.+?) gets 1 x Partner-Zoo\b", ln, re.I)
+        if m_free_pz:
+            get_p(m_free_pz.group(1))["_pending_free_pz_move"] = current_move
+            continue
+
+        m_free_uni = re.match(r"^(.+?) gets 1 x Fac\b", ln, re.I)
+        if m_free_uni:
+            get_p(m_free_uni.group(1))["_pending_free_uni_move"] = current_move
+            continue
+
+        # Extra Shift recalling Association worker(s) to notepad
+        m_extra_shift = re.match(
+            r"^(.+?) takes (\d+) worker\(s\) back from the (conservation project|university|partner zoo|reputation) zone to their notepad",
+            ln,
+            re.I,
+        )
+        if m_extra_shift:
+            p = get_p(m_extra_shift.group(1))
+            n_back = int(m_extra_shift.group(2))
+            z_map = {"conservation project": "proj", "university": "uni", "partner zoo": "pz", "reputation": "rep"}
+            zk = z_map[m_extra_shift.group(3).lower()]
+            p["_workers_avail"] = min(p["_workers_total"], p["_workers_avail"] + n_back)
+            p["_assoc_zones"][zk] = max(0, p["_assoc_zones"][zk] - n_back)
+            add_action_detail(p, f"加班返工+{n_back}")
+            continue
+
+        # Association 2 extra worker sent to boost task strength
+        m_assoc2_boost = re.match(r"^(.+?) uses Association2 effect to reduce the strength of the task", ln, re.I)
+        if m_assoc2_boost:
+            p = get_p(m_assoc2_boost.group(1))
+            p["_workers_avail"] = max(0, p["_workers_avail"] - 1)
+            add_action_detail(p, "多派1工提强")
+            continue
+
         # Partner zoo / University / Worker
         m_pz = re.match(r"^(.+?) takes a new Partner zoo$", ln, re.I)
         if m_pz:
             p = get_p(m_pz.group(1))
             p["partner_zoos"] += 1
+            fpz = p.get("_pending_free_pz_move")
+            if fpz is not None and 0 <= current_move - fpz <= 3:
+                p["_pending_free_pz_move"] = None
+            elif p["_current_action"] == "Association":
+                spend_assoc_worker(p, "pz")
             add_action_detail(p, "合作园")
             continue
 
@@ -1501,12 +1736,22 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         if m_uni:
             p = get_p(m_uni.group(1))
             p["universities"] += 1
+            funi = p.get("_pending_free_uni_move")
+            if funi is not None and 0 <= current_move - funi <= 3:
+                p["_pending_free_uni_move"] = None
+            elif p["_current_action"] == "Association":
+                spend_assoc_worker(p, "uni")
             add_action_detail(p, "大学")
             continue
 
-        m_wrk = re.match(r"^(.+?) gains a new Association worker$", ln, re.I)
+        m_wrk = re.match(r"^(.+?) (?:gains a new Association worker|hires a new worker \(Association\d+ effect\))$", ln, re.I)
         if m_wrk:
-            get_p(m_wrk.group(1))["workers_gained"] += 1
+            p = get_p(m_wrk.group(1))
+            p["workers_gained"] += 1
+            p["_workers_total"] += 1
+            p["_workers_avail"] += 1
+            if "hires a new worker" in ln.lower():
+                add_action_detail(p, "雇新工人")
             continue
 
         # Take in reputation range from display
@@ -1727,7 +1972,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             p = get_p(m_xspend.group(1))
             amt = int(m_xspend.group(2))
             p["xtokens_spent"] += amt
-            p["_run_x"] -= amt
+            p["_run_x"] = max(0, p["_run_x"] - amt)
             p["_pending_x_spent"] += amt
             continue
 
@@ -1761,7 +2006,7 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             elif res.startswith("xtoken"):
                 p["xtokens_gained"] += amt
                 p["xtokens_sources"][src] += amt
-                p["_run_x"] += amt
+                p["_run_x"] = min(5, p["_run_x"] + amt)
                 if in_break:
                     current_break_income[pname][f"{src}_xtoken"] += amt
             elif res == "appeal":
@@ -1777,7 +2022,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
                     current_break_income[pname][f"{src}_cp"] += amt
             elif res == "reputation":
                 p["reputation_sources"][src] += amt
-                p["_run_rep"] += amt
+                rep_cap = 15 if p["_cards_upgraded"] else 9
+                p["_run_rep"] = min(rep_cap, p["_run_rep"] + amt)
+                if src.lower() == "association board" and p["_current_action"] == "Association":
+                    spend_assoc_worker(p, "rep")
+                    add_action_detail(p, f"声望+{amt}")
             # Attach placement / map quarter / full-map bonuses to the most recent building in this turn
             if p["_last_building_idx"] is not None and not in_break and any(
                 k in src.lower() for k in ("placement bonus", "quarter bonus", "map ", "filling the map")
@@ -1934,7 +2183,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
         map_id = map_info["id"].lower() if map_info else None
         map_total_hexes = MAP_BUILDABLE_HEXES.get(map_id) if map_id else None
         starting_covered = MAP_STARTING_COVERED.get(map_id, 0) if map_id else 0
-        built_hexes = sum(b["hexes"] for b in p["buildings"] if b.get("hexes") is not None)
+        built_hexes = sum(b["hexes"] for b in p["buildings"] if b.get("hexes") is not None) - sum(
+            rm["size"] for rm in p["enclosure_removals"]
+        )
         unknown_hex_buildings = sum(1 for b in p["buildings"] if b.get("hexes") is None)
         total_covered = starting_covered + built_hexes
         has_build_4 = bool(p["action_cards_setup"] and re.search(r"\bBuild\s*4\b", p["action_cards_setup"], re.I))
@@ -1977,6 +2228,8 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if exp.get("occupied"):
                 std_occ[exp["from_size"]] -= 1
                 std_occ[exp["to_size"]] += 1
+        for rm in p["enclosure_removals"]:
+            std_built[rm["size"]] = max(0, std_built[rm["size"]] - 1)
         for an in p["animals_played"]:
             m_std = re.match(r"^a size-(\d+) enclosure$", (an.get("enclosure") or "").strip(), re.I)
             if m_std:
@@ -1986,6 +2239,9 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             if m_std:
                 sz = int(m_std.group(1))
                 std_occ[sz] = max(0, std_occ[sz] - 1)
+        for mv_e in p["enclosure_moves"]:
+            sz = mv_e["freed_size"]
+            std_occ[sz] = max(0, std_occ[sz] - 1)
         empty_std_enclosures = {
             str(sz): std_built[sz] - std_occ[sz]
             for sz in sorted(std_built)
@@ -1997,6 +2253,11 @@ def parse_single_log(text: str, db: CardDB, source_file: str = "<stdin>") -> dic
             "map": p["map"],
             "map_zh": map_info["name_zh"] if map_info else None,
             "map_desc_zh": map_info.get("desc_zh", []) if map_info else [],
+            "map_unlocks": MAP_UNLOCK_PROFILES.get(map_id) if map_id else None,
+            "starting_appeal": p["starting_appeal"],
+            "workers_total": p["_workers_total"],
+            "association_timeline": p["association_timeline"],
+            "has_opaque_trade": p["_has_opaque_trade"],
             "ignore_condition_sources": ignore_sources,
             "action_cards_setup": p["action_cards_setup"],
             "final_score": p["final_score"],
@@ -2276,6 +2537,8 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
         out.append(f"- **地图 (Map)**：{map_disp}")
         if p.get("map_desc_zh"):
             out.append(f"- **地图效果 (Map Effect)**：{p['map_desc_zh'][0]}")
+        if p.get("map_unlocks"):
+            out.append(f"- **地图解锁结构 (Map Unlocks)**：{p['map_unlocks']}")
         if p.get("ignore_condition_sources"):
             ign_str = "；".join(f"**{s['name']}**（{s['rule']}）" for s in p["ignore_condition_sources"])
             out.append(f"- **⚡ 忽略前置条件能力 (Requirement-Ignoring)**：{ign_str}")
@@ -2304,6 +2567,16 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             upg_str = "无升级记录"
         out.append(f"- **升级顺序 (Upgrade Order)**：{upg_str}")
         out.append(f"- **各阶段行动数（休息 Break 1 → 终局）**：{p['actions_by_break']}")
+        if p.get("association_timeline"):
+            at_parts = []
+            for ev in p["association_timeline"]:
+                det = "+".join(ev.get("details") or []) or "-"
+                if ev.get("kind") == "Association" and ev.get("level") == "II" and not ev.get("donated"):
+                    det += "(未捐)"
+                wb, wa, wt = ev["workers_before"], ev["workers_after"], ev["workers_total"]
+                w_str = f"工{wb}/{wt}" if ev.get("kind") == "X-Action" else f"工{wb}→{wa}/{wt}"
+                at_parts.append(f"B{ev['break']} M{ev['move']} {det}({w_str})")
+            out.append(f"- **协会行动与工人明细 (Association & Worker Timeline)**：{' | '.join(at_parts)}")
         out.append("")
         out.append("| 行动卡 (Action Card) | 使用次数 | 平均强度 |")
         out.append("| :--- | :---: | :---: |")
@@ -2340,17 +2613,21 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 out.append("")
             if p.get("break_snapshots"):
                 out.append("**阶段资源与撞线轨迹表 (Break Resource & Crossing Snapshots)**")
-                out.append("| 节点 | Move | 现金 休息前→后 (Money) | 声望 (Rep) | X 标记 | 魅力 (Appeal) | 保育 (CP) | 实时总分 (Score) |")
-                out.append("| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+                if p.get("has_opaque_trade"):
+                    out.append("> 注：本局触发过 `交易 (Trade)`，BGA 日志省略了交易资源图标，`~` 表示该节点之后的现金/声望/X 标记为近似值。")
+                out.append("| 节点 | Move | 现金 休息前→后 (Money) | 声望 (Rep) | X 标记 | 工人 (Workers) | 魅力 (Appeal) | 保育 (CP) | 实时总分 (Score) |")
+                out.append("| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
                 for bs in p["break_snapshots"]:
                     pre_m = bs.get("pre_break_money", bs["money"])
+                    pfx = "~" if bs.get("approx_res") else ""
+                    wt = bs.get("workers_total", 1)
                     out.append(
-                        f"| Break {bs['break']} | M{bs['move']} | {pre_m} → {bs['money']} | {bs['rep']} | {bs['x']} | "
-                        f"{bs['appeal']} | {bs['cp']} | {bs['score']} |"
+                        f"| Break {bs['break']} | M{bs['move']} | {pfx}{pre_m} → {pfx}{bs['money']} | {pfx}{bs['rep']} | {pfx}{bs['x']} | "
+                        f"{wt} | {bs['appeal']} | {bs['cp']} | {bs['score']} |"
                     )
                 if p.get("final_score") is not None:
                     out.append(
-                        f"| 终局 (Final) | End | - | - | - | "
+                        f"| 终局 (Final) | End | - | - | - | {p.get('workers_total', 1)} | "
                         f"{_fmt_num(p['appeal_final'])} | {_fmt_num(p['conservation_final'])} | {_fmt_num(p['final_score'])} |"
                     )
                 out.append("")
@@ -2560,8 +2837,10 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
             max_brk = max(a.get("break", 1) for a in alog)
             recent = [a for a in alog if a.get("break", 1) >= max_brk - 1]
             out.append("### 9. 终局前 2 阶段逐动事实流水 (Last 2 Breaks Action Timeline)")
-            out.append("| 阶段 | Move | 行动卡 (Action) | 强度 (耗X) | 动后现金 | 动后X | 动后分 (魅/保) | 动作摘要 (Summary) |")
-            out.append("| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :--- |")
+            if p.get("has_opaque_trade"):
+                out.append("> 注：带 `~` 的动后现金/X 标记位于 `交易 (Trade)` 之后，因 BGA 日志省略交易资源图标而为近似值。")
+            out.append("| 阶段 | Move | 行动卡 (Action) | 强度 (耗X) | 动后现金 | 动后X | 工人 (前→后/总) | 动后分 (魅/保) | 动作摘要 (Summary) |")
+            out.append("| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |")
             for a in recent:
                 ac = a.get("action", "")
                 if ac == "X-Action":
@@ -2577,13 +2856,18 @@ def render_markdown(parsed: dict[str, Any], target_player: str | None = None) ->
                 if ac == "Association" and a.get("level") == "II" and not a.get("donated"):
                     details.append("未捐款")
                 summary_s = "；".join(details) if details else "-"
-                m_after = _fmt_num(a.get("money_after"))
-                x_after = _fmt_num(a.get("x_after"))
+                pfx = "~" if a.get("approx_res") else ""
+                m_after = f"{pfx}{_fmt_num(a.get('money_after'))}" if a.get("money_after") is not None else "?"
+                x_after = f"{pfx}{_fmt_num(a.get('x_after'))}" if a.get("x_after") is not None else "?"
+                wb = a.get("workers_avail_before")
+                wa = a.get("workers_avail_after")
+                wt = a.get("workers_total_after")
+                w_lbl = f"{wb}→{wa}/{wt}" if wb is not None and wa is not None and wt is not None else "-"
                 sc_after = _fmt_num(a.get("score_after"))
                 ap_after = _fmt_num(a.get("appeal_after"))
                 cp_after = _fmt_num(a.get("cp_after"))
                 out.append(
-                    f"| B{a['break']} | M{a['move']} | {ac_lbl} | {str_lbl} | {m_after} | {x_after} | "
+                    f"| B{a['break']} | M{a['move']} | {ac_lbl} | {str_lbl} | {m_after} | {x_after} | {w_lbl} | "
                     f"{sc_after} ({ap_after}/{cp_after}) | {summary_s} |"
                 )
             out.append("")
